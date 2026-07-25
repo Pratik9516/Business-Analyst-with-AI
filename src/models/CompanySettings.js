@@ -280,6 +280,10 @@ const storeSettingsSchema = new mongoose.Schema(
     },
 
     // Thermal Printer configuration
+    thermalLayoutTheme: {
+      type: String,
+      default: 'theme1'
+    },
     thermalPrintingType: {
       type: String,
       enum: ['Text Printing', 'Graphics Printing'],

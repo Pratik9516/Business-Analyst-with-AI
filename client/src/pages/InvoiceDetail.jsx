@@ -133,7 +133,21 @@ export default function InvoiceDetail() {
               onClick={() => {
                 const token = localStorage.getItem('token');
                 const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-                const printUrl = `${apiBase}/sales/${invoice._id}/print?token=${token}`;
+                const printUrl = `${apiBase}/sales/${invoice._id}/print?token=${token}&template=Thermal`;
+                setPrintSrc(printUrl);
+              }}
+              className="flex items-center justify-center space-x-1.5 text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white px-4 py-2.5 rounded-xl transition-all shadow-md active:scale-[0.98]"
+            >
+              <Printer className="h-4 w-4" />
+              <span>Thermal Print</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const token = localStorage.getItem('token');
+                const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+                const regularTemplate = storeProfile?.regularLayoutTheme || storeProfile?.defaultInvoiceTemplate || 'GST Theme 1';
+                const printUrl = `${apiBase}/sales/${invoice._id}/print?token=${token}&template=${encodeURIComponent(regularTemplate)}`;
                 setPrintSrc(printUrl);
               }}
               className="flex items-center justify-center space-x-1.5 text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-xl transition-all shadow-md active:scale-[0.98]"

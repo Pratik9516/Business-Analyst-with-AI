@@ -1473,7 +1473,6 @@ function ThermalPrinterPanel({ s, set }) {
 
         {/* ── Live Thermal Receipt Preview ── */}
         <div className="py-5">
-          <div className="text-[12px] font-semibold text-gray-500 mb-3 uppercase tracking-wide">Live Preview</div>
           <div
             className="border border-gray-300 rounded-lg overflow-hidden shadow-sm"
             style={{ width: receiptWidth, fontFamily: 'monospace', fontSize: 10 }}
@@ -3597,14 +3596,395 @@ function RegularInvoicePreview({ s }) {
 ───────────────────────────────────────────────────────────────────────────── */
 function ThermalReceiptPreview({ s }) {
   const receiptWidth = s.pageSize === '2inch' ? 200 : s.pageSize === '4inch' ? 280 : 230;
+  const isTheme2 = s.selectedTheme === 'theme2';
+  const isTheme3 = s.selectedTheme === 'theme3';
+  const isTheme4 = s.selectedTheme === 'theme4';
+  
   const ITEMS = [
-    { name: 'Sample Item A', sno: 1, hsn: '1234', qty: 2, mrp: 120, rate: 100, amount: 200 },
-    { name: 'Sample Item B', sno: 2, hsn: '5678', qty: 1, mrp: 150, rate: 130, amount: 130 },
+    { name: 'Sample Item A', sno: 1, hsn: '1234', qty: 2, mrp: 120, rate: 100, amount: 200, disc: 0, tax: 36, batch: 'B-123', exp: '12/26', mfg: '01/24', size: 'Med' },
+    { name: 'Sample Item B', sno: 2, hsn: '5678', qty: 1, mrp: 150, rate: 130, amount: 130, disc: 10, tax: 23, batch: '', exp: '', mfg: '', size: '' },
   ];
   const subtotal = ITEMS.reduce((a, i) => a + i.amount, 0);
   const tax = s.taxDetails ? Math.round(subtotal * 0.18 * 100) / 100 : 0;
   const total = subtotal + tax;
 
+  if (isTheme4) {
+    const totalQty = ITEMS.reduce((acc, i) => acc + (i.qty || 0), 0);
+    const totalDisc = ITEMS.reduce((acc, i) => acc + (i.disc || 0), 0);
+    const totalTaxAmt = ITEMS.reduce((acc, i) => acc + (i.tax || 0), 0);
+    const totalItems = ITEMS.length;
+
+    return (
+      <div className="bg-white shadow-lg rounded border border-gray-300 overflow-hidden" style={{ width: receiptWidth, fontFamily: 'monospace', fontSize: 10, color: '#000' }}>
+        <div className="text-center py-3 px-2">
+          {s.printLogo && s.logoUrl && <img src={s.logoUrl} alt="" className="h-8 w-auto mx-auto mb-1 object-contain" />}
+          {s.printCompanyName && <div className="font-bold text-[13px] leading-tight">{s.companyName || 'MY COMPANY'}</div>}
+          <div className="mt-1">
+            {s.printPhone && <div className="text-[9px]">Ph.No.: {s.phone || '9913039185'}</div>}
+            {s.printGSTIN && <div className="text-[9px]">GSTIN: {s.gstin || '27AAAAA0000A1Z5'}</div>}
+            {s.printEmail && s.email && <div className="text-[9px]">{s.email}</div>}
+            {s.printAddress && <div className="text-[9px]">{s.address || '123 Business Street, City'}</div>}
+          </div>
+          <div className="mt-1 text-[8px]">--------------------------------</div>
+          <div className="text-[11px] font-bold mt-1">Tax Invoice</div>
+          <div className="flex flex-wrap justify-between text-[8px] mt-1">
+            <div>Invoice No.: INV-001</div>
+            <div>Date: {new Date().toLocaleDateString('en-IN')}</div>
+          </div>
+          <div className="text-[8px] mt-1">--------------------------------</div>
+        </div>
+
+        <div className="px-2 pb-1 text-[8px]">
+          <div className="text-center">
+            <div className="font-bold text-[10px]">Customer Name</div>
+            <div>Ph. No.: 9876543210</div>
+          </div>
+          <div className="mt-1">
+            <div className="font-bold">Bill To:</div>
+            <div>Billing Address, City</div>
+            <div className="font-bold mt-1">Place of Supply:</div>
+            <div>State</div>
+          </div>
+        </div>
+        <div className="px-2 text-[8px] text-center">--------------------------------</div>
+
+        <div className="px-2 py-1 text-[8px]">
+          <div className="flex font-bold">
+            {s.showSNo && <span className="w-4">#</span>}
+            <span className="flex-1">Item Name{s.showHSN && '(HSN)'}</span>
+          </div>
+          <div className={`flex font-bold mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>
+            <span className="w-6">Qty</span>
+            {s.showMRP && <span className="flex-1 text-center">MRP</span>}
+            <span className="flex-1 text-center">Price</span>
+            <span className="flex-1 text-right">Amount</span>
+          </div>
+          <div className={`flex font-bold mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>
+            <span className="flex-1">Discount(%)</span>
+            {s.taxDetails && <span className="flex-1 text-center">Tax(%)</span>}
+            <span className="flex-1 text-right">Final Amt</span>
+          </div>
+          <div className={`font-bold italic text-[7.5px] mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>Description</div>
+          <div className="text-[8px] text-center my-1">--------------------------------</div>
+          
+          {ITEMS.map((item, i) => {
+            const detailStrParts = [];
+            if (s.showBatchNo && item.batch) detailStrParts.push(`Batch No.: ${item.batch}`);
+            if (s.showExpDate && item.exp) detailStrParts.push(`Exp. Date: ${item.exp}`);
+            if (s.showMfgDate && item.mfg) detailStrParts.push(`Mfg. Date: ${item.mfg}`);
+            if (s.showSize && item.size) detailStrParts.push(`Size: ${item.size}`);
+            const detailsHtml = detailStrParts.length > 0 ? <div className={`mt-0.5 leading-tight ${s.showSNo ? 'ml-4' : ''}`}>{detailStrParts.join(', ')}</div> : null;
+
+            return (
+              <div key={i} className="mb-1.5">
+                <div className="flex">
+                  {s.showSNo && <span className="w-4">{item.sno}</span>}
+                  <span className="flex-1 whitespace-pre-wrap">{item.name}{s.showHSN && `(${item.hsn})`}</span>
+                </div>
+                <div className={`flex mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>
+                  <span className="w-6">{item.qty}</span>
+                  {s.showMRP && <span className="flex-1 text-center">₹{item.mrp}</span>}
+                  <span className="flex-1 text-center">₹{item.rate}</span>
+                  <span className="flex-1 text-right">₹{item.amount}</span>
+                </div>
+                <div className={`flex mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>
+                  <span className="flex-1">{item.disc > 0 ? `₹${item.disc}(10%)` : ''}</span>
+                  {s.taxDetails && <span className="flex-1 text-center">{item.tax > 0 ? `₹${item.tax}(18%)` : ''}</span>}
+                  <span className="flex-1 text-right">₹{item.amount + item.tax - item.disc}</span>
+                </div>
+                {s.showDescription && <div className={`italic text-[7.5px] mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>Quality product</div>}
+                {detailsHtml}
+              </div>
+            );
+          })}
+        </div>
+        <div className="px-2 text-[8px] text-center">--------------------------------</div>
+
+        <div className="px-2 py-1 text-[8px]">
+          <div className="flex font-bold justify-between">
+            {s.totalItemQuantity ? <span>Qty: {totalQty}</span> : <span></span>}
+            <span>Items: {totalItems}</span>
+            <span className="text-right">₹{subtotal}</span>
+          </div>
+          <div className="text-center my-1">--------------------------------</div>
+          <div className="flex justify-end">
+            <div className="w-full max-w-[150px] flex flex-col items-end">
+              {totalDisc > 0 && (
+                <div className="flex w-full">
+                  <span className="flex-1">Disc.</span><span className="px-1">:</span><span className="w-14 text-right">-₹{totalDisc}</span>
+                </div>
+              )}
+              {s.taxDetails && (
+                <div className="flex w-full">
+                  <span className="flex-1">Tax</span><span className="px-1">:</span><span className="w-14 text-right">₹{totalTaxAmt}</span>
+                </div>
+              )}
+              {totalDisc > 0 && (
+                <div className="flex w-full">
+                  <span className="flex-1">Total Disc.</span><span className="px-1">:</span><span className="w-14 text-right">-₹{totalDisc}</span>
+                </div>
+              )}
+              <div className="flex w-full font-bold mt-0.5">
+                <span className="flex-1">Total</span><span className="px-1">:</span><span className="w-14 text-right">₹{total}</span>
+              </div>
+              {s.receivedAmount && (
+                <div className="flex w-full">
+                  <span className="flex-1">Received</span><span className="px-1">:</span><span className="w-14 text-right">₹{total}</span>
+                </div>
+              )}
+              {s.balanceAmount && (
+                <div className="flex w-full">
+                  <span className="flex-1">Balance</span><span className="px-1">:</span><span className="w-14 text-right">₹0.00</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="px-2 text-[8px] text-center">--------------------------------</div>
+
+        <div className="px-2 py-2 text-center text-[8px]">
+          <div>Balance to be paid in 3 days</div>
+          <div className="mt-1">Thank You</div>
+          <div>Visit Again</div>
+        </div>
+        {s.autoCutPaper && <div className="border-t-2 border-dashed border-gray-500 mx-2 mt-1 mb-2" />}
+      </div>
+    );
+  }
+
+  if (isTheme3) {
+    const totalQty = ITEMS.reduce((acc, i) => acc + (i.qty || 0), 0);
+    const totalDisc = ITEMS.reduce((acc, i) => acc + (i.disc || 0), 0);
+    const totalTaxAmt = ITEMS.reduce((acc, i) => acc + (i.tax || 0), 0);
+
+    return (
+      <div className="bg-white shadow-lg rounded border border-gray-300 overflow-hidden" style={{ width: receiptWidth, fontFamily: 'monospace', fontSize: 10, color: '#000' }}>
+        <div className="text-center py-3 px-2">
+          {s.printLogo && s.logoUrl && <img src={s.logoUrl} alt="" className="h-8 w-auto mx-auto mb-1 object-contain" />}
+          {s.printCompanyName && <div className="font-bold text-[13px] leading-tight">{s.companyName || 'MY COMPANY'}</div>}
+          <div className="mt-1">
+            {s.printPhone && <div className="text-[9px]">Ph.No.: {s.phone || '9913039185'}</div>}
+            {s.printGSTIN && <div className="text-[9px]">GSTIN: {s.gstin || '27AAAAA0000A1Z5'}</div>}
+            {s.printEmail && s.email && <div className="text-[9px]">{s.email}</div>}
+            {s.printAddress && <div className="text-[9px]">{s.address || '123 Business Street, City'}</div>}
+          </div>
+          <div className="mt-1 text-[8px]">--------------------------------</div>
+          <div className="text-[11px] font-bold mt-1">Tax Invoice</div>
+          <div className="flex flex-wrap justify-between text-[8px] mt-1">
+            <div>Invoice No.: INV-001</div>
+            <div>Date: {new Date().toLocaleDateString('en-IN')}</div>
+          </div>
+          <div className="text-[8px] mt-1">--------------------------------</div>
+        </div>
+
+        <div className="px-2 pb-1 text-[8px]">
+          <div className="text-center">
+            <div className="font-bold text-[10px]">Customer Name</div>
+            <div>Ph. No.: 9876543210</div>
+          </div>
+          <div className="mt-1">
+            <div className="font-bold">Bill To:</div>
+            <div>Billing Address, City</div>
+            <div className="font-bold mt-1">Place of Supply:</div>
+            <div>State</div>
+          </div>
+        </div>
+        <div className="px-2 text-[8px] text-center">--------------------------------</div>
+
+        <div className="px-2 py-1 text-[8px]">
+          <div className="flex font-bold pb-0.5">
+            {s.showSNo && <span className="w-4">#</span>}
+            <span className="flex-1">Item Name{s.showHSN && '(HSN)'}</span>
+          </div>
+          <div className={`flex font-bold pb-0.5 ${s.showSNo ? 'ml-4' : ''}`}>
+            <span className="w-6">Qty</span>
+            {s.showMRP && <span className="flex-1 text-center">MRP</span>}
+            <span className="flex-1 text-center">Price</span>
+            <span className="flex-1 text-right">Amount</span>
+          </div>
+          <div className={`pb-0.5 font-bold italic text-[7.5px] ${s.showSNo ? 'ml-4' : ''}`}>Description</div>
+          <div className="text-[8px] text-center mb-1">--------------------------------</div>
+          
+          {ITEMS.map((item, i) => {
+            const detailStrParts = [];
+            if (s.showBatchNo && item.batch) detailStrParts.push(`Batch No.: ${item.batch}`);
+            if (s.showExpDate && item.exp) detailStrParts.push(`Exp. Date: ${item.exp}`);
+            if (s.showMfgDate && item.mfg) detailStrParts.push(`Mfg. Date: ${item.mfg}`);
+            if (s.showSize && item.size) detailStrParts.push(`Size: ${item.size}`);
+            const detailsHtml = detailStrParts.length > 0 ? <div className={`mt-0.5 leading-tight ${s.showSNo ? 'ml-4' : ''}`}>{detailStrParts.join(', ')}</div> : null;
+
+            return (
+              <div key={i} className="mb-1">
+                <div className="flex">
+                  {s.showSNo && <span className="w-4">{item.sno}</span>}
+                  <span className="flex-1 whitespace-pre-wrap">{item.name}{s.showHSN && `(${item.hsn})`}</span>
+                </div>
+                <div className={`flex mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>
+                  <span className="w-6">{item.qty}</span>
+                  {s.showMRP && <span className="flex-1 text-center">₹{item.mrp}</span>}
+                  <span className="flex-1 text-center">₹{item.rate}</span>
+                  <span className="flex-1 text-right">₹{item.amount}</span>
+                </div>
+                {s.showDescription && <div className={`italic text-[7.5px] mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>Quality product</div>}
+                {detailsHtml}
+                <div className={`flex flex-col items-end mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>
+                  {item.disc > 0 && (
+                    <div className="flex w-full max-w-[140px]">
+                      <span className="flex-1">Disc.(10%)</span><span className="px-1">:</span><span className="w-12 text-right">-₹{item.disc}</span>
+                    </div>
+                  )}
+                  {item.tax > 0 && (
+                    <div className="flex w-full max-w-[140px]">
+                      <span className="flex-1">Tax(18%)</span><span className="px-1">:</span><span className="w-12 text-right">₹{item.tax}</span>
+                    </div>
+                  )}
+                  <div className="flex w-full max-w-[140px]">
+                    <span className="flex-1">Final amount</span><span className="px-1">:</span><span className="w-12 text-right">₹{item.amount + item.tax - item.disc}</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="px-2 text-[8px] text-center">--------------------------------</div>
+
+        <div className="px-2 py-1 flex justify-between text-[8px]">
+          <div className="font-bold">
+            {s.totalItemQuantity && `Qty: ${totalQty}`}
+          </div>
+          <div className="w-full max-w-[150px] flex flex-col items-end">
+            <div className="flex w-full font-bold mb-1">
+              <span className="flex-1 text-right"></span><span className="w-14 text-right">₹{subtotal}</span>
+            </div>
+            {totalDisc > 0 && (
+              <div className="flex w-full">
+                <span className="flex-1">Disc.</span><span className="px-1">:</span><span className="w-14 text-right">-₹{totalDisc}</span>
+              </div>
+            )}
+            {s.taxDetails && (
+              <div className="flex w-full">
+                <span className="flex-1">Tax</span><span className="px-1">:</span><span className="w-14 text-right">₹{totalTaxAmt}</span>
+              </div>
+            )}
+            {totalDisc > 0 && (
+              <div className="flex w-full">
+                <span className="flex-1">Total Disc.</span><span className="px-1">:</span><span className="w-14 text-right">-₹{totalDisc}</span>
+              </div>
+            )}
+            <div className="flex w-full font-bold mt-0.5">
+              <span className="flex-1">Total</span><span className="px-1">:</span><span className="w-14 text-right">₹{total}</span>
+            </div>
+            {s.receivedAmount && (
+              <div className="flex w-full">
+                <span className="flex-1">Received</span><span className="px-1">:</span><span className="w-14 text-right">₹{total}</span>
+              </div>
+            )}
+            {s.balanceAmount && (
+              <div className="flex w-full">
+                <span className="flex-1">Balance</span><span className="px-1">:</span><span className="w-14 text-right">₹0.00</span>
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="px-2 text-[8px] text-center">--------------------------------</div>
+
+        <div className="px-2 py-2 text-center text-[8px]">
+          <div>Balance to be paid in 3 days</div>
+          <div className="mt-1">Thank You</div>
+          <div>Visit Again</div>
+        </div>
+        {s.autoCutPaper && <div className="border-t-2 border-dashed border-gray-500 mx-2 mt-1 mb-2" />}
+      </div>
+    );
+  }
+
+  if (isTheme2) {
+    return (
+      <div className="bg-white shadow-lg rounded border border-gray-300 overflow-hidden" style={{ width: receiptWidth, fontFamily: 'monospace', fontSize: 10, color: '#000' }}>
+        <div className="text-center py-3 px-2">
+          {s.printLogo && s.logoUrl && <img src={s.logoUrl} alt="" className="h-8 w-auto mx-auto mb-1 object-contain" />}
+          {s.printCompanyName && <div className="font-bold text-[13px] uppercase tracking-wide leading-tight">{s.companyName || 'MY COMPANY'}</div>}
+          <div className="mt-1">
+            {s.printPhone && <div className="text-[9px]">Ph: {s.phone || '9913039185'}</div>}
+            {s.printGSTIN && <div className="text-[9px]">GSTIN: {s.gstin || '27AAAAA0000A1Z5'}</div>}
+            {s.printEmail && s.email && <div className="text-[9px]">{s.email}</div>}
+            {s.printAddress && <div className="text-[9px]">{s.address || '123 Business Street, City'}</div>}
+          </div>
+          <div className="mt-1 text-[8px]">--------------------------------</div>
+          <div className="text-[11px] font-bold mt-1">TAX INVOICE</div>
+        </div>
+
+        <div className="px-2 py-1 flex flex-wrap justify-between text-[8px]">
+          <div className="w-1/2 pr-1">
+            <div className="font-bold">Customer Name</div>
+            <div>9876543210</div>
+            <div>Billing Address, City</div>
+            <div>Place of Supply: State</div>
+          </div>
+          <div className="w-1/2 text-right pl-1">
+            <div>{new Date().toLocaleDateString('en-IN')}</div>
+            <div>INV-001</div>
+          </div>
+        </div>
+        <div className="px-2 text-[8px] text-center">--------------------------------</div>
+
+        <div className="px-2 py-1 text-[8px]">
+          <div className="flex font-bold pb-0.5">
+            {s.showSNo && <span className="w-4">#</span>}
+            <span className="flex-1">Item Name</span>
+            <span className="w-6 text-right">Qty</span>
+            {s.showMRP && <span className="w-8 text-right">MRP</span>}
+            <span className="w-8 text-right">Price</span>
+            <span className="w-10 text-right">Amount</span>
+          </div>
+          {ITEMS.map((item, i) => (
+            <div key={i} className="mb-1">
+              <div className="flex font-semibold">
+                {s.showSNo && <span className="w-4">{item.sno}</span>}
+                <span className="flex-1 whitespace-pre-wrap">{item.name}</span>
+                <span className="w-6 text-right">{item.qty}</span>
+                {s.showMRP && <span className="w-8 text-right">{item.mrp}</span>}
+                <span className="w-8 text-right">{item.rate}</span>
+                <span className="w-10 text-right">{item.amount}</span>
+              </div>
+              <div className="pl-4 flex flex-wrap text-[7.5px] italic text-gray-700 mt-0.5 space-x-2">
+                {s.showDescription && <span>Quality product</span>}
+                {s.showBatchNo && <span>Batch: B-123</span>}
+                {s.showExpDate && <span>Exp: 12/26</span>}
+                <span>Disc: ₹{item.disc}</span>
+                <span>Tax: ₹{item.tax}</span>
+                <span>Final: ₹{item.amount + item.tax - item.disc}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="px-2 text-[8px] text-center">--------------------------------</div>
+
+        <div className="px-2 py-1 flex justify-end text-[8px]">
+          <div className="w-2/3 max-w-[140px] text-right space-y-0.5">
+            {s.totalItemQuantity && <div className="flex justify-between"><span>Qty Total :</span><span>3</span></div>}
+            <div className="flex justify-between"><span>Discount :</span><span>₹10</span></div>
+            {s.taxDetails && <div className="flex justify-between"><span>Tax :</span><span>₹{tax}</span></div>}
+            <div className="flex justify-between font-bold text-[9px] mt-1 pt-0.5 border-t border-dashed border-gray-400"><span>Grand Total :</span><span>₹{total}</span></div>
+            {s.receivedAmount && <div className="flex justify-between"><span>Received :</span><span>₹{total}</span></div>}
+            {s.balanceAmount && <div className="flex justify-between"><span>Balance :</span><span>₹0.00</span></div>}
+          </div>
+        </div>
+
+        <div className="px-2 text-[8px] text-center">--------------------------------</div>
+
+        <div className="px-2 py-2 text-center text-[8px]">
+          <div>Balance to be paid in 3 days</div>
+          <div className="mt-1 font-bold">Thank You!</div>
+          <div className="font-bold">Visit Again</div>
+        </div>
+        {s.autoCutPaper && <div className="border-t-2 border-dashed border-gray-500 mx-2 mt-1 mb-2" />}
+      </div>
+    );
+  }
+
+  // Theme 1 (Legacy)
   return (
     <div
       className="bg-white shadow-lg rounded border border-gray-300 overflow-hidden"
@@ -3772,6 +4152,7 @@ export default function PrintSettings() {
           }));
           setThermal(prev => ({
             ...prev,
+            selectedTheme: s.thermalLayoutTheme || prev.selectedTheme,
             makeDefault: s.printerType === 'Thermal',
             printingType: s.thermalPrintingType || prev.printingType,
             useTextStyling: s.thermalUseTextStylingBold ?? prev.useTextStyling,

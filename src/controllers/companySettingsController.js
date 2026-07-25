@@ -53,7 +53,7 @@ const updateStoreSettings = async (req, res) => {
       'amountWithDecimal', 'printReceivedAmount', 'printBalanceAmount',
       'printCurrentBalance', 'printTaxDetails', 'printYouSaved',
       'printAmountWithGrouping', 'amountInWordsFormat', 'printDescription',
-      'thermalPrintingType', 'thermalUseTextStylingBold', 'thermalAutoCut',
+      'thermalLayoutTheme', 'thermalPrintingType', 'thermalUseTextStylingBold', 'thermalAutoCut',
       'thermalOpenCashDrawer', 'thermalExtraLines', 'thermalCopies',
       'thermalPrintCompanyName', 'thermalCompanyName',
       'printBankDetails', 'bankAccountHolderName', 'bankName',

@@ -3760,7 +3760,462 @@ const getInvoiceHTML = (invoice, store, template) => {
 
   // Thermal Single Receipt Generator helper
   const renderThermalReceipt = () => {
-    // Overriding company name block in thermal if thermal overrides exist
+    const isTheme2 = store.thermalLayoutTheme === 'theme2';
+    const isTheme3 = store.thermalLayoutTheme === 'theme3';
+    const isTheme4 = store.thermalLayoutTheme === 'theme4';
+
+    // Theme 4 (Itemized Tax/Discount POS Style)
+    if (isTheme4) {
+      const receiptWidthPx = store.pageSize === '2inch' ? '384px' : '576px';
+      
+      const theme4Header = `
+        <div style="text-align: center; padding: 10px 5px;">
+          ${store.printLogo !== false && (store.customLogoUrl || store.logoUrl) ? `<img src="${store.customLogoUrl || store.logoUrl}" alt="" style="height: 32px; width: auto; margin: 0 auto 4px; display: block;" />` : ''}
+          ${store.printCompanyName !== false ? `<div style="font-weight: bold; font-size: 16px; line-height: 1.2;">${store.thermalCompanyName || store.customCompanyName || store.shopName}</div>` : ''}
+          <div style="margin-top: 2px; font-size: 10px;">
+            ${store.printPhone !== false ? `<div>Ph.No.: ${store.customPhone || store.phoneNumber}</div>` : ''}
+            ${store.printGSTIN !== false && (store.customGSTIN || store.gstin) ? `<div>GSTIN: ${store.customGSTIN || store.gstin}</div>` : ''}
+            ${store.printEmail !== false && (store.customEmail || store.email) ? `<div>${store.customEmail || store.email}</div>` : ''}
+            ${store.printAddress !== false && (store.customAddress || store.address) ? `<div>${store.customAddress || store.address}</div>` : ''}
+          </div>
+          <div style="margin-top: 4px; font-size: 10px;">--------------------------------------------------</div>
+          <div style="font-size: 14px; font-weight: bold; margin-top: 4px;">Tax Invoice</div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 10px; margin-top: 6px;">
+            <div style="padding-right: 4px; box-sizing: border-box;">Invoice No.: ${invoice.invoiceNumber}</div>
+            <div style="padding-left: 4px; box-sizing: border-box;">Date: ${new Date(invoice.invoiceDate).toLocaleDateString('en-IN')}</div>
+          </div>
+          <div style="font-size: 10px; margin-top: 4px;">--------------------------------------------------</div>
+        </div>
+      `;
+
+      const theme4Customer = `
+        <div style="padding: 0 5px; font-size: 10px;">
+          <div style="text-align: center;">
+            <div style="font-weight: bold; font-size: 13px;">${invoice.buyerName || 'Cash Customer'}</div>
+            ${invoice.buyerPhone ? `<div>Ph. No.: ${invoice.buyerPhone}</div>` : ''}
+          </div>
+          <div style="margin-top: 6px;">
+            <div style="font-weight: bold;">Bill To:</div>
+            ${invoice.buyerBillingAddress ? `<div>${invoice.buyerBillingAddress}</div>` : ''}
+            <div style="font-weight: bold; margin-top: 2px;">Place of Supply:</div>
+            ${invoice.buyerState ? `<div>${invoice.buyerState}</div>` : '<div>Local</div>'}
+          </div>
+        </div>
+        <div style="padding: 0 5px; font-size: 10px; text-align: center; margin-top: 4px;">--------------------------------------------------</div>
+      `;
+
+      const theme4Items = `
+        <div style="padding: 4px 5px; font-size: 10px;">
+          <div style="display: flex; font-weight: bold;">
+            ${store.showSNo !== false ? `<span style="width: 20px;">#</span>` : ''}
+            <span style="flex: 1;">Item Name${store.showHSN !== false ? '(HSN)' : ''}</span>
+          </div>
+          <div style="display: flex; font-weight: bold; margin-left: ${store.showSNo !== false ? '20px' : '0'};">
+            <span style="width: 40px;">Qty</span>
+            ${store.showMRP !== false ? `<span style="flex: 1; text-align: center;">MRP</span>` : ''}
+            <span style="flex: 1; text-align: center;">Price</span>
+            <span style="flex: 1; text-align: right;">Amount</span>
+          </div>
+          <div style="display: flex; font-weight: bold; margin-left: ${store.showSNo !== false ? '20px' : '0'};">
+            <span style="flex: 1;">Discount(%)</span>
+            ${store.printTaxDetails !== false ? `<span style="flex: 1; text-align: center;">Tax(%)</span>` : ''}
+            <span style="flex: 1; text-align: right;">Final Amt</span>
+          </div>
+          <div style="margin-left: ${store.showSNo !== false ? '20px' : '0'}; font-style: italic; font-size: 9px; font-weight: bold;">Description</div>
+          <div style="font-size: 10px; text-align: center; margin: 2px 0 4px;">--------------------------------------------------</div>
+          ${invoice.items.map((item, i) => {
+            const disc = item.discount || 0;
+            const taxAmt = (item.cgst || 0) + (item.sgst || 0) + (item.igst || 0);
+            
+            const detailStrParts = [];
+            if (store.showBatchNo !== false && item.batchNumber) detailStrParts.push(`Batch No.: ${item.batchNumber}`);
+            if (store.showModelNo !== false && item.modelNumber) detailStrParts.push(`Model No.: ${item.modelNumber}`);
+            if (store.showExpDate !== false && item.expiryDate) detailStrParts.push(`Exp. Date: ${item.expiryDate}`);
+            if (store.showMfgDate !== false && item.manufacturingDate) detailStrParts.push(`Mfg. Date: ${item.manufacturingDate}`);
+            if (store.showSize !== false && item.size) detailStrParts.push(`Size: ${item.size}`);
+            const detailsHtml = detailStrParts.length > 0 ? `<div style="margin-left: ${store.showSNo !== false ? '20px' : '0'}; margin-top: 2px; line-height: 1.3;">${detailStrParts.join(', ')}</div>` : '';
+
+            return `
+            <div style="margin-bottom: 6px;">
+              <div style="display: flex;">
+                ${store.showSNo !== false ? `<span style="width: 20px;">${i + 1}</span>` : ''}
+                <span style="flex: 1; white-space: pre-wrap;">${item.description}${store.showHSN !== false && item.hsnCode ? `(${item.hsnCode})` : ''}</span>
+              </div>
+              <div style="display: flex; margin-left: ${store.showSNo !== false ? '20px' : '0'}; margin-top: 2px;">
+                <span style="width: 40px;">${item.quantity}</span>
+                ${store.showMRP !== false ? `<span style="flex: 1; text-align: center;">${currencySymbol}${formatAmount(item.mrp || 0)}</span>` : ''}
+                <span style="flex: 1; text-align: center;">${currencySymbol}${formatAmount(item.isTaxInclusive ? item.mrp : item.price)}</span>
+                <span style="flex: 1; text-align: right;">${currencySymbol}${formatAmount(item.totalAmount)}</span>
+              </div>
+              <div style="display: flex; margin-left: ${store.showSNo !== false ? '20px' : '0'}; margin-top: 2px;">
+                <span style="flex: 1;">${disc > 0 ? `${currencySymbol}${formatAmount(disc)}(${item.discountPercent || 0}%)` : ''}</span>
+                ${store.printTaxDetails !== false ? `<span style="flex: 1; text-align: center;">${taxAmt > 0 ? `${currencySymbol}${formatAmount(taxAmt)}(${item.gstRate || 0}%)` : ''}</span>` : ''}
+                <span style="flex: 1; text-align: right;">${currencySymbol}${formatAmount(item.totalAmount + taxAmt - disc)}</span>
+              </div>
+              ${store.showDescription !== false && item.itemDescription ? `<div style="margin-left: ${store.showSNo !== false ? '20px' : '0'}; font-style: italic; font-size: 9px; margin-top: 2px;">${item.itemDescription}</div>` : ''}
+              ${detailsHtml}
+            </div>
+          `}).join('')}
+        </div>
+        <div style="padding: 0 5px; font-size: 10px; text-align: center;">--------------------------------------------------</div>
+      `;
+
+      const totalQty = invoice.items.reduce((acc, i) => acc + (i.quantity || 0), 0);
+      const totalItems = invoice.items.length;
+      const totalDisc = invoice.items.reduce((acc, i) => acc + (i.discount || 0), 0);
+      const totalTaxAmt = invoice.items.reduce((acc, i) => acc + (i.cgst || 0) + (i.sgst || 0) + (i.igst || 0), 0);
+
+      const theme4Totals = `
+        <div style="padding: 4px 5px; font-size: 10px;">
+          <div style="display: flex; font-weight: bold; justify-content: space-between;">
+            ${store.totalItemQuantity !== false ? `<span>Qty: ${totalQty}</span>` : '<span></span>'}
+            <span>Items: ${totalItems}</span>
+            <span style="text-align: right;">${currencySymbol}${formatAmount(invoice.subTotal)}</span>
+          </div>
+          <div style="text-align: center; margin: 4px 0;">--------------------------------------------------</div>
+          <div style="display: flex; justify-content: flex-end;">
+            <div style="width: 100%; max-width: 200px; display: flex; flex-direction: column; align-items: flex-end;">
+              ${totalDisc > 0 ? `
+                <div style="display: flex; width: 100%;">
+                  <span style="flex: 1;">Disc.</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">-${currencySymbol}${formatAmount(totalDisc)}</span>
+                </div>
+              ` : ''}
+              ${store.printTaxDetails !== false ? `
+                <div style="display: flex; width: 100%;">
+                  <span style="flex: 1;">Tax</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(totalTaxAmt)}</span>
+                </div>
+              ` : ''}
+              ${totalDisc > 0 ? `
+                <div style="display: flex; width: 100%;">
+                  <span style="flex: 1;">Total Disc.</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">-${currencySymbol}${formatAmount(totalDisc)}</span>
+                </div>
+              ` : ''}
+              <div style="display: flex; width: 100%; font-weight: bold; margin-top: 2px;">
+                <span style="flex: 1;">Total</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.grandTotal)}</span>
+              </div>
+              ${store.printReceivedAmount !== false ? `
+                <div style="display: flex; width: 100%;">
+                  <span style="flex: 1;">Received</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.amountPaid || 0)}</span>
+                </div>
+              ` : ''}
+              ${store.printBalanceAmount !== false ? `
+                <div style="display: flex; width: 100%;">
+                  <span style="flex: 1;">Balance</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.outstandingAmount || 0)}</span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+        <div style="padding: 0 5px; font-size: 10px; text-align: center;">--------------------------------------------------</div>
+      `;
+
+      const theme4Footer = `
+        <div style="padding: 8px 5px; text-align: center; font-size: 10px;">
+          ${invoice.outstandingAmount > 0 ? `<div>Balance to be paid in 3 days</div>` : ''}
+          <div style="margin-top: 4px;">Thank You</div>
+          <div>Visit Again</div>
+        </div>
+        ${store.thermalAutoCut !== false ? `<div style="border-top: 2px dashed #000; margin: 4px 5px 8px;"></div>` : ''}
+      `;
+
+      const linesFeedHTML = Array.from({ length: store.thermalExtraLines || 0 }).map(() => '<br/>').join('');
+
+      return `
+        <div style="width: ${receiptWidthPx}; font-family: 'Arial', 'Roboto Mono', 'Courier New', monospace; font-size: 10px; color: #000; margin: 0 auto;">
+          ${theme4Header}
+          ${theme4Customer}
+          ${theme4Items}
+          ${theme4Totals}
+          ${theme4Footer}
+          ${linesFeedHTML}
+        </div>
+      `;
+    }
+
+    // Theme 3 (Compact Structured POS Style)
+    if (isTheme3) {
+      const receiptWidthPx = store.pageSize === '2inch' ? '384px' : '576px';
+      
+      const theme3Header = `
+        <div style="text-align: center; padding: 10px 5px;">
+          ${store.printLogo !== false && (store.customLogoUrl || store.logoUrl) ? `<img src="${store.customLogoUrl || store.logoUrl}" alt="" style="height: 32px; width: auto; margin: 0 auto 4px; display: block;" />` : ''}
+          ${store.printCompanyName !== false ? `<div style="font-weight: bold; font-size: 16px; line-height: 1.2;">${store.thermalCompanyName || store.customCompanyName || store.shopName}</div>` : ''}
+          <div style="margin-top: 2px; font-size: 10px;">
+            ${store.printPhone !== false ? `<div>Ph.No.: ${store.customPhone || store.phoneNumber}</div>` : ''}
+            ${store.printGSTIN !== false && (store.customGSTIN || store.gstin) ? `<div>GSTIN: ${store.customGSTIN || store.gstin}</div>` : ''}
+            ${store.printEmail !== false && (store.customEmail || store.email) ? `<div>${store.customEmail || store.email}</div>` : ''}
+            ${store.printAddress !== false && (store.customAddress || store.address) ? `<div>${store.customAddress || store.address}</div>` : ''}
+          </div>
+          <div style="margin-top: 4px; font-size: 10px;">--------------------------------------------------</div>
+          <div style="font-size: 14px; font-weight: bold; margin-top: 4px;">Tax Invoice</div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 10px; margin-top: 6px;">
+            <div style="padding-right: 4px; box-sizing: border-box;">Invoice No.: ${invoice.invoiceNumber}</div>
+            <div style="padding-left: 4px; box-sizing: border-box;">Date: ${new Date(invoice.invoiceDate).toLocaleDateString('en-IN')}</div>
+          </div>
+          <div style="font-size: 10px; margin-top: 4px;">--------------------------------------------------</div>
+        </div>
+      `;
+
+      const theme3Customer = `
+        <div style="padding: 0 5px; font-size: 10px;">
+          <div style="text-align: center;">
+            <div style="font-weight: bold; font-size: 13px;">${invoice.buyerName || 'Cash Customer'}</div>
+            ${invoice.buyerPhone ? `<div>Ph. No.: ${invoice.buyerPhone}</div>` : ''}
+          </div>
+          <div style="margin-top: 6px;">
+            <div style="font-weight: bold;">Bill To:</div>
+            ${invoice.buyerBillingAddress ? `<div>${invoice.buyerBillingAddress}</div>` : ''}
+            <div style="font-weight: bold; margin-top: 2px;">Place of Supply:</div>
+            ${invoice.buyerState ? `<div>${invoice.buyerState}</div>` : '<div>Local</div>'}
+          </div>
+        </div>
+        <div style="padding: 0 5px; font-size: 10px; text-align: center; margin-top: 4px;">--------------------------------------------------</div>
+      `;
+
+      const theme3Items = `
+        <div style="padding: 4px 5px; font-size: 10px;">
+          <div style="display: flex; font-weight: bold; padding-bottom: 2px;">
+            ${store.showSNo !== false ? `<span style="width: 20px;">#</span>` : ''}
+            <span style="flex: 1;">Item Name${store.showHSN !== false ? '(HSN)' : ''}</span>
+          </div>
+          <div style="display: flex; font-weight: bold; padding-bottom: 2px; margin-left: ${store.showSNo !== false ? '20px' : '0'};">
+            <span style="width: 40px;">Qty</span>
+            ${store.showMRP !== false ? `<span style="flex: 1; text-align: center;">MRP</span>` : ''}
+            <span style="flex: 1; text-align: center;">Price</span>
+            <span style="flex: 1; text-align: right;">Amount</span>
+          </div>
+          <div style="padding-bottom: 2px; margin-left: ${store.showSNo !== false ? '20px' : '0'}; font-style: italic; font-size: 9px; font-weight: bold;">Description</div>
+          <div style="font-size: 10px; text-align: center; margin-bottom: 4px;">--------------------------------------------------</div>
+          ${invoice.items.map((item, i) => {
+            const disc = item.discount || 0;
+            const taxAmt = (item.cgst || 0) + (item.sgst || 0) + (item.igst || 0);
+            
+            const detailStrParts = [];
+            if (store.showBatchNo !== false && item.batchNumber) detailStrParts.push(`Batch No.: ${item.batchNumber}`);
+            if (store.showModelNo !== false && item.modelNumber) detailStrParts.push(`Model No.: ${item.modelNumber}`);
+            if (store.showExpDate !== false && item.expiryDate) detailStrParts.push(`Exp. Date: ${item.expiryDate}`);
+            if (store.showMfgDate !== false && item.manufacturingDate) detailStrParts.push(`Mfg. Date: ${item.manufacturingDate}`);
+            if (store.showSize !== false && item.size) detailStrParts.push(`Size: ${item.size}`);
+            const detailsHtml = detailStrParts.length > 0 ? `<div style="margin-left: ${store.showSNo !== false ? '20px' : '0'}; margin-top: 2px; line-height: 1.3;">${detailStrParts.join(', ')}</div>` : '';
+
+            return `
+            <div style="margin-bottom: 4px;">
+              <div style="display: flex;">
+                ${store.showSNo !== false ? `<span style="width: 20px;">${i + 1}</span>` : ''}
+                <span style="flex: 1; white-space: pre-wrap;">${item.description}${store.showHSN !== false && item.hsnCode ? `(${item.hsnCode})` : ''}</span>
+              </div>
+              <div style="display: flex; margin-left: ${store.showSNo !== false ? '20px' : '0'}; margin-top: 2px;">
+                <span style="width: 40px;">${item.quantity}</span>
+                ${store.showMRP !== false ? `<span style="flex: 1; text-align: center;">${currencySymbol}${formatAmount(item.mrp || 0)}</span>` : ''}
+                <span style="flex: 1; text-align: center;">${currencySymbol}${formatAmount(item.isTaxInclusive ? item.mrp : item.price)}</span>
+                <span style="flex: 1; text-align: right;">${currencySymbol}${formatAmount(item.totalAmount)}</span>
+              </div>
+              ${store.showDescription !== false && item.itemDescription ? `<div style="margin-left: ${store.showSNo !== false ? '20px' : '0'}; font-style: italic; font-size: 9px; margin-top: 2px;">${item.itemDescription}</div>` : ''}
+              ${detailsHtml}
+              <div style="margin-left: ${store.showSNo !== false ? '20px' : '0'}; display: flex; flex-direction: column; align-items: flex-end; margin-top: 2px;">
+                ${disc > 0 ? `
+                  <div style="display: flex; width: 100%; max-width: 180px;">
+                    <span style="flex: 1;">Disc.(${item.discountPercent || 0}%)</span><span style="padding: 0 4px;">:</span><span style="width: 60px; text-align: right;">-${currencySymbol}${formatAmount(disc)}</span>
+                  </div>
+                ` : ''}
+                ${taxAmt > 0 ? `
+                  <div style="display: flex; width: 100%; max-width: 180px;">
+                    <span style="flex: 1;">Tax(${item.gstRate || 0}%)</span><span style="padding: 0 4px;">:</span><span style="width: 60px; text-align: right;">${currencySymbol}${formatAmount(taxAmt)}</span>
+                  </div>
+                ` : ''}
+                <div style="display: flex; width: 100%; max-width: 180px;">
+                  <span style="flex: 1;">Final amount</span><span style="padding: 0 4px;">:</span><span style="width: 60px; text-align: right;">${currencySymbol}${formatAmount(item.totalAmount + taxAmt - disc)}</span>
+                </div>
+              </div>
+            </div>
+          `}).join('')}
+        </div>
+        <div style="padding: 0 5px; font-size: 10px; text-align: center;">--------------------------------------------------</div>
+      `;
+
+      const totalQty = invoice.items.reduce((acc, i) => acc + (i.quantity || 0), 0);
+      const totalDisc = invoice.items.reduce((acc, i) => acc + (i.discount || 0), 0);
+      const totalTaxAmt = invoice.items.reduce((acc, i) => acc + (i.cgst || 0) + (i.sgst || 0) + (i.igst || 0), 0);
+
+      const theme3Totals = `
+        <div style="padding: 4px 5px; display: flex; font-size: 10px; justify-content: space-between;">
+          <div style="font-weight: bold;">
+            ${store.totalItemQuantity !== false ? `Qty: ${totalQty}` : ''}
+          </div>
+          <div style="width: 100%; max-width: 200px; display: flex; flex-direction: column; align-items: flex-end;">
+            <div style="display: flex; width: 100%; font-weight: bold; margin-bottom: 4px;">
+              <span style="flex: 1; text-align: right;"></span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.subTotal)}</span>
+            </div>
+            ${totalDisc > 0 ? `
+              <div style="display: flex; width: 100%;">
+                <span style="flex: 1;">Disc.</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">-${currencySymbol}${formatAmount(totalDisc)}</span>
+              </div>
+            ` : ''}
+            ${store.printTaxDetails !== false ? `
+              <div style="display: flex; width: 100%;">
+                <span style="flex: 1;">Tax</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(totalTaxAmt)}</span>
+              </div>
+            ` : ''}
+            ${totalDisc > 0 ? `
+              <div style="display: flex; width: 100%;">
+                <span style="flex: 1;">Total Disc.</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">-${currencySymbol}${formatAmount(totalDisc)}</span>
+              </div>
+            ` : ''}
+            <div style="display: flex; width: 100%; font-weight: bold; margin-top: 2px;">
+              <span style="flex: 1;">Total</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.grandTotal)}</span>
+            </div>
+            ${store.printReceivedAmount !== false ? `
+              <div style="display: flex; width: 100%;">
+                <span style="flex: 1;">Received</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.amountPaid || 0)}</span>
+              </div>
+            ` : ''}
+            ${store.printBalanceAmount !== false ? `
+              <div style="display: flex; width: 100%;">
+                <span style="flex: 1;">Balance</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.outstandingAmount || 0)}</span>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+        <div style="padding: 0 5px; font-size: 10px; text-align: center;">--------------------------------------------------</div>
+      `;
+
+      const theme3Footer = `
+        <div style="padding: 8px 5px; text-align: center; font-size: 10px;">
+          ${invoice.outstandingAmount > 0 ? `<div>Balance to be paid in 3 days</div>` : ''}
+          <div style="margin-top: 4px;">Thank You</div>
+          <div>Visit Again</div>
+        </div>
+        ${store.thermalAutoCut !== false ? `<div style="border-top: 2px dashed #000; margin: 4px 5px 8px;"></div>` : ''}
+      `;
+
+      const linesFeedHTML = Array.from({ length: store.thermalExtraLines || 0 }).map(() => '<br/>').join('');
+
+      return `
+        <div style="width: ${receiptWidthPx}; font-family: 'Arial', 'Roboto Mono', 'Courier New', monospace; font-size: 10px; color: #000; margin: 0 auto;">
+          ${theme3Header}
+          ${theme3Customer}
+          ${theme3Items}
+          ${theme3Totals}
+          ${theme3Footer}
+          ${linesFeedHTML}
+        </div>
+      `;
+    }
+    
+    // Theme 2 (POS Style)
+    if (isTheme2) {
+      const receiptWidthPx = store.pageSize === '2inch' ? '384px' : '576px';
+      
+      const theme2Header = `
+        <div style="text-align: center; padding: 10px 5px;">
+          ${store.printLogo !== false && (store.customLogoUrl || store.logoUrl) ? `<img src="${store.customLogoUrl || store.logoUrl}" alt="" style="height: 32px; width: auto; margin: 0 auto 4px; display: block;" />` : ''}
+          ${store.printCompanyName !== false ? `<div style="font-weight: bold; font-size: 16px; text-transform: uppercase; line-height: 1.2;">${store.thermalCompanyName || store.customCompanyName || store.shopName}</div>` : ''}
+          <div style="margin-top: 4px; font-size: 11px;">
+            ${store.printPhone !== false ? `<div>Ph: ${store.customPhone || store.phoneNumber}</div>` : ''}
+            ${store.printGSTIN !== false && (store.customGSTIN || store.gstin) ? `<div>GSTIN: ${store.customGSTIN || store.gstin}</div>` : ''}
+            ${store.printEmail !== false && (store.customEmail || store.email) ? `<div>${store.customEmail || store.email}</div>` : ''}
+            ${store.printAddress !== false && (store.customAddress || store.address) ? `<div>${store.customAddress || store.address}</div>` : ''}
+          </div>
+          <div style="margin-top: 4px; font-size: 11px;">--------------------------------</div>
+          <div style="font-size: 14px; font-weight: bold; margin-top: 4px;">TAX INVOICE</div>
+        </div>
+      `;
+
+      const theme2Customer = `
+        <div style="padding: 4px 5px; display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 11px;">
+          <div style="width: 50%; padding-right: 4px; box-sizing: border-box;">
+            <div style="font-weight: bold;">${invoice.buyerName || 'Cash Customer'}</div>
+            ${invoice.buyerPhone ? `<div>${invoice.buyerPhone}</div>` : ''}
+            ${invoice.buyerBillingAddress ? `<div>${invoice.buyerBillingAddress}</div>` : ''}
+            ${invoice.buyerState ? `<div>Place of Supply: ${invoice.buyerState}</div>` : ''}
+          </div>
+          <div style="width: 50%; text-align: right; padding-left: 4px; box-sizing: border-box;">
+            <div>${new Date(invoice.invoiceDate).toLocaleDateString('en-IN')}</div>
+            <div>${invoice.invoiceNumber}</div>
+          </div>
+        </div>
+        <div style="padding: 0 5px; font-size: 11px; text-align: center;">--------------------------------</div>
+      `;
+
+      const theme2Items = `
+        <div style="padding: 4px 5px; font-size: 11px;">
+          <div style="display: flex; font-weight: bold; padding-bottom: 2px;">
+            ${store.showSNo !== false ? `<span style="width: 20px;">#</span>` : ''}
+            <span style="flex: 1;">Item Name</span>
+            <span style="width: 30px; text-align: right;">Qty</span>
+            ${store.showMRP !== false ? `<span style="width: 40px; text-align: right;">MRP</span>` : ''}
+            <span style="width: 40px; text-align: right;">Price</span>
+            <span style="width: 50px; text-align: right;">Amount</span>
+          </div>
+          ${invoice.items.map((item, i) => {
+            const disc = item.discount || 0;
+            const taxAmt = (item.cgst || 0) + (item.sgst || 0) + (item.igst || 0);
+            return `
+            <div style="margin-bottom: 4px;">
+              <div style="display: flex; font-weight: bold;">
+                ${store.showSNo !== false ? `<span style="width: 20px;">${i + 1}</span>` : ''}
+                <span style="flex: 1; white-space: pre-wrap;">${item.description}</span>
+                <span style="width: 30px; text-align: right;">${item.quantity}</span>
+                ${store.showMRP !== false ? `<span style="width: 40px; text-align: right;">${item.mrp || 0}</span>` : ''}
+                <span style="width: 40px; text-align: right;">${item.isTaxInclusive ? item.mrp : item.price}</span>
+                <span style="width: 50px; text-align: right;">${item.totalAmount}</span>
+              </div>
+              <div style="padding-left: 20px; display: flex; flex-wrap: wrap; font-size: 9px; font-style: italic; color: #333; margin-top: 2px;">
+                ${store.showDescription !== false && item.itemDescription ? `<span style="margin-right: 8px;">${item.itemDescription}</span>` : ''}
+                ${store.showBatchNo !== false && item.batchNumber ? `<span style="margin-right: 8px;">Batch: ${item.batchNumber}</span>` : ''}
+                ${store.showExpDate !== false && item.expiryDate ? `<span style="margin-right: 8px;">Exp: ${item.expiryDate}</span>` : ''}
+                ${disc > 0 ? `<span style="margin-right: 8px;">Disc: ${currencySymbol}${formatAmount(disc)}</span>` : ''}
+                ${taxAmt > 0 ? `<span style="margin-right: 8px;">Tax: ${currencySymbol}${formatAmount(taxAmt)}</span>` : ''}
+                <span style="margin-right: 8px;">Final: ${currencySymbol}${formatAmount(item.totalAmount + taxAmt - disc)}</span>
+              </div>
+            </div>
+          `}).join('')}
+        </div>
+        <div style="padding: 0 5px; font-size: 11px; text-align: center;">--------------------------------</div>
+      `;
+
+      const totalQty = invoice.items.reduce((acc, i) => acc + (i.quantity || 0), 0);
+      const totalDisc = invoice.items.reduce((acc, i) => acc + (i.discount || 0), 0);
+      const totalTaxAmt = invoice.items.reduce((acc, i) => acc + (i.cgst || 0) + (i.sgst || 0) + (i.igst || 0), 0);
+
+      const theme2Totals = `
+        <div style="padding: 4px 5px; display: flex; justify-content: flex-end; font-size: 11px;">
+          <div style="width: 70%; max-width: 180px; text-align: right;">
+            ${store.totalItemQuantity !== false ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span>Qty Total :</span><span>${totalQty}</span></div>` : ''}
+            ${totalDisc > 0 ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span>Discount :</span><span>${currencySymbol}${formatAmount(totalDisc)}</span></div>` : ''}
+            ${store.printTaxDetails !== false ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span>Tax :</span><span>${currencySymbol}${formatAmount(totalTaxAmt)}</span></div>` : ''}
+            <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 12px; margin-top: 4px; padding-top: 2px; border-top: 1px dashed #000;"><span>Grand Total :</span><span>${currencySymbol}${formatAmount(invoice.grandTotal)}</span></div>
+            ${store.printReceivedAmount !== false ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px; margin-top: 2px;"><span>Received :</span><span>${currencySymbol}${formatAmount(invoice.amountPaid || 0)}</span></div>` : ''}
+            ${store.printBalanceAmount !== false ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span>Balance :</span><span>${currencySymbol}${formatAmount(invoice.outstandingAmount || 0)}</span></div>` : ''}
+          </div>
+        </div>
+        <div style="padding: 0 5px; font-size: 11px; text-align: center;">--------------------------------</div>
+      `;
+
+      const theme2Footer = `
+        <div style="padding: 8px 5px; text-align: center; font-size: 11px;">
+          ${invoice.outstandingAmount > 0 ? `<div>Balance to be paid in 3 days</div>` : ''}
+          <div style="margin-top: 4px; font-weight: bold;">Thank You!</div>
+          <div style="font-weight: bold;">Visit Again</div>
+        </div>
+        ${store.thermalAutoCut !== false ? `<div style="border-top: 2px dashed #000; margin: 4px 5px 8px;"></div>` : ''}
+      `;
+
+      const linesFeedHTML = Array.from({ length: store.thermalExtraLines || 0 }).map(() => '<br/>').join('');
+
+      return `
+        <div style="width: ${receiptWidthPx}; font-family: 'Arial', 'Roboto Mono', 'Courier New', monospace; font-size: 11px; color: #000; margin: 0 auto;">
+          ${theme2Header}
+          ${theme2Customer}
+          ${theme2Items}
+          ${theme2Totals}
+          ${theme2Footer}
+          ${linesFeedHTML}
+        </div>
+      `;
+    }
+
+    // Theme 1 (Legacy)
     const showThermalCompany = store.thermalPrintCompanyName !== false;
     const thermalCompanyNameText = store.thermalCompanyName || store.customCompanyName || store.shopName;
     const thermalHeaderHTML = showThermalCompany ? `
