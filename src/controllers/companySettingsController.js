@@ -60,6 +60,12 @@ const updateStoreSettings = async (req, res) => {
       'bankAccountNumber', 'bankIfscCode', 'bankBranchName', 'bankQrCodeUrl',
       'companyTagline', 'poReference', 'invoiceNotes',
       'autoSendEmail', 'notificationEmailFrom',
+      'printSignature', 'signatureText', 'extraSpaceTop', 'transactionNames',
+      'expandTable', 'minTableRows', 'showSNo', 'showItemCode', 'showHSN', 'showDiscount',
+      'showTax', 'showUnit', 'showQuantity', 'showRate', 'showAmount', 'showDescription',
+      'signatureUrl', 'showBatchNo', 'showExpDate', 'showMfgDate', 'showSize', 'showModelNo',
+      'showSerialNo', 'showMRP', 'showUOM', 'paymentMode', 'printAcknowledgement',
+      'printReceivedBy', 'printDeliveredBy'
     ];
 
     // Build $set patch from request body

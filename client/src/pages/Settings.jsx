@@ -319,6 +319,36 @@ export default function SettingsPage() {
           if (p.bankAccountNumber !== undefined) printSettingsPayload.bankAccountNumber = p.bankAccountNumber;
           if (p.bankIfscCode !== undefined) printSettingsPayload.bankIfscCode = p.bankIfscCode;
           if (p.bankQrCodeUrl !== undefined) printSettingsPayload.bankQrCodeUrl = p.bankQrCodeUrl;
+          if (p.extraSpaceTop !== undefined) printSettingsPayload.extraSpaceTop = p.extraSpaceTop;
+          if (p.transactionNames !== undefined) printSettingsPayload.transactionNames = p.transactionNames;
+          if (p.printSignature !== undefined) printSettingsPayload.printSignature = p.printSignature;
+          if (p.signatureText !== undefined) printSettingsPayload.signatureText = p.signatureText;
+          if (p.expandTable !== undefined) printSettingsPayload.expandTable = p.expandTable;
+          if (p.minTableRows !== undefined) printSettingsPayload.minTableRows = p.minTableRows;
+          if (p.showSNo !== undefined) printSettingsPayload.showSNo = p.showSNo;
+          if (p.showItemCode !== undefined) printSettingsPayload.showItemCode = p.showItemCode;
+          if (p.showHSN !== undefined) printSettingsPayload.showHSN = p.showHSN;
+          if (p.showDiscount !== undefined) printSettingsPayload.showDiscount = p.showDiscount;
+          if (p.showTax !== undefined) printSettingsPayload.showTax = p.showTax;
+          if (p.showUnit !== undefined) printSettingsPayload.showUnit = p.showUnit;
+          if (p.showQuantity !== undefined) printSettingsPayload.showQuantity = p.showQuantity;
+          if (p.showRate !== undefined) printSettingsPayload.showRate = p.showRate;
+          if (p.showAmount !== undefined) printSettingsPayload.showAmount = p.showAmount;
+          if (p.showDescription !== undefined) printSettingsPayload.showDescription = p.showDescription;
+          if (p.signatureUrl !== undefined) printSettingsPayload.signatureUrl = p.signatureUrl;
+          if (p.showBatch !== undefined) printSettingsPayload.showBatchNo = p.showBatch;
+          if (p.showExpDate !== undefined) printSettingsPayload.showExpDate = p.showExpDate;
+          if (p.showMfgDate !== undefined) printSettingsPayload.showMfgDate = p.showMfgDate;
+          if (p.showSize !== undefined) printSettingsPayload.showSize = p.showSize;
+          if (p.showModelNo !== undefined) printSettingsPayload.showModelNo = p.showModelNo;
+          if (p.showSerialNumber !== undefined) printSettingsPayload.showSerialNo = p.showSerialNumber;
+          if (p.showMRP !== undefined) printSettingsPayload.showMRP = p.showMRP;
+          if (p.showUOM !== undefined) printSettingsPayload.showUOM = p.showUOM;
+          if (p.paymentMode !== undefined) printSettingsPayload.paymentMode = p.paymentMode;
+          if (p.printAcknowledgement !== undefined) printSettingsPayload.printAcknowledgement = p.printAcknowledgement;
+          if (p.printReceivedBy !== undefined) printSettingsPayload.printReceivedBy = p.printReceivedBy;
+          if (p.printDeliveredBy !== undefined) printSettingsPayload.printDeliveredBy = p.printDeliveredBy;
+          if (p.printTotalQty !== undefined) printSettingsPayload.printTotalQty = p.printTotalQty;
         }
       } catch (e) {
         console.error("Error parsing print_settings_regular", e);

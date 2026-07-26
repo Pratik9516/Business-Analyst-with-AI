@@ -278,6 +278,58 @@ const storeSettingsSchema = new mongoose.Schema(
       type: Boolean,
       default: true
     },
+    printSignature: {
+      type: Boolean,
+      default: true
+    },
+    signatureText: {
+      type: String,
+      default: 'Authorized Signatory'
+    },
+    signatureUrl: {
+      type: String,
+      default: ''
+    },
+    paymentMode: { type: Boolean, default: false },
+    printAcknowledgement: { type: Boolean, default: false },
+    printReceivedBy: { type: Boolean, default: true },
+    printDeliveredBy: { type: Boolean, default: true },
+
+    // Layout and Item Table
+    extraSpaceTop: {
+      type: Number,
+      default: 0
+    },
+    transactionNames: {
+      type: Object,
+      default: {}
+    },
+    expandTable: {
+      type: Boolean,
+      default: true
+    },
+    minTableRows: {
+      type: Number,
+      default: 0
+    },
+    showSNo: { type: Boolean, default: true },
+    showItemCode: { type: Boolean, default: false },
+    showHSN: { type: Boolean, default: true },
+    showDiscount: { type: Boolean, default: true },
+    showTax: { type: Boolean, default: true },
+    showUnit: { type: Boolean, default: true },
+    showQuantity: { type: Boolean, default: true },
+    showRate: { type: Boolean, default: true },
+    showAmount: { type: Boolean, default: true },
+    showDescription: { type: Boolean, default: true },
+    showBatchNo: { type: Boolean, default: false },
+    showExpDate: { type: Boolean, default: false },
+    showMfgDate: { type: Boolean, default: false },
+    showSize: { type: Boolean, default: false },
+    showModelNo: { type: Boolean, default: false },
+    showSerialNo: { type: Boolean, default: false },
+    showMRP: { type: Boolean, default: false },
+    showUOM: { type: Boolean, default: false },
 
     // Thermal Printer configuration
     thermalLayoutTheme: {

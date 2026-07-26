@@ -46,19 +46,35 @@ export default function DashboardLayout() {
 
   const isActive = (path) => location.pathname === path;
 
-  const navItemClass = (path) => {
-    const active = isActive(path);
-    return `flex items-center rounded-xl font-medium transition-all text-sm ${
-      sidebarOpen ? 'space-x-3 px-3 py-2.5' : 'justify-center px-0 py-2.5 w-full'
-    } ${
-      active
-        ? 'bg-slate-800 text-white border border-slate-700/50'
-        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
-    }`;
+  // New SidebarLink component for clean reused styling
+  const SidebarLink = ({ to, icon: Icon, title, subtitle }) => {
+    const active = isActive(to);
+    return (
+      <Link 
+        to={to} 
+        className={`group flex items-center rounded-xl transition-all duration-200 cursor-pointer ${
+          sidebarOpen ? 'px-3 py-3 space-x-3.5' : 'justify-center px-0 py-3 w-full'
+        } ${
+          active
+            ? 'bg-gradient-to-r from-blue-600/20 to-transparent text-white shadow-sm ring-1 ring-blue-500/20'
+            : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/40 hover:translate-x-1'
+        } relative overflow-hidden`}
+        title={!sidebarOpen ? title : ''}
+      >
+        {active && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-3/5 bg-blue-500 rounded-r-full shadow-[0_0_10px_rgba(59,130,246,0.6)]" />}
+        <Icon 
+          className={`h-[18px] w-[18px] flex-shrink-0 ${active ? 'text-blue-400' : 'text-slate-500 group-hover:text-blue-400 transition-colors duration-200'}`} 
+          strokeWidth={active ? 2.5 : 2} 
+        />
+        {sidebarOpen && (
+          <div className="flex flex-col text-left justify-center">
+            <span className={`text-[15px] tracking-wide ${active ? 'font-semibold' : 'font-medium'}`}>{title}</span>
+            <span className={`text-[12px] font-medium leading-tight mt-0.5 ${active ? 'text-blue-200/90' : 'text-slate-500'}`}>{subtitle}</span>
+          </div>
+        )}
+      </Link>
+    );
   };
-
-  const iconColor = (path) =>
-    isActive(path) ? 'text-indigo-400' : 'text-slate-500';
 
   if (loadingSettings) {
     return (
@@ -99,17 +115,18 @@ export default function DashboardLayout() {
 
       {/* ── Sidebar ───────────────────────────────────────────────────────── */}
       <aside
-        className="dashboard-sidebar"
-        style={{ width: sidebarOpen ? 260 : 60, minWidth: sidebarOpen ? 260 : 60, transition: 'width 0.22s ease, min-width 0.22s ease', overflow: 'hidden' }}
+        className="dashboard-sidebar relative flex flex-col bg-gradient-to-b from-[#0B1023] via-[#111827] to-[#16213E] border-r border-slate-800/50 shadow-2xl z-20"
+        style={{ width: sidebarOpen ? 260 : 60, minWidth: sidebarOpen ? 260 : 60, transition: 'width 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.25s cubic-bezier(0.4, 0, 0.2, 1)', overflow: 'hidden' }}
       >
         {/* Brand Header */}
-        <div className="p-4 border-b border-slate-800 flex items-center justify-between" style={{ minHeight: 65 }}>
+        <div className="p-5 border-b border-slate-800/60 flex items-center justify-between" style={{ minHeight: 72 }}>
           <div className="flex items-center space-x-3 overflow-hidden">
-            <div className="h-9 w-9 bg-indigo-600 rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-600/30 flex-shrink-0">
+            <div className="h-10 w-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/20 flex-shrink-0 relative overflow-hidden">
+              <div className="absolute inset-0 bg-white/10 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
               IB
             </div>
             {sidebarOpen && (
-              <span className="text-xl font-bold tracking-tight text-white whitespace-nowrap">
+              <span className="text-[16px] font-semibold tracking-tight text-white whitespace-nowrap transition-opacity duration-300">
                 Business Analyst with AI
               </span>
             )}
@@ -118,80 +135,73 @@ export default function DashboardLayout() {
           {/* Close / Open toggle button */}
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="flex-shrink-0 flex items-center justify-center h-7 w-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 border border-slate-700 transition-all"
+            className="flex-shrink-0 flex items-center justify-center h-8 w-8 rounded-full bg-slate-800/50 hover:bg-slate-700 text-slate-400 hover:text-slate-200 border border-slate-700/50 transition-all duration-300 group"
             title={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
           >
             {sidebarOpen
-              ? <ChevronLeft className="h-3.5 w-3.5" />
-              : <ChevronRight className="h-3.5 w-3.5" />
+              ? <ChevronLeft className="h-4 w-4 group-hover:-translate-x-0.5 transition-transform" />
+              : <ChevronRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
             }
           </button>
         </div>
 
         {/* Nav Links */}
-        <div className="flex-1 p-3 space-y-1 overflow-y-auto overflow-x-hidden">
+        <div className="flex-1 p-4 space-y-1.5 overflow-y-auto overflow-x-hidden sidebar-scrollbar">
           {sidebarOpen && (
-            <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider px-3 mb-2">
+            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest px-3 mb-3 mt-2">
               Workspace Modules
             </div>
           )}
 
-          <Link to="/dashboard" className={navItemClass('/dashboard')} title={!sidebarOpen ? 'Dashboard' : ''}>
-            <Sliders className={`h-4 w-4 flex-shrink-0 ${iconColor('/dashboard')}`} />
-            {sidebarOpen && <span>Dashboard</span>}
-          </Link>
-
-          <Link to="/sales/create" className={navItemClass('/sales/create')} title={!sidebarOpen ? 'Add Sale' : ''}>
-            <ShoppingCart className={`h-4 w-4 flex-shrink-0 ${iconColor('/sales/create')}`} />
-            {sidebarOpen && <span>Add Sale</span>}
-          </Link>
-
-          <Link to="/purchases/create" className={navItemClass('/purchases/create')} title={!sidebarOpen ? 'Add Purchase' : ''}>
-            <ShoppingBag className={`h-4 w-4 flex-shrink-0 ${iconColor('/purchases/create')}`} />
-            {sidebarOpen && <span>Add Purchase</span>}
-          </Link>
-
-          <Link to="/stock" className={navItemClass('/stock')} title={!sidebarOpen ? 'Stock' : ''}>
-            <Package className={`h-4 w-4 flex-shrink-0 ${iconColor('/stock')}`} />
-            {sidebarOpen && <span>Stock</span>}
-          </Link>
-
-
-          <Link to="/forecast" className={navItemClass('/forecast')} title={!sidebarOpen ? 'Demand Forecast' : ''}>
-            <BarChart2 className={`h-4 w-4 flex-shrink-0 ${iconColor('/forecast')}`} />
-            {sidebarOpen && <span>Demand Forecast</span>}
-          </Link>
+          <SidebarLink to="/dashboard" icon={Sliders} title="Dashboard" subtitle="View business overview" />
+          <SidebarLink to="/sales/create" icon={ShoppingCart} title="Add Sale" subtitle="Create a new invoice" />
+          <SidebarLink to="/purchases/create" icon={ShoppingBag} title="Add Purchase" subtitle="Record a purchase bill" />
+          <SidebarLink to="/stock" icon={Package} title="Stock" subtitle="Manage your inventory" />
+          <SidebarLink to="/forecast" icon={BarChart2} title="Demand Forecast" subtitle="AI powered predictions" />
 
           {user?.role === 'Admin' && (
             <>
               {sidebarOpen && (
-                <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider px-3 mt-6 mb-2">
-                  Management
-                </div>
+                <>
+                  <div className="border-t border-slate-800/60 mx-3 mt-6 mb-4" />
+                  <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest px-3 mb-3">
+                    Management
+                  </div>
+                </>
               )}
-              {!sidebarOpen && <div className="border-t border-slate-800 my-2" />}
+              {!sidebarOpen && <div className="border-t border-slate-800/60 my-4 mx-2" />}
 
-              <Link to="/reports" className={navItemClass('/reports')} title={!sidebarOpen ? 'Reports' : ''}>
-                <TrendingUp className={`h-4 w-4 flex-shrink-0 ${iconColor('/reports')}`} />
-                {sidebarOpen && <span>Reports</span>}
-              </Link>
+              <SidebarLink to="/reports" icon={TrendingUp} title="Reports" subtitle="Business analytics" />
 
               <div className="flex flex-col">
-                <Link to="/settings/general" className={`flex items-center rounded-xl font-medium transition-all text-sm ${
-                  sidebarOpen ? 'space-x-3 px-3 py-2.5' : 'justify-center px-0 py-2.5 w-full'
-                } ${
-                  location.pathname.startsWith('/settings')
-                    ? 'bg-slate-800 text-white border border-slate-700/50'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
-                }`} title={!sidebarOpen ? 'Settings' : ''}>
-                  <Settings className={`h-4 w-4 flex-shrink-0 ${location.pathname.startsWith('/settings') ? 'text-indigo-400' : 'text-slate-500'}`} />
-                  {sidebarOpen && <span>Settings</span>}
+                <Link 
+                  to="/settings/general" 
+                  className={`group flex items-center rounded-xl transition-all duration-200 cursor-pointer ${
+                    sidebarOpen ? 'px-3 py-3 space-x-3.5' : 'justify-center px-0 py-3 w-full'
+                  } ${
+                    location.pathname.startsWith('/settings')
+                      ? 'bg-gradient-to-r from-blue-600/20 to-transparent text-white shadow-sm ring-1 ring-blue-500/20'
+                      : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/40 hover:translate-x-1'
+                  } relative overflow-hidden`}
+                  title={!sidebarOpen ? 'Settings' : ''}
+                >
+                  {location.pathname.startsWith('/settings') && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-3/5 bg-blue-500 rounded-r-full shadow-[0_0_10px_rgba(59,130,246,0.6)]" />}
+                  <Settings 
+                    className={`h-[18px] w-[18px] flex-shrink-0 ${location.pathname.startsWith('/settings') ? 'text-blue-400' : 'text-slate-500 group-hover:text-blue-400 transition-colors duration-200'}`} 
+                    strokeWidth={location.pathname.startsWith('/settings') ? 2.5 : 2} 
+                  />
+                  {sidebarOpen && (
+                    <div className="flex flex-col text-left justify-center">
+                      <span className={`text-[15px] tracking-wide ${location.pathname.startsWith('/settings') ? 'font-semibold' : 'font-medium'}`}>Settings</span>
+                      <span className={`text-[12px] font-medium leading-tight mt-0.5 ${location.pathname.startsWith('/settings') ? 'text-blue-200/90' : 'text-slate-500'}`}>App configuration</span>
+                    </div>
+                  )}
                 </Link>
                 {sidebarOpen && location.pathname.startsWith('/settings') && (
-                  <div className="ml-8 mt-1 flex flex-col gap-1">
-                    <Link to="/settings/general" className={`text-xs px-3 py-2 rounded-lg transition-colors ${location.pathname === '/settings/general' ? 'text-white bg-slate-700/50' : 'text-slate-400 hover:text-slate-200'}`}>General</Link>
-                    <Link to="/settings/print" className={`text-xs px-3 py-2 rounded-lg transition-colors ${location.pathname === '/settings/print' ? 'text-white bg-slate-700/50' : 'text-slate-400 hover:text-slate-200'}`}>Print</Link>
-                    <Link to="/settings/profile" className={`text-xs px-3 py-2 rounded-lg transition-colors ${location.pathname === '/settings/profile' ? 'text-white bg-slate-700/50' : 'text-slate-400 hover:text-slate-200'}`}>Profile</Link>
+                  <div className="ml-10 mt-1.5 flex flex-col gap-1.5">
+                    <Link to="/settings/general" className={`text-[13px] px-3 py-2 rounded-lg transition-all duration-200 font-medium ${location.pathname === '/settings/general' ? 'text-white bg-slate-800/80 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:translate-x-1'}`}>General</Link>
+                    <Link to="/settings/print" className={`text-[13px] px-3 py-2 rounded-lg transition-all duration-200 font-medium ${location.pathname === '/settings/print' ? 'text-white bg-slate-800/80 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:translate-x-1'}`}>Print</Link>
+                    <Link to="/settings/profile" className={`text-[13px] px-3 py-2 rounded-lg transition-all duration-200 font-medium ${location.pathname === '/settings/profile' ? 'text-white bg-slate-800/80 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:translate-x-1'}`}>Profile</Link>
                   </div>
                 )}
               </div>
@@ -200,34 +210,34 @@ export default function DashboardLayout() {
         </div>
 
         {/* Footer */}
-        <div className="p-3 border-t border-slate-800 bg-slate-950/40 space-y-2">
+        <div className="p-4 border-t border-slate-800/60 bg-slate-900/30 space-y-3">
           <Link
             to="/profile"
-            className="flex items-center rounded-xl px-2 py-1.5 group hover:bg-slate-900/60 transition-all"
+            className="flex items-center rounded-2xl p-2 group hover:bg-slate-800/60 transition-all duration-200 border border-transparent hover:border-slate-700/50 shadow-sm"
             title={!sidebarOpen ? user?.name : ''}
           >
-            <div className="h-8 w-8 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-xs uppercase flex-shrink-0">
+            <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-inner flex items-center justify-center font-bold text-sm uppercase flex-shrink-0">
               {user?.name?.substring(0, 2)}
             </div>
             {sidebarOpen && (
               <>
-                <div className="truncate flex-1 min-w-0 ml-3">
-                  <div className="text-xs font-semibold text-slate-200 truncate">{user?.name}</div>
-                  <div className="text-[10px] text-slate-500 font-mono capitalize">
-                    <span>{user?.role}</span>
+                <div className="truncate flex-1 min-w-0 ml-3 flex flex-col justify-center">
+                  <div className="text-[14px] font-semibold text-slate-100 truncate">{user?.name}</div>
+                  <div className="text-[11px] text-slate-400 font-medium capitalize mt-0.5 tracking-wide">
+                    {user?.role}
                   </div>
                 </div>
-                <UserCircle className="h-3.5 w-3.5 text-slate-600 group-hover:text-indigo-400 flex-shrink-0 transition-colors ml-2" />
+                <UserCircle className="h-4 w-4 text-slate-500 group-hover:text-indigo-400 flex-shrink-0 transition-colors ml-2" />
               </>
             )}
           </Link>
 
           <button
             onClick={handleLogout}
-            className={`w-full flex items-center justify-center text-xs bg-slate-900 hover:bg-slate-800 hover:text-red-400 text-slate-400 py-2 rounded-lg border border-slate-800 transition-all ${sidebarOpen ? 'space-x-2' : ''}`}
+            className={`w-full flex items-center justify-center text-[13px] font-medium bg-slate-800/50 hover:bg-red-950/40 hover:text-red-400 hover:border-red-900/50 text-slate-300 py-2.5 rounded-xl border border-slate-700/50 transition-all duration-200 shadow-sm group ${sidebarOpen ? 'space-x-2' : ''}`}
             title={!sidebarOpen ? 'Logout' : ''}
           >
-            <LogOut className="h-3.5 w-3.5 flex-shrink-0" />
+            <LogOut className="h-4 w-4 flex-shrink-0 group-hover:-translate-x-0.5 transition-transform" />
             {sidebarOpen && <span>Logout</span>}
           </button>
         </div>

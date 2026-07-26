@@ -28,7 +28,13 @@ export const AuthProvider = ({ children }) => {
         }
       } catch (err) {
         console.error('Session initialization error:', err.message);
-        handleLogout();
+        if (err.response && (err.response.status === 401 || err.response.status === 403)) {
+          handleLogout();
+        } else {
+          // If it's a network error or 500, we don't want to force logout.
+          // Just set token so they don't get redirected to login, though the UI might show offline errors.
+          setToken(storedToken);
+        }
       } finally {
         setLoading(false);
       }

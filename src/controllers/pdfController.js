@@ -12,6 +12,9 @@ const getInvoiceHTML = (invoice, store, template) => {
   const themeColor = store.regularThemeColor || store.invoiceThemeColor || '#2563eb';
   const isIndianFormat = store.amountInWordsFormat === 'Indian';
   const currencySymbol = isIndianFormat ? '₹' : '$';
+  
+  const invoiceTitle = (store.transactionNames && store.transactionNames['Invoice']) ? store.transactionNames['Invoice'] : 'Tax Invoice';
+
 
   // Helper: Amount decimal and grouping formatter
   const formatAmount = (num) => {
@@ -127,6 +130,7 @@ const getInvoiceHTML = (invoice, store, template) => {
         <div style="margin-bottom: 2px;">Account Number: <strong>${store.bankAccountNumber || ''}</strong></div>
         <div style="margin-bottom: 2px;">IFSC Code: <strong>${store.bankIfscCode || ''}</strong></div>
         ${store.bankBranchName ? `<div style="margin-bottom: 2px;">Branch: <strong>${store.bankBranchName}</strong></div>` : ''}
+        ${store.bankQrCodeUrl ? `<div style="margin-top: 8px;"><img src="${store.bankQrCodeUrl}" style="max-height: 80px;" alt="QR Code" /></div>` : ''}
        </div>`
     : '';
 
@@ -234,17 +238,17 @@ const getInvoiceHTML = (invoice, store, template) => {
       const gstRate = item.gstRate || 0;
       return `
         <tr style="background: ${idx % 2 === 1 ? '#f8fafc' : '#ffffff'};">
-          <td style="text-align: center; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">${idx + 1}</td>
-          <td style="border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px; font-weight: 600;">${item.description}</td>
-          <td style="text-align: center; font-family: monospace; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">${hsn}</td>
-          <td style="text-align: center; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">${item.quantity}</td>
-          <td style="text-align: right; font-family: monospace; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">${currencySymbol}${formatAmount(rate)}</td>
-          <td style="text-align: right; font-family: monospace; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">
+          ${store.showSNo !== false ? `<td style="text-align: center; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">${idx + 1}</td>` : ''}
+          ${store.showDescription !== false ? `<td style="border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px; font-weight: 600;">${item.description}</td>` : ''}
+          ${store.showHSN !== false ? `<td style="text-align: center; font-family: monospace; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">${hsn}</td>` : ''}
+          ${store.showQuantity !== false ? `<td style="text-align: center; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">${item.quantity}</td>` : ''}
+          ${store.showRate !== false ? `<td style="text-align: right; font-family: monospace; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">${currencySymbol}${formatAmount(rate)}</td>` : ''}
+          ${store.showDiscount !== false ? `<td style="text-align: right; font-family: monospace; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">
             ${disc > 0 ? `${currencySymbol}${formatAmount(disc)} (${discPct}%)` : `${currencySymbol}0.00 (0%)`}
-          </td>
-          <td style="text-align: right; font-family: monospace; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">
+          </td>` : ''}
+          ${store.showTax !== false ? `<td style="text-align: right; font-family: monospace; border-right: 1.5px solid #334155; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">
             ${gstRate}%
-          </td>
+          </td>` : ''}
           <td style="text-align: right; font-family: monospace; font-weight: bold; border-bottom: 1px solid #e2e8f0; padding: 6px 8px;">${currencySymbol}${formatAmount(amount)}</td>
         </tr>
       `;
@@ -298,7 +302,7 @@ const getInvoiceHTML = (invoice, store, template) => {
       <html lang="en">
       <head>
         <meta charset="UTF-8">
-        <title>Tax Invoice #${invoice.invoiceNumber}</title>
+        <title>${invoiceTitle} #${invoice.invoiceNumber}</title>
         <style>
           @page { size: ${store.paperSize || 'A4'} ${store.orientation || 'portrait'}; margin: 10mm; }
           body {
@@ -314,7 +318,7 @@ const getInvoiceHTML = (invoice, store, template) => {
           }
           .tally-invoice-container {
             max-width: 800px;
-            margin: auto;
+            margin: ${store.extraSpaceTop || 0}px auto auto auto;
             border: 1.5px solid #334155;
             background: #ffffff;
           }
@@ -507,7 +511,7 @@ const getInvoiceHTML = (invoice, store, template) => {
       </head>
       <body>
         <div class="tally-invoice-container">
-          <div class="tally-title-banner">Tax Invoice</div>
+          <div class="tally-title-banner">${invoiceTitle}</div>
           
           <div class="tally-header-block">
             <div class="tally-logo-box">
@@ -548,26 +552,26 @@ const getInvoiceHTML = (invoice, store, template) => {
           <table class="tally-items-table">
             <thead>
               <tr>
-                <th style="width: 5%; text-align: center;">#</th>
-                <th style="width: 45%;">Item name</th>
-                <th style="width: 10%; text-align: center;">HSC/SAC</th>
-                <th style="width: 8%; text-align: center;">Quantity</th>
-                <th style="width: 10%; text-align: right;">Price/unit</th>
-                <th style="width: 12%; text-align: right;">Discount</th>
-                <th style="width: 10%; text-align: right;">GST</th>
+                ${store.showSNo !== false ? `<th style="width: 5%; text-align: center;">#</th>` : ''}
+                ${store.showDescription !== false ? `<th style="width: 45%;">Item name</th>` : ''}
+                ${store.showHSN !== false ? `<th style="width: 10%; text-align: center;">HSC/SAC</th>` : ''}
+                ${store.showQuantity !== false ? `<th style="width: 8%; text-align: center;">Quantity</th>` : ''}
+                ${store.showRate !== false ? `<th style="width: 10%; text-align: right;">Price/unit</th>` : ''}
+                ${store.showDiscount !== false ? `<th style="width: 12%; text-align: right;">Discount</th>` : ''}
+                ${store.showTax !== false ? `<th style="width: 10%; text-align: right;">GST</th>` : ''}
                 <th style="width: 10%; text-align: right;">Amount</th>
               </tr>
             </thead>
             <tbody>
               ${tallyItemRows}
               <tr class="tally-totals-row">
-                <td></td>
-                <td>TOTAL</td>
-                <td></td>
-                <td style="text-align: center;">${totalQty}</td>
-                <td></td>
-                <td style="text-align: right; font-family: monospace;">${currencySymbol}${formatAmount(totalDisc)}</td>
-                <td style="text-align: right; font-family: monospace;">${currencySymbol}${formatAmount(totalTaxAmount)}</td>
+                ${store.showSNo !== false ? `<td></td>` : ''}
+                ${store.showDescription !== false ? `<td>TOTAL</td>` : ''}
+                ${store.showHSN !== false ? `<td></td>` : ''}
+                ${store.showQuantity !== false ? `<td style="text-align: center;">${totalQty}</td>` : ''}
+                ${store.showRate !== false ? `<td></td>` : ''}
+                ${store.showDiscount !== false ? `<td style="text-align: right; font-family: monospace;">${currencySymbol}${formatAmount(totalDisc)}</td>` : ''}
+                ${store.showTax !== false ? `<td style="text-align: right; font-family: monospace;">${currencySymbol}${formatAmount(totalTaxAmount)}</td>` : ''}
                 <td style="text-align: right; font-family: monospace;">${currencySymbol}${formatAmount(totalAmountSum)}</td>
               </tr>
             </tbody>
@@ -698,11 +702,13 @@ const getInvoiceHTML = (invoice, store, template) => {
                 <div class="tally-section-title">Terms & Conditions:</div>
                 <div style="font-weight: 600;">Thanks for doing business with us!</div>
               </div>
+              ${store.printSignature !== false ? `
               <div class="tally-signature-box">
                 <div style="font-size: 9px; font-weight: bold; text-align: right;">For: ${store.customCompanyName || store.shopName}</div>
-                <div class="tally-sig-image">Image</div>
-                <div style="font-size: 9px; font-weight: bold; text-align: right; border-top: 1px dotted #000; padding-top: 3px; width: 130px; margin-left: auto;">Authorized Signatory</div>
+                <div class="tally-sig-image">${store.signatureUrl ? `<img src="${store.signatureUrl}" style="max-height: 100%; max-width: 100%;" />` : 'Image'}</div>
+                <div style="font-size: 9px; font-weight: bold; text-align: right; border-top: 1px dotted #000; padding-top: 3px; width: 130px; margin-left: auto;">${store.signatureText || 'Authorized Signatory'}</div>
               </div>
+              ` : ''}
             </div>
           </div>
         </div>
@@ -726,14 +732,14 @@ const getInvoiceHTML = (invoice, store, template) => {
       
       return `
         <tr style="background: white;">
-          <td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${idx + 1}</td>
-          <td class="bold border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px; word-break: break-word;">${item.description}</td>
-          <td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${hsn}</td>
-          <td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${item.quantity}</td>
-          <td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(rate)}</td>
-          <td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(disc)}</td>
-          <td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(totalGstAmt)} (${gstRate}%)</td>
-          <td class="right bold" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(amount)}</td>
+          ${store.showSNo !== false ? `<td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${idx + 1}</td>` : ''}
+          ${store.showDescription !== false ? `<td class="bold border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px; word-break: break-word;">${item.description}</td>` : ''}
+          ${store.showHSN !== false ? `<td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${hsn}</td>` : ''}
+          ${store.showQuantity !== false ? `<td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${item.quantity}</td>` : ''}
+          ${store.showRate !== false ? `<td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(rate)}</td>` : ''}
+          ${store.showDiscount !== false ? `<td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(disc)}</td>` : ''}
+          ${store.showTax !== false ? `<td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(totalGstAmt)} (${gstRate}%)</td>` : ''}
+          ${store.showAmount !== false ? `<td class="right bold" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(amount)}</td>` : ''}
         </tr>
       `;
     }).join('');
@@ -863,14 +869,14 @@ const getInvoiceHTML = (invoice, store, template) => {
             <table class="item-table">
               <thead>
                 <tr>
-                  <th class="center" style="width: 25px;">#</th>
-                  <th>Item name</th>
-                  <th class="center">HSN/ SAC</th>
-                  <th class="center">Quantity</th>
-                  <th class="right">Price/ unit</th>
-                  <th class="right">Discount</th>
-                  <th class="right">GST</th>
-                  <th class="right" style="border-right: none;">Amount</th>
+                  ${store.showSNo !== false ? `<th class="center" style="width: 25px;">#</th>` : ''}
+                  ${store.showDescription !== false ? `<th>Item name</th>` : ''}
+                  ${store.showHSN !== false ? `<th class="center">HSN/ SAC</th>` : ''}
+                  ${store.showQuantity !== false ? `<th class="center">Quantity</th>` : ''}
+                  ${store.showRate !== false ? `<th class="right">Price/ unit</th>` : ''}
+                  ${store.showDiscount !== false ? `<th class="right">Discount</th>` : ''}
+                  ${store.showTax !== false ? `<th class="right">GST</th>` : ''}
+                  ${store.showAmount !== false ? `<th class="right" style="border-right: none;">Amount</th>` : ''}
                 </tr>
               </thead>
               <tbody>
@@ -989,14 +995,14 @@ const getInvoiceHTML = (invoice, store, template) => {
       
       return `
         <tr style="background: white;">
-          <td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${idx + 1}</td>
-          <td class="bold border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px; word-break: break-word;">${item.description}</td>
-          <td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${hsn}</td>
-          <td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${item.quantity}</td>
-          <td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(rate)}</td>
-          <td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(disc)}</td>
-          <td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(totalGstAmt)} (${gstRate}%)</td>
-          <td class="right bold" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(amount)}</td>
+          ${store.showSNo !== false ? `<td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${idx + 1}</td>` : ''}
+          ${store.showDescription !== false ? `<td class="bold border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px; word-break: break-word;">${item.description}</td>` : ''}
+          ${store.showHSN !== false ? `<td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${hsn}</td>` : ''}
+          ${store.showQuantity !== false ? `<td class="center border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${item.quantity}</td>` : ''}
+          ${store.showRate !== false ? `<td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(rate)}</td>` : ''}
+          ${store.showDiscount !== false ? `<td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(disc)}</td>` : ''}
+          ${store.showTax !== false ? `<td class="right border-r" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(totalGstAmt)} (${gstRate}%)</td>` : ''}
+          ${store.showAmount !== false ? `<td class="right bold" style="border-bottom: 1px solid ${borderColor}; padding: 6px;">${currencySymbol} ${formatAmount(amount)}</td>` : ''}
         </tr>
       `;
     }).join('');
@@ -1157,14 +1163,14 @@ const getInvoiceHTML = (invoice, store, template) => {
             <table class="item-table">
               <thead>
                 <tr>
-                  <th class="center" style="width: 25px;">#</th>
-                  <th>Item name</th>
-                  <th class="center">HSN/ SAC</th>
-                  <th class="center">Quantity</th>
-                  <th class="right">Price/ unit</th>
-                  <th class="right">Discount</th>
-                  <th class="right">GST</th>
-                  <th class="right" style="border-right: none;">Amount</th>
+                  ${store.showSNo !== false ? `<th class="center" style="width: 25px;">#</th>` : ''}
+                  ${store.showDescription !== false ? `<th>Item name</th>` : ''}
+                  ${store.showHSN !== false ? `<th class="center">HSN/ SAC</th>` : ''}
+                  ${store.showQuantity !== false ? `<th class="center">Quantity</th>` : ''}
+                  ${store.showRate !== false ? `<th class="right">Price/ unit</th>` : ''}
+                  ${store.showDiscount !== false ? `<th class="right">Discount</th>` : ''}
+                  ${store.showTax !== false ? `<th class="right">GST</th>` : ''}
+                  ${store.showAmount !== false ? `<th class="right" style="border-right: none;">Amount</th>` : ''}
                 </tr>
               </thead>
               <tbody>
@@ -1401,14 +1407,14 @@ const getInvoiceHTML = (invoice, store, template) => {
               <table>
                 <thead>
                   <tr>
-                    <th class="center" style="width:25px;">#</th>
-                    <th>Item name</th>
-                    <th class="center">HSC/SAC</th>
-                    <th class="center">Quantity</th>
-                    <th class="right">Price/unit</th>
-                    <th class="right">Discount</th>
-                    <th class="right">GST</th>
-                    <th class="right">Amount</th>
+                    ${store.showSNo !== false ? `<th class="center" style="width:25px;">#</th>` : ''}
+                    ${store.showDescription !== false ? `<th>Item name</th>` : ''}
+                    ${store.showHSN !== false ? `<th class="center">HSC/SAC</th>` : ''}
+                    ${store.showQuantity !== false ? `<th class="center">Quantity</th>` : ''}
+                    ${store.showRate !== false ? `<th class="right">Price/unit</th>` : ''}
+                    ${store.showDiscount !== false ? `<th class="right">Discount</th>` : ''}
+                    ${store.showTax !== false ? `<th class="right">GST</th>` : ''}
+                    ${store.showAmount !== false ? `<th class="right">Amount</th>` : ''}
                   </tr>
                 </thead>
                 <tbody>
@@ -1628,15 +1634,15 @@ const getInvoiceHTML = (invoice, store, template) => {
               <table>
                 <thead>
                   <tr>
-                    <th class="center" style="width:25px;">#</th>
-                    <th>Item name</th>
-                    <th class="center">HSC/SAC</th>
-                    <th class="center">Quantity</th>
-                    <th class="right">Price/unit</th>
-                    <th class="right">Discount</th>
-                    <th class="right">CGST</th>
-                    <th class="right">SGST</th>
-                    <th class="right">Amount</th>
+                    ${store.showSNo !== false ? `<th class="center" style="width:25px;">#</th>` : ''}
+                    ${store.showDescription !== false ? `<th>Item name</th>` : ''}
+                    ${store.showHSN !== false ? `<th class="center">HSC/SAC</th>` : ''}
+                    ${store.showQuantity !== false ? `<th class="center">Quantity</th>` : ''}
+                    ${store.showRate !== false ? `<th class="right">Price/unit</th>` : ''}
+                    ${store.showDiscount !== false ? `<th class="right">Discount</th>` : ''}
+                    ${store.showTax !== false ? `<th class="right">CGST</th>` : ''}
+                    ${store.showTax !== false ? `<th class="right">SGST</th>` : ''}
+                    ${store.showAmount !== false ? `<th class="right">Amount</th>` : ''}
                   </tr>
                 </thead>
                 <tbody>
@@ -1740,14 +1746,14 @@ const getInvoiceHTML = (invoice, store, template) => {
       
       return `
         <tr>
-          <td>${idx + 1}</td>
-          <td style="font-weight: bold; text-transform: uppercase;">${item.description}</td>
-          <td class="center">${hsn}</td>
-          <td class="center">${item.quantity}</td>
-          <td class="right">${currencySymbol} ${formatAmount(rate)}</td>
-          <td class="right">${currencySymbol} ${formatAmount(disc)} (${discPct}%)</td>
-          <td class="right">${currencySymbol} ${formatAmount(totalGst)} (${gstRate}%)</td>
-          <td class="right" style="font-weight: bold;">${currencySymbol} ${formatAmount(amount)}</td>
+          ${store.showSNo !== false ? `<td>${idx + 1}</td>` : ''}
+          ${store.showDescription !== false ? `<td style="font-weight: bold; text-transform: uppercase;">${item.description}</td>` : ''}
+          ${store.showHSN !== false ? `<td class="center">${hsn}</td>` : ''}
+          ${store.showQuantity !== false ? `<td class="center">${item.quantity}</td>` : ''}
+          ${store.showRate !== false ? `<td class="right">${currencySymbol} ${formatAmount(rate)}</td>` : ''}
+          ${store.showDiscount !== false ? `<td class="right">${currencySymbol} ${formatAmount(disc)} (${discPct}%)</td>` : ''}
+          ${store.showTax !== false ? `<td class="right">${currencySymbol} ${formatAmount(totalGst)} (${gstRate}%)</td>` : ''}
+          ${store.showAmount !== false ? `<td class="right" style="font-weight: bold;">${currencySymbol} ${formatAmount(amount)}</td>` : ''}
         </tr>
       `;
     }).join('');
@@ -2019,27 +2025,27 @@ const getInvoiceHTML = (invoice, store, template) => {
         <table class="table">
           <thead>
             <tr>
-              <th>#</th>
-              <th>Item name</th>
-              <th class="center">HSC/SAC</th>
-              <th class="center">Quantity</th>
-              <th class="right">Price/unit</th>
-              <th class="right">Discount</th>
-              <th class="right">GST</th>
-              <th class="right">Amount</th>
+              ${store.showSNo !== false ? `<th>#</th>` : ''}
+              ${store.showDescription !== false ? `<th>Item name</th>` : ''}
+              ${store.showHSN !== false ? `<th class="center">HSC/SAC</th>` : ''}
+              ${store.showQuantity !== false ? `<th class="center">Quantity</th>` : ''}
+              ${store.showRate !== false ? `<th class="right">Price/unit</th>` : ''}
+              ${store.showDiscount !== false ? `<th class="right">Discount</th>` : ''}
+              ${store.showTax !== false ? `<th class="right">GST</th>` : ''}
+              ${store.showAmount !== false ? `<th class="right">Amount</th>` : ''}
             </tr>
           </thead>
           <tbody>
             ${gst1ItemRows}
             <tr class="totals-row">
-              <td></td>
-              <td>Total</td>
-              <td></td>
-              <td class="center">${totalQty}</td>
-              <td></td>
-              <td class="right">${currencySymbol} ${formatAmount(totalDisc)}</td>
-              <td class="right">${currencySymbol} ${formatAmount(totalTaxAmount)}</td>
-              <td class="right">${currencySymbol} ${formatAmount(invoice.subTotal + totalTaxAmount)}</td>
+              ${store.showSNo !== false ? `<td></td>` : ''}
+              ${store.showDescription !== false ? `<td>Total</td>` : ''}
+              ${store.showHSN !== false ? `<td></td>` : ''}
+              ${store.showQuantity !== false ? `<td class="center">\${totalQty}</td>` : ''}
+              ${store.showRate !== false ? `<td></td>` : ''}
+              ${store.showDiscount !== false ? `<td class="right">\${currencySymbol} \${formatAmount(totalDisc)}</td>` : ''}
+              ${store.showTax !== false ? `<td class="right">\${currencySymbol} \${formatAmount(totalTaxAmount)}</td>` : ''}
+              ${store.showAmount !== false ? `<td class="right">\${currencySymbol} \${formatAmount(invoice.subTotal + totalTaxAmount)}</td>` : ''}
             </tr>
           </tbody>
         </table>
@@ -2113,7 +2119,7 @@ const getInvoiceHTML = (invoice, store, template) => {
           
           <div class="signature-container">
             <div class="info-text">For : ${store.customCompanyName || store.shopName || ''}</div>
-            <div class="signature-image">Image</div>
+            <div class="signature-image">${store.signatureUrl ? `<img src="${store.signatureUrl}" style="max-height: 100%; max-width: 100%;" />` : 'Image'}</div>
             <div class="info-bold info-text">Authorized Signatory</div>
           </div>
         </div>
@@ -2447,14 +2453,14 @@ const getInvoiceHTML = (invoice, store, template) => {
           <table class="ls-table">
             <thead>
               <tr>
-                <th style="text-align:center;width:24px;">#</th>
-                <th style="text-align:left;">Item name</th>
-                <th style="text-align:center;width:50px;">HSC/SAC</th>
-                <th style="text-align:center;width:50px;">Quantity</th>
-                <th style="text-align:right;width:60px;">Price/unit</th>
-                <th style="text-align:right;width:70px;">Discount</th>
-                <th style="text-align:right;width:70px;">GST</th>
-                <th style="text-align:right;width:60px;">Amount</th>
+                ${store.showSNo !== false ? `<th style="text-align:center;width:24px;">#</th>` : ''}
+                ${store.showDescription !== false ? `<th style="text-align:left;">Item name</th>` : ''}
+                ${store.showHSN !== false ? `<th style="text-align:center;width:50px;">HSC/SAC</th>` : ''}
+                ${store.showQuantity !== false ? `<th style="text-align:center;width:50px;">Quantity</th>` : ''}
+                ${store.showRate !== false ? `<th style="text-align:right;width:60px;">Price/unit</th>` : ''}
+                ${store.showDiscount !== false ? `<th style="text-align:right;width:70px;">Discount</th>` : ''}
+                ${store.showTax !== false ? `<th style="text-align:right;width:70px;">GST</th>` : ''}
+                ${store.showAmount !== false ? `<th style="text-align:right;width:60px;">Amount</th>` : ''}
               </tr>
             </thead>
             <tbody>
@@ -2563,7 +2569,7 @@ const getInvoiceHTML = (invoice, store, template) => {
             </div>
             <div class="ls-footer-col" style="width:30%;display:flex;flex-direction:column;justify-content:space-between;">
               <div style="text-align:right;font-weight:bold;font-size:9px;">For: ${store.customCompanyName || store.shopName}</div>
-              <div class="ls-sig-box">Image</div>
+              <div class="ls-sig-box">${store.signatureUrl ? `<img src="${store.signatureUrl}" style="max-height: 100%; max-width: 100%;" />` : 'Image'}</div>
               <div style="text-align:right;font-weight:bold;font-size:8.5px;border-top:1px dotted #94a3b8;padding-top:3px;">Authorized Signatory</div>
             </div>
           </div>
@@ -2768,14 +2774,14 @@ const getInvoiceHTML = (invoice, store, template) => {
           <table class="l2-table">
             <thead>
               <tr>
-                <th style="text-align:center;width:22px;">#</th>
-                <th style="text-align:left;">Item name</th>
-                <th style="text-align:center;width:50px;">HSC/SAC</th>
-                <th style="text-align:center;width:50px;">Quantity</th>
-                <th style="text-align:right;width:58px;">Price/unit</th>
-                <th style="text-align:right;width:64px;">Discount</th>
-                <th style="text-align:right;width:64px;">GST</th>
-                <th style="text-align:right;width:58px;">Amount</th>
+                ${store.showSNo !== false ? `<th style="text-align:center;width:22px;">#</th>` : ''}
+                ${store.showDescription !== false ? `<th style="text-align:left;">Item name</th>` : ''}
+                ${store.showHSN !== false ? `<th style="text-align:center;width:50px;">HSC/SAC</th>` : ''}
+                ${store.showQuantity !== false ? `<th style="text-align:center;width:50px;">Quantity</th>` : ''}
+                ${store.showRate !== false ? `<th style="text-align:right;width:58px;">Price/unit</th>` : ''}
+                ${store.showDiscount !== false ? `<th style="text-align:right;width:64px;">Discount</th>` : ''}
+                ${store.showTax !== false ? `<th style="text-align:right;width:64px;">GST</th>` : ''}
+                ${store.showAmount !== false ? `<th style="text-align:right;width:58px;">Amount</th>` : ''}
               </tr>
             </thead>
             <tbody>${l2ItemRows}</tbody>
@@ -2879,7 +2885,7 @@ const getInvoiceHTML = (invoice, store, template) => {
             </div>
             <div class="l2-pad" style="width:50%;display:flex;flex-direction:column;min-height:70px;">
               <div class="l2-footer-label">For: ${store.customCompanyName || store.shopName}:</div>
-              <div class="l2-sig-box">Image</div>
+              <div class="l2-sig-box">${store.signatureUrl ? `<img src="${store.signatureUrl}" style="max-height: 100%; max-width: 100%;" />` : 'Image'}</div>
               <div style="text-align:center;font-weight:bold;font-size:8px;color:#334155;border-top:1px dotted #94a3b8;padding-top:3px;margin-top:auto;">Authorized Signatory</div>
             </div>
           </div>
@@ -2986,10 +2992,10 @@ const getInvoiceHTML = (invoice, store, template) => {
           <table class="minimal-table">
             <thead>
               <tr>
-                <th style="width: 10%; text-align: center;">QTY</th>
-                <th style="width: 60%;">DESCRIPTION</th>
-                <th style="width: 15%; text-align: right;">UNIT PRICE</th>
-                <th style="width: 15%; text-align: right;">AMOUNT</th>
+                ${store.showQuantity !== false ? `<th style="width: 10%; text-align: center;">QTY</th>` : ''}
+                ${store.showDescription !== false ? `<th style="width: 60%;">DESCRIPTION</th>` : ''}
+                ${store.showRate !== false ? `<th style="width: 15%; text-align: right;">UNIT PRICE</th>` : ''}
+                ${store.showAmount !== false ? `<th style="width: 15%; text-align: right;">AMOUNT</th>` : ''}
               </tr>
             </thead>
             <tbody>
