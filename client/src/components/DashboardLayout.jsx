@@ -18,6 +18,9 @@ import {
   ShoppingCart,
   ShoppingBag,
   Lock,
+  Wrench,
+  Printer,
+  User,
 } from 'lucide-react';
 
 export default function DashboardLayout() {
@@ -199,9 +202,18 @@ export default function DashboardLayout() {
                 </Link>
                 {sidebarOpen && location.pathname.startsWith('/settings') && (
                   <div className="ml-10 mt-1.5 flex flex-col gap-1.5">
-                    <Link to="/settings/general" className={`text-[13px] px-3 py-2 rounded-lg transition-all duration-200 font-medium ${location.pathname === '/settings/general' ? 'text-white bg-slate-800/80 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:translate-x-1'}`}>General</Link>
-                    <Link to="/settings/print" className={`text-[13px] px-3 py-2 rounded-lg transition-all duration-200 font-medium ${location.pathname === '/settings/print' ? 'text-white bg-slate-800/80 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:translate-x-1'}`}>Print</Link>
-                    <Link to="/settings/profile" className={`text-[13px] px-3 py-2 rounded-lg transition-all duration-200 font-medium ${location.pathname === '/settings/profile' ? 'text-white bg-slate-800/80 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:translate-x-1'}`}>Profile</Link>
+                    <Link to="/settings/general" className={`flex items-center gap-2 text-[13px] px-3 py-2 rounded-lg transition-all duration-200 font-medium ${location.pathname === '/settings/general' ? 'text-white bg-slate-800/80 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:translate-x-1'}`}>
+                      <Wrench className="w-3.5 h-3.5" />
+                      General
+                    </Link>
+                    <Link to="/settings/print" className={`flex items-center gap-2 text-[13px] px-3 py-2 rounded-lg transition-all duration-200 font-medium ${location.pathname === '/settings/print' ? 'text-white bg-slate-800/80 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:translate-x-1'}`}>
+                      <Printer className="w-3.5 h-3.5" />
+                      Print
+                    </Link>
+                    <Link to="/settings/profile" className={`flex items-center gap-2 text-[13px] px-3 py-2 rounded-lg transition-all duration-200 font-medium ${location.pathname === '/settings/profile' ? 'text-white bg-slate-800/80 shadow-sm' : 'text-slate-400 hover:text-slate-200 hover:translate-x-1'}`}>
+                      <User className="w-3.5 h-3.5" />
+                      Profile
+                    </Link>
                   </div>
                 )}
               </div>
