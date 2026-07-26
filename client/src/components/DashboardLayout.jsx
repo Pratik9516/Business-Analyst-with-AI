@@ -158,7 +158,6 @@ export default function DashboardLayout() {
 
           <SidebarLink to="/dashboard" icon={Sliders} title="Dashboard" subtitle="View business overview" />
           <SidebarLink to="/sales/create" icon={ShoppingCart} title="Add Sale" subtitle="Create a new invoice" />
-          <SidebarLink to="/purchases/create" icon={ShoppingBag} title="Add Purchase" subtitle="Record a purchase bill" />
           <SidebarLink to="/stock" icon={Package} title="Stock" subtitle="Manage your inventory" />
           <SidebarLink to="/forecast" icon={BarChart2} title="Demand Forecast" subtitle="AI powered predictions" />
 
