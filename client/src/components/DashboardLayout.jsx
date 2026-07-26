@@ -227,7 +227,6 @@ export default function DashboardLayout() {
                     {user?.role}
                   </div>
                 </div>
-                <UserCircle className="h-4 w-4 text-slate-500 group-hover:text-indigo-400 flex-shrink-0 transition-colors ml-2" />
               </>
             )}
           </Link>
