@@ -108,25 +108,18 @@ export default function InvoicePreview({
           {/* 3 Column Grid */}
           <div className="grid grid-cols-3 gap-2 mb-3">
             <div>
-              <div className="text-gray-700 flex justify-between items-center mb-1"><span className="text-[10px]" style={{ color: s.primaryColor || '#0C7DA8',  }}>Invoice No.:</span><span className="text-[12px] font-bold" style={{ color: s.primaryColor || '#0C7DA8',  }}>#1</span></div>
-              <div className="text-gray-700 flex justify-between"><span>Invoice Date:</span><span>29/05/2020</span></div>
-              <div className="text-gray-700 flex justify-between"><span>Invoice Time:</span><span>12:30 PM</span></div>
-              <div className="text-gray-700 flex justify-between"><span>Place of Supply:</span><span>29-Karnataka</span></div>
-              <div className="text-gray-700 flex justify-between"><span>PO date:</span><span>29/05/2020</span></div>
+              <div className="text-gray-700 flex justify-between items-center mb-1"><span className="text-[10px]" style={{ color: s.primaryColor || '#0C7DA8',  }}>Invoice No.:</span><span className="text-[12px] font-bold" style={{ color: s.primaryColor || '#0C7DA8',  }}>{invoiceNumber}</span></div>
+              <div className="text-gray-700 flex justify-between"><span>Invoice Date:</span><span>{invoiceDate}</span></div>
+              <div className="text-gray-700 flex justify-between"><span>Due Date:</span><span>{dueDate}</span></div>
             </div>
             <div>
               <div className="font-bold text-[10px] mb-1" style={{ color: s.primaryColor || '#0C7DA8',  }}>Bill To:</div>
-              <div className="font-bold">Classic Enterprises Pvt Ltd.</div>
-              <div className="text-gray-700 leading-tight">Mehta Textiles , Marathali Road, Bangalore, Karnataka, 560034</div>
-              <div className="text-gray-700 flex justify-between mt-1"><span>Contact No.:</span><span>1237894560</span></div>
-              <div className="text-gray-700 flex justify-between"><span>GSTIN Number:</span><span>28VGVGV7878V1ZS</span></div>
-              <div className="text-gray-700 flex justify-between"><span>State:</span><span>29-Karnataka</span></div>
+              <div className="font-bold">{partyName}</div>
+              <div className="text-gray-700 leading-tight">{partyAddress}</div>
+              <div className="text-gray-700 flex justify-between mt-1"><span>Contact No.:</span><span>{partyPhone}</span></div>
+              <div className="text-gray-700 flex justify-between"><span>GSTIN:</span><span>{partyGSTIN}</span></div>
             </div>
             <div>
-              <div className="font-bold text-[10px] mb-1" style={{ color: s.primaryColor || '#0C7DA8',  }}>Transportation Details:</div>
-              <div className="text-gray-700 flex justify-between"><span>Transport Name:</span><span className="text-right">ARYION interstate Transport<br/>service</span></div>
-              <div className="text-gray-700 flex justify-between mt-1"><span>Vehicle Number:</span><span>KA BABA 7878</span></div>
-              <div className="text-gray-700 flex justify-between"><span>Delivery Date:</span><span>05- Jun - 2020</span></div>
             </div>
           </div>
 
@@ -145,54 +138,26 @@ export default function InvoicePreview({
               </tr>
             </thead>
             <tbody>
-              <tr className="bg-white border-b border-[#CFCFCF]">
-                {s.showSNo !== false && <td className="p-1 border-r border-[#CFCFCF]">1</td>}
-                {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#CFCFCF]">Crompton Rigged Ceiling Fan- Blue</td>}
-                {s.showHSN !== false && <td className="p-1 border-r border-[#CFCFCF]">1452</td>}
-                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#CFCFCF]">2</td>}
-                {s.showRate !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 1,568.00</td>}
-                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 62.72 (2%)</td>}
-                {s.showTax !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 153.66 (5%)</td>}
-                <td className="p-1 text-right">₹ 3,275.94</td>
-              </tr>
-              <tr className="bg-white border-b border-[#CFCFCF]">
-                {s.showSNo !== false && <td className="p-1 border-r border-[#CFCFCF]">2</td>}
-                {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#CFCFCF]">Panasonic 10W LED Bulb</td>}
-                {s.showHSN !== false && <td className="p-1 border-r border-[#CFCFCF]">8475</td>}
-                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#CFCFCF]">5 + 1</td>}
-                {s.showRate !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 123.00</td>}
-                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 0.00 (0%)</td>}
-                {s.showTax !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 18.45 (3%)</td>}
-                <td className="p-1 text-right">₹ 645.95</td>
-              </tr>
-              <tr className="bg-white border-b border-[#CFCFCF]">
-                {s.showSNo !== false && <td className="p-1 border-r border-[#CFCFCF]">3</td>}
-                {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#CFCFCF]">Sony BRAVIA 32 inch Android Smart Tv</td>}
-                {s.showHSN !== false && <td className="p-1 border-r border-[#CFCFCF]">4528</td>}
-                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#CFCFCF]">1</td>}
-                {s.showRate !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 45,000.00</td>}
-                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 2,250.00 (5%)</td>}
-                {s.showTax !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 5,130.00 (12%)</td>}
-                <td className="p-1 text-right">₹ 47,880.00</td>
-              </tr>
-              <tr className="bg-white border-b border-[#CFCFCF]">
-                {s.showSNo !== false && <td className="p-1 border-r border-[#CFCFCF]">4</td>}
-                {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#CFCFCF]">Sony BRAVIA 32 inch Android Smart Tv</td>}
-                {s.showHSN !== false && <td className="p-1 border-r border-[#CFCFCF]">4528</td>}
-                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#CFCFCF]">1</td>}
-                {s.showRate !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 45,000.00</td>}
-                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 0.00 (0%)</td>}
-                {s.showTax !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 5,400.00 (12%)</td>}
-                <td className="p-1 text-right">₹ 50,400.00</td>
-              </tr>
+              {dItems.map((item, idx) => (
+                <tr key={idx} className="bg-white border-b border-[#CFCFCF]">
+                  {s.showSNo !== false && <td className="p-1 border-r border-[#CFCFCF]">{idx + 1}</td>}
+                  {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#CFCFCF]">{item.itemDescription}</td>}
+                  {s.showHSN !== false && <td className="p-1 border-r border-[#CFCFCF]">{item.hsnCode}</td>}
+                  {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#CFCFCF]">{item.quantity}</td>}
+                  {s.showRate !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">{currencySymbol} {formatAmount(item.price)}</td>}
+                  {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">{currencySymbol} {formatAmount(item.discount)}</td>}
+                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">{currencySymbol} {formatAmount(item.cgst + item.sgst)}</td>}
+                  <td className="p-1 text-right">{currencySymbol} {formatAmount(item.totalAmount)}</td>
+                </tr>
+              ))}
               {/* Total Row */}
               <tr className="text-white font-bold border-b border-[#CFCFCF]" style={{ backgroundColor: s.primaryColor || '#0C7DA8',  }}>
                 <td colSpan={1 + (s.showSNo !== false ? 1 : 0) + (s.showDescription !== false ? 1 : 0) + (s.showHSN !== false ? 1 : 0) - 1} className="p-1 border-r border-[#CFCFCF]">Total</td>
-                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#CFCFCF]">9 + 1</td>}
+                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#CFCFCF]">{totalQuantity}</td>}
                 {s.showRate !== false && <td className="p-1 border-r border-[#CFCFCF]"></td>}
-                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 2,312.72</td>}
-                {s.showTax !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">₹ 10,702.11</td>}
-                <td className="p-1 text-right">₹ 1,02,201.89</td>
+                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">{currencySymbol} {formatAmount(totalDiscount)}</td>}
+                {s.showTax !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">{currencySymbol} {formatAmount(totalTax)}</td>}
+                <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
             </tbody>
           </table>
@@ -246,56 +211,32 @@ export default function InvoicePreview({
                 <tbody>
                   <tr className="border-b border-[#CFCFCF]">
                     <td className="p-1 border-r border-[#CFCFCF]">Sub Total</td>
-                    <td className="p-1 text-right">₹ 93,751.00</td>
+                    <td className="p-1 text-right">{currencySymbol} {formatAmount(subTotal)}</td>
                   </tr>
                   <tr className="border-b border-[#CFCFCF]">
                     <td className="p-1 border-r border-[#CFCFCF]">Discount</td>
-                    <td className="p-1 text-right">₹ 2,312.72</td>
+                    <td className="p-1 text-right">{currencySymbol} {formatAmount(totalDiscount)}</td>
                   </tr>
-                  {s.taxDetails !== false && (
-                    <>
-                      <tr className="border-b border-[#CFCFCF]">
-                        <td className="p-1 border-r border-[#CFCFCF]">IGST@3%</td>
-                        <td className="p-1 text-right">₹ 18.45</td>
-                      </tr>
-                      <tr className="border-b border-[#CFCFCF]">
-                        <td className="p-1 border-r border-[#CFCFCF]">IGST@5%</td>
-                        <td className="p-1 text-right">₹ 153.66</td>
-                      </tr>
-                      <tr className="border-b border-[#CFCFCF]">
-                        <td className="p-1 border-r border-[#CFCFCF]">IGST@12%</td>
-                        <td className="p-1 text-right">₹ 10,530.00</td>
-                      </tr>
-                      <tr className="border-b border-[#CFCFCF]">
-                        <td className="p-1 border-r border-[#CFCFCF]">Ad. CESS</td>
-                        <td className="p-1 text-right">₹ 61.50</td>
-                      </tr>
-                    </>
+                  <tr className="border-b border-[#CFCFCF]">
+                    <td className="p-1 border-r border-[#CFCFCF]">Total Tax</td>
+                    <td className="p-1 text-right">{currencySymbol} {formatAmount(totalTax)}</td>
+                  </tr>
+                  <tr className="bg-gray-100 font-bold border-b border-[#CFCFCF]">
+                    <td className="p-1 border-r border-[#CFCFCF]">Grand Total</td>
+                    <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
+                  </tr>
+                  {received > 0 && (
+                    <tr className="border-b border-[#CFCFCF]">
+                      <td className="p-1 border-r border-[#CFCFCF]">Received</td>
+                      <td className="p-1 text-right">{currencySymbol} {formatAmount(received)}</td>
+                    </tr>
                   )}
-                  <tr className="border-b border-[#CFCFCF]">
-                    <td className="p-1 border-r border-[#CFCFCF]">Shipping</td>
-                    <td className="p-1 text-right">₹ 250.00</td>
-                  </tr>
-                  <tr className="border-b border-[#CFCFCF]">
-                    <td className="p-1 border-r border-[#CFCFCF]">Round off</td>
-                    <td className="p-1 text-right">₹ 0.11</td>
-                  </tr>
-                  <tr className="text-white font-bold border-b border-[#CFCFCF]" style={{ backgroundColor: s.primaryColor || '#0C7DA8',  }}>
-                    <td className="p-1 border-r border-[#CFCFCF]">Total</td>
-                    <td className="p-1 text-right">₹ 1,02,452.00</td>
-                  </tr>
-                  <tr className="border-b border-[#CFCFCF]">
-                    <td className="p-1 border-r border-[#CFCFCF]">Received</td>
-                    <td className="p-1 text-right">₹ 50,000.00</td>
-                  </tr>
-                  <tr className="border-b border-[#CFCFCF]">
-                    <td className="p-1 border-r border-[#CFCFCF]">Balance</td>
-                    <td className="p-1 text-right">₹ 52,452.00</td>
-                  </tr>
-                  <tr className="text-white font-bold border-b border-[#CFCFCF]" style={{ backgroundColor: s.primaryColor || '#0C7DA8',  }}>
-                    <td className="p-1 border-r border-[#CFCFCF]">You Saved</td>
-                    <td className="p-1 text-right">₹ 30.32.00</td>
-                  </tr>
+                  {balance > 0 && (
+                    <tr className="border-b border-[#CFCFCF]">
+                      <td className="p-1 border-r border-[#CFCFCF]">Balance</td>
+                      <td className="p-1 text-right">{currencySymbol} {formatAmount(balance)}</td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>
@@ -349,24 +290,17 @@ export default function InvoicePreview({
           <div className="grid grid-cols-3 gap-2 mb-3">
             <div>
               <div className="font-bold text-[10px] mb-1" style={{ color: s.primaryColor || '#E61C35',  }}>Bill To:</div>
-              <div className="font-bold">Classic Enterprises Pvt Ltd.</div>
-              <div className="text-gray-700 leading-tight">Mehta Textiles , Marathali Road, Bangalore, Karnataka, 560034</div>
-              <div className="text-gray-700 flex justify-between mt-1"><span>Contact No.:</span><span>1237894560</span></div>
-              <div className="text-gray-700 flex justify-between"><span>GSTIN Number:</span><span>28VGVGV7878V1ZS</span></div>
-              <div className="text-gray-700 flex justify-between"><span>State:</span><span>29-Karnataka</span></div>
+              <div className="font-bold">{partyName}</div>
+              <div className="text-gray-700 leading-tight">{partyAddress}</div>
+              <div className="text-gray-700 flex justify-between mt-1"><span>Contact No.:</span><span>{partyPhone}</span></div>
+              <div className="text-gray-700 flex justify-between"><span>GSTIN:</span><span>{partyGSTIN}</span></div>
             </div>
             <div>
-              <div className="font-bold text-[10px] mb-1" style={{ color: s.primaryColor || '#E61C35',  }}>Transportation Details:</div>
-              <div className="text-gray-700 flex justify-between"><span>Transport Name:</span><span className="text-right">ARYION interstate Transport<br/>service</span></div>
-              <div className="text-gray-700 flex justify-between mt-1"><span>Vehicle Number:</span><span>KA BABA 7878</span></div>
-              <div className="text-gray-700 flex justify-between"><span>Delivery Date:</span><span>05- Jun - 2020</span></div>
             </div>
             <div>
-              <div className="text-gray-700 flex justify-between mt-4"><span>Invoice No.:</span><span>#1</span></div>
-              <div className="text-gray-700 flex justify-between"><span>Invoice Date:</span><span>29/05/2020</span></div>
-              <div className="text-gray-700 flex justify-between"><span>Invoice Time:</span><span>12:30 PM</span></div>
-              <div className="text-gray-700 flex justify-between"><span>Place of Supply:</span><span>29-Karnataka</span></div>
-              <div className="text-gray-700 flex justify-between"><span>PO date:</span><span>29/05/2020</span></div>
+              <div className="text-gray-700 flex justify-between mt-4"><span>Invoice No.:</span><span>{invoiceNumber}</span></div>
+              <div className="text-gray-700 flex justify-between"><span>Invoice Date:</span><span>{invoiceDate}</span></div>
+              <div className="text-gray-700 flex justify-between"><span>Due Date:</span><span>{dueDate}</span></div>
             </div>
           </div>
 
@@ -385,54 +319,26 @@ export default function InvoicePreview({
               </tr>
             </thead>
             <tbody>
-              <tr className="bg-white border-b border-[#D0D0D0]">
-                {s.showSNo !== false && <td className="p-1 border-r border-[#D0D0D0]">1</td>}
-                {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#D0D0D0]">Crompton Rigged Ceiling Fan- Blue</td>}
-                {s.showHSN !== false && <td className="p-1 border-r border-[#D0D0D0]">1452</td>}
-                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#D0D0D0]">2</td>}
-                {s.showRate !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 1,568.00</td>}
-                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 62.72 (2%)</td>}
-                {s.showTax !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 153.66 (5%)</td>}
-                <td className="p-1 text-right">₹ 3,275.94</td>
-              </tr>
-              <tr className="bg-white border-b border-[#D0D0D0]">
-                {s.showSNo !== false && <td className="p-1 border-r border-[#D0D0D0]">2</td>}
-                {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#D0D0D0]">Panasonic 10W LED Bulb</td>}
-                {s.showHSN !== false && <td className="p-1 border-r border-[#D0D0D0]">8475</td>}
-                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#D0D0D0]">5 + 1</td>}
-                {s.showRate !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 123.00</td>}
-                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 0.00 (0%)</td>}
-                {s.showTax !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 18.45 (3%)</td>}
-                <td className="p-1 text-right">₹ 645.95</td>
-              </tr>
-              <tr className="bg-white border-b border-[#D0D0D0]">
-                {s.showSNo !== false && <td className="p-1 border-r border-[#D0D0D0]">3</td>}
-                {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#D0D0D0]">Sony BRAVIA 32 inch Android Smart Tv</td>}
-                {s.showHSN !== false && <td className="p-1 border-r border-[#D0D0D0]">4528</td>}
-                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#D0D0D0]">1</td>}
-                {s.showRate !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 45,000.00</td>}
-                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 2,250.00 (5%)</td>}
-                {s.showTax !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 5,130.00 (12%)</td>}
-                <td className="p-1 text-right">₹ 47,880.00</td>
-              </tr>
-              <tr className="bg-white border-b border-[#D0D0D0]">
-                {s.showSNo !== false && <td className="p-1 border-r border-[#D0D0D0]">4</td>}
-                {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#D0D0D0]">Sony BRAVIA 32 inch Android Smart Tv</td>}
-                {s.showHSN !== false && <td className="p-1 border-r border-[#D0D0D0]">4528</td>}
-                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#D0D0D0]">1</td>}
-                {s.showRate !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 45,000.00</td>}
-                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 0.00 (0%)</td>}
-                {s.showTax !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 5,400.00 (12%)</td>}
-                <td className="p-1 text-right">₹ 50,400.00</td>
-              </tr>
+              {dItems.map((item, idx) => (
+                <tr key={idx} className="bg-white border-b border-[#D0D0D0]">
+                  {s.showSNo !== false && <td className="p-1 border-r border-[#D0D0D0]">{idx + 1}</td>}
+                  {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#D0D0D0]">{item.itemDescription}</td>}
+                  {s.showHSN !== false && <td className="p-1 border-r border-[#D0D0D0]">{item.hsnCode}</td>}
+                  {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#D0D0D0]">{item.quantity}</td>}
+                  {s.showRate !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">{currencySymbol} {formatAmount(item.price)}</td>}
+                  {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">{currencySymbol} {formatAmount(item.discount)}</td>}
+                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">{currencySymbol} {formatAmount(item.cgst + item.sgst)}</td>}
+                  <td className="p-1 text-right">{currencySymbol} {formatAmount(item.totalAmount)}</td>
+                </tr>
+              ))}
               {/* Total Row */}
               <tr className="text-white font-bold border-b border-[#D0D0D0]" style={{ backgroundColor: s.primaryColor || '#E61C35',  }}>
                 <td colSpan={1 + (s.showSNo !== false ? 1 : 0) + (s.showDescription !== false ? 1 : 0) + (s.showHSN !== false ? 1 : 0) - 1} className="p-1 border-r border-[#D0D0D0]">Total</td>
-                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#D0D0D0]">9 + 1</td>}
+                {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#D0D0D0]">{totalQuantity}</td>}
                 {s.showRate !== false && <td className="p-1 border-r border-[#D0D0D0]"></td>}
-                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 2,312.72</td>}
-                {s.showTax !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">₹ 10,702.11</td>}
-                <td className="p-1 text-right">₹ 1,02,201.89</td>
+                {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">{currencySymbol} {formatAmount(totalDiscount)}</td>}
+                {s.showTax !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">{currencySymbol} {formatAmount(totalTax)}</td>}
+                <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
             </tbody>
           </table>
@@ -522,19 +428,23 @@ export default function InvoicePreview({
                   </tr>
                   <tr className="text-white font-bold border-b border-[#D0D0D0]" style={{ backgroundColor: s.primaryColor || '#E61C35',  }}>
                     <td className="p-1 border-r border-[#D0D0D0]">Total</td>
-                    <td className="p-1 text-right">₹ 1,02,452.00</td>
+                    <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
                   </tr>
-                  <tr className="border-b border-[#D0D0D0]">
-                    <td className="p-1 border-r border-[#D0D0D0]">Received</td>
-                    <td className="p-1 text-right">₹ 50,000.00</td>
-                  </tr>
-                  <tr className="border-b border-[#D0D0D0]">
-                    <td className="p-1 border-r border-[#D0D0D0]">Balance</td>
-                    <td className="p-1 text-right">₹ 52,452.00</td>
-                  </tr>
+                  {received > 0 && (
+                    <tr className="border-b border-[#D0D0D0]">
+                      <td className="p-1 border-r border-[#D0D0D0]">Received</td>
+                      <td className="p-1 text-right">{currencySymbol} {formatAmount(received)}</td>
+                    </tr>
+                  )}
+                  {balance > 0 && (
+                    <tr className="border-b border-[#D0D0D0]">
+                      <td className="p-1 border-r border-[#D0D0D0]">Balance</td>
+                      <td className="p-1 text-right">{currencySymbol} {formatAmount(balance)}</td>
+                    </tr>
+                  )}
                   <tr className="text-white font-bold border-b border-[#D0D0D0]" style={{ backgroundColor: s.primaryColor || '#E61C35',  }}>
                     <td className="p-1 border-r border-[#D0D0D0]">You Saved</td>
-                    <td className="p-1 text-right">₹ 30.32.00</td>
+                    <td className="p-1 text-right">{currencySymbol} {formatAmount(totalDiscount)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -588,18 +498,16 @@ export default function InvoicePreview({
           </div>
           <div className="grid grid-cols-3 border-b border-[#BDBDBD]">
             <div className="p-2 border-r border-[#BDBDBD]">
-              <div className="font-bold text-gray-900 mb-0.5">Classic enterprises</div>
-              <div className="text-gray-600 leading-tight">Plot No. 1, Shop No. 8, Koramangala, Banglore, 560034</div>
-              <div className="text-gray-600 mt-1">Contact No.: 8888888888</div>
+              <div className="font-bold text-gray-900 mb-0.5">{partyName}</div>
+              <div className="text-gray-600 leading-tight">{partyAddress}</div>
+              <div className="text-gray-600 mt-1">Contact No.: {partyPhone}</div>
             </div>
             <div className="p-2 border-r border-[#BDBDBD]">
-              <div className="text-gray-600 leading-tight">Mehta Textiles, Marathalli Road, Banglore, Karnataka, 560034</div>
             </div>
             <div className="p-2 text-right">
-              <div className="text-gray-700 mb-0.5">Invoice No.: Inv. 101</div>
-              <div className="text-gray-700 mb-0.5">Date: 02-07-2019</div>
-              <div className="text-gray-700 mb-0.5">Time: 12:30 PM</div>
-              <div className="text-gray-700">Due Date: 17-07-2019</div>
+              <div className="text-gray-700 mb-0.5">Invoice No.: {invoiceNumber}</div>
+              <div className="text-gray-700 mb-0.5">Date: {invoiceDate}</div>
+              <div className="text-gray-700">Due Date: {dueDate}</div>
             </div>
           </div>
 
@@ -619,34 +527,26 @@ export default function InvoicePreview({
                 </tr>
               </thead>
               <tbody>
-                <tr className="bg-white border-b border-[#BDBDBD]">
-                  {s.showSNo !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">1</td>}
-                  {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#BDBDBD]">ITEM 1</td>}
-                  {s.showHSN !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">1234</td>}
-                  {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">1+1</td>}
-                  {s.showRate !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 10.00</td>}
-                  {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 0.10 (1%)</td>}
-                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 0.50 (5%)</td>}
-                  <td className="p-1 text-right font-bold">₹ 10.40</td>
-                </tr>
-                <tr className="bg-white border-b border-[#BDBDBD]">
-                  {s.showSNo !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">2</td>}
-                  {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#BDBDBD]">ITEM 2</td>}
-                  {s.showHSN !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">6325</td>}
-                  {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">1</td>}
-                  {s.showRate !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 30.00</td>}
-                  {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 0.00 (0%)</td>}
-                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 5.40 (18%)</td>}
-                  <td className="p-1 text-right font-bold">₹ 35.40</td>
-                </tr>
+                {dItems.map((item, idx) => (
+                  <tr key={idx} className="bg-white border-b border-[#BDBDBD]">
+                    {s.showSNo !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">{idx + 1}</td>}
+                    {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#BDBDBD]">{item.itemDescription}</td>}
+                    {s.showHSN !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">{item.hsnCode}</td>}
+                    {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">{item.quantity}</td>}
+                    {s.showRate !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(item.price)}</td>}
+                    {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(item.discount)}</td>}
+                    {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(item.cgst + item.sgst)}</td>}
+                    <td className="p-1 text-right font-bold">{currencySymbol} {formatAmount(item.totalAmount)}</td>
+                  </tr>
+                ))}
                 {/* Total Row */}
                 <tr className="font-bold border-b border-[#BDBDBD] bg-white">
                   <td colSpan={1 + (s.showSNo !== false ? 1 : 0) + (s.showDescription !== false ? 1 : 0) + (s.showHSN !== false ? 1 : 0) - 1} className="p-1 border-r border-[#BDBDBD]">Total</td>
-                  {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">2 + 1</td>}
+                  {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">{totalQuantity}</td>}
                   {s.showRate !== false && <td className="p-1 border-r border-[#BDBDBD]"></td>}
-                  {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 0.10</td>}
-                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 5.90</td>}
-                  <td className="p-1 text-right">₹ 45.80</td>
+                  {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(totalDiscount)}</td>}
+                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(totalTax)}</td>}
+                  <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
                 </tr>
               </tbody>
             </table>
@@ -681,13 +581,13 @@ export default function InvoicePreview({
               {/* Right Amounts Table */}
               <div className="w-[50%] flex flex-col">
                 <div className="text-white font-bold p-1" style={{ backgroundColor: s.primaryColor || '#0C7DA8',  }}>Amounts</div>
-                <div className="flex justify-between p-1"><span>Sub Total</span><span>₹ 45.80</span></div>
-                <div className="flex justify-between p-1"><span>Discount (12%)</span><span>₹ 5.50</span></div>
-                <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Tax (5%)</span><span>₹ 2.02</span></div>
-                <div className="flex justify-between p-1 font-bold"><span>Total</span><span>₹ 42.32</span></div>
-                <div className="flex justify-between p-1"><span>Received</span><span>₹ 12.000</span></div>
-                <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Balance</span><span>₹ 30.32</span></div>
-                <div className="flex justify-between p-1 font-bold"><span>You Saved</span><span>₹ 30.32</span></div>
+                <div className="flex justify-between p-1"><span>Sub Total</span><span>{currencySymbol} {formatAmount(subTotal)}</span></div>
+                <div className="flex justify-between p-1"><span>Discount</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
+                <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Tax</span><span>{currencySymbol} {formatAmount(totalTax)}</span></div>
+                <div className="flex justify-between p-1 font-bold"><span>Total</span><span>{currencySymbol} {formatAmount(grandTotal)}</span></div>
+                {received > 0 && <div className="flex justify-between p-1"><span>Received</span><span>{currencySymbol} {formatAmount(received)}</span></div>}
+                {balance > 0 && <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Balance</span><span>{currencySymbol} {formatAmount(balance)}</span></div>}
+                <div className="flex justify-between p-1 font-bold"><span>You Saved</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
               </div>
             </div>
 
@@ -788,18 +688,16 @@ export default function InvoicePreview({
           </div>
           <div className="grid grid-cols-3 border-b border-[#BDBDBD]">
             <div className="p-2 border-r border-[#BDBDBD]">
-              <div className="font-bold text-gray-900 mb-0.5">Classic enterprises</div>
-              <div className="text-gray-600 leading-tight">Plot No. 1, Shop No. 8, Koramangala, Banglore, 560034</div>
-              <div className="text-gray-600 mt-1">Contact No.: 8888888888</div>
+              <div className="font-bold text-gray-900 mb-0.5">{partyName}</div>
+              <div className="text-gray-600 leading-tight">{partyAddress}</div>
+              <div className="text-gray-600 mt-1">Contact No.: {partyPhone}</div>
             </div>
             <div className="p-2 border-r border-[#BDBDBD]">
-              <div className="text-gray-600 leading-tight">Mehta Textiles, Marathalli Road, Banglore, Karnataka, 560034</div>
             </div>
             <div className="p-2 text-right">
-              <div className="text-gray-700 mb-0.5">Invoice No.: Inv. 101</div>
-              <div className="text-gray-700 mb-0.5">Date: 02-07-2019</div>
-              <div className="text-gray-700 mb-0.5">Time: 12:30 PM</div>
-              <div className="text-gray-700">Due Date: 17-07-2019</div>
+              <div className="text-gray-700 mb-0.5">Invoice No.: {invoiceNumber}</div>
+              <div className="text-gray-700 mb-0.5">Date: {invoiceDate}</div>
+              <div className="text-gray-700">Due Date: {dueDate}</div>
             </div>
           </div>
 
@@ -820,37 +718,28 @@ export default function InvoicePreview({
                 </tr>
               </thead>
               <tbody>
-                <tr className="bg-white border-b border-[#BDBDBD]">
-                  {s.showSNo !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">1</td>}
-                  {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#BDBDBD]">ITEM 1</td>}
-                  {s.showHSN !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">1234</td>}
-                  {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">1+1</td>}
-                  {s.showRate !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 10.00</td>}
-                  {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 0.10 (1%)</td>}
-                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 0.25 (2.5%)</td>}
-                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 0.25 (2.5%)</td>}
-                  <td className="p-1 text-right font-bold">₹ 10.40</td>
-                </tr>
-                <tr className="bg-white border-b border-[#BDBDBD]">
-                  {s.showSNo !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">2</td>}
-                  {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#BDBDBD]">ITEM 2</td>}
-                  {s.showHSN !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">6325</td>}
-                  {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">1</td>}
-                  {s.showRate !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 30.00</td>}
-                  {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 0.00 (0%)</td>}
-                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 2.70 (9%)</td>}
-                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 2.70 (9%)</td>}
-                  <td className="p-1 text-right font-bold">₹ 35.40</td>
-                </tr>
+                {dItems.map((item, idx) => (
+                  <tr key={idx} className="bg-white border-b border-[#BDBDBD]">
+                    {s.showSNo !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">{idx + 1}</td>}
+                    {s.showDescription !== false && <td className="p-1 font-bold border-r border-[#BDBDBD]">{item.itemDescription}</td>}
+                    {s.showHSN !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">{item.hsnCode}</td>}
+                    {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">{item.quantity}</td>}
+                    {s.showRate !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(item.price)}</td>}
+                    {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(item.discount)}</td>}
+                    {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(item.cgst)}</td>}
+                    {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(item.sgst)}</td>}
+                    <td className="p-1 text-right font-bold">{currencySymbol} {formatAmount(item.totalAmount)}</td>
+                  </tr>
+                ))}
                 {/* Total Row */}
                 <tr className="font-bold border-b border-[#BDBDBD] bg-white">
                   <td colSpan={1 + (s.showSNo !== false ? 1 : 0) + (s.showDescription !== false ? 1 : 0) + (s.showHSN !== false ? 1 : 0) - 1} className="p-1 border-r border-[#BDBDBD]">Total</td>
-                  {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">2 + 1</td>}
+                  {s.showQuantity !== false && <td className="p-1 text-center border-r border-[#BDBDBD]">{totalQuantity}</td>}
                   {s.showRate !== false && <td className="p-1 border-r border-[#BDBDBD]"></td>}
-                  {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 0.10</td>}
-                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 2.95</td>}
-                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">₹ 2.95</td>}
-                  <td className="p-1 text-right">₹ 45.80</td>
+                  {s.showDiscount !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(totalDiscount)}</td>}
+                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(totalTax / 2)}</td>}
+                  {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(totalTax / 2)}</td>}
+                  <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
                 </tr>
               </tbody>
             </table>
@@ -885,13 +774,13 @@ export default function InvoicePreview({
               {/* Right Amounts Table */}
               <div className="w-[50%] flex flex-col">
                 <div className="text-white font-bold p-1" style={{ backgroundColor: s.primaryColor || '#8D84E8',  }}>Amounts</div>
-                <div className="flex justify-between p-1"><span>Sub Total</span><span>₹ 45.80</span></div>
-                <div className="flex justify-between p-1"><span>Discount (12%)</span><span>₹ 5.50</span></div>
-                <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Tax (5%)</span><span>₹ 2.02</span></div>
-                <div className="flex justify-between p-1 font-bold"><span>Total</span><span>₹ 42.32</span></div>
-                <div className="flex justify-between p-1"><span>Received</span><span>₹ 12.000</span></div>
-                <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Balance</span><span>₹ 30.32</span></div>
-                <div className="flex justify-between p-1 font-bold"><span>You Saved</span><span>₹ 30.32</span></div>
+                <div className="flex justify-between p-1"><span>Sub Total</span><span>{currencySymbol} {formatAmount(subTotal)}</span></div>
+                <div className="flex justify-between p-1"><span>Discount</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
+                <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Tax</span><span>{currencySymbol} {formatAmount(totalTax)}</span></div>
+                <div className="flex justify-between p-1 font-bold"><span>Total</span><span>{currencySymbol} {formatAmount(grandTotal)}</span></div>
+                {received > 0 && <div className="flex justify-between p-1"><span>Received</span><span>{currencySymbol} {formatAmount(received)}</span></div>}
+                {balance > 0 && <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Balance</span><span>{currencySymbol} {formatAmount(balance)}</span></div>}
+                <div className="flex justify-between p-1 font-bold"><span>You Saved</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
               </div>
             </div>
 
@@ -993,20 +882,17 @@ export default function InvoicePreview({
         <div className="grid grid-cols-3 gap-2 mb-4 text-[9px]">
           <div>
             <div className="font-bold text-[10px] mb-1">Bill To:</div>
-            <div className="font-bold text-gray-900">Classic enterprises</div>
-            <div className="text-gray-600 leading-tight">Plot No. 1, Shop No. 8, Koramangala, Banglore, 560034</div>
-            <div className="text-gray-600 mt-1">Contact No.: 8888888888</div>
+            <div className="font-bold text-gray-900">{partyName}</div>
+            <div className="text-gray-600 leading-tight">{partyAddress}</div>
+            <div className="text-gray-600 mt-1">Contact No.: {partyPhone}</div>
           </div>
           <div>
-            <div className="font-bold text-[10px] mb-1">Shipping To</div>
-            <div className="text-gray-600 leading-tight">Mehta Textiles, Marathalli Road, Banglore, Karnataka, 560034</div>
           </div>
           <div className="text-right">
             <div className="font-bold text-[10px] mb-1">Invoice Details</div>
-            <div className="text-gray-700">Invoice No.: <span className="font-medium">Inv. 101</span></div>
-            <div className="text-gray-700">Date: 02-07-2019</div>
-            <div className="text-gray-700">Time: 12:30 PM</div>
-            <div className="text-gray-700">Due Date: 17-07-2019</div>
+            <div className="text-gray-700">Invoice No.: <span className="font-medium">{invoiceNumber}</span></div>
+            <div className="text-gray-700">Date: {invoiceDate}</div>
+            <div className="text-gray-700">Due Date: {dueDate}</div>
           </div>
         </div>
 
@@ -1026,35 +912,27 @@ export default function InvoicePreview({
               </tr>
             </thead>
             <tbody>
-              <tr className="bg-white border-b border-gray-100">
-                {s.showSNo !== false && <td className="p-1 text-center">1</td>}
-                {s.showDescription !== false && <td className="p-1 font-bold">ITEM 1</td>}
-                {s.showHSN !== false && <td className="p-1 text-center">1234</td>}
-                {s.showQuantity !== false && <td className="p-1 text-center">1+1</td>}
-                {s.showRate !== false && <td className="p-1 text-right">₹ 10.00</td>}
-                {s.showDiscount !== false && <td className="p-1 text-right">₹ 0.10 (1%)</td>}
-                {s.showTax !== false && <td className="p-1 text-right">₹ 0.50 (5%)</td>}
-                <td className="p-1 text-right font-bold">₹ 10.40</td>
-              </tr>
-              <tr className="bg-[#F8FAFC] border-b border-gray-100">
-                {s.showSNo !== false && <td className="p-1 text-center">2</td>}
-                {s.showDescription !== false && <td className="p-1 font-bold">ITEM 2</td>}
-                {s.showHSN !== false && <td className="p-1 text-center">6325</td>}
-                {s.showQuantity !== false && <td className="p-1 text-center">1</td>}
-                {s.showRate !== false && <td className="p-1 text-right">₹ 30.00</td>}
-                {s.showDiscount !== false && <td className="p-1 text-right">₹ 0.00 (0%)</td>}
-                {s.showTax !== false && <td className="p-1 text-right">₹ 5.40 (18%)</td>}
-                <td className="p-1 text-right font-bold">₹ 35.40</td>
-              </tr>
+              {dItems.map((item, idx) => (
+                <tr key={idx} className="bg-white border-b border-gray-100">
+                  {s.showSNo !== false && <td className="p-1 text-center">{idx + 1}</td>}
+                  {s.showDescription !== false && <td className="p-1 font-bold">{item.itemDescription}</td>}
+                  {s.showHSN !== false && <td className="p-1 text-center">{item.hsnCode}</td>}
+                  {s.showQuantity !== false && <td className="p-1 text-center">{item.quantity}</td>}
+                  {s.showRate !== false && <td className="p-1 text-right">{currencySymbol} {formatAmount(item.price)}</td>}
+                  {s.showDiscount !== false && <td className="p-1 text-right">{currencySymbol} {formatAmount(item.discount)}</td>}
+                  {s.showTax !== false && <td className="p-1 text-right">{currencySymbol} {formatAmount(item.cgst + item.sgst)}</td>}
+                  <td className="p-1 text-right font-bold">{currencySymbol} {formatAmount(item.totalAmount)}</td>
+                </tr>
+              ))}
               <tr className="font-bold border-t border-b border-gray-300 bg-white">
                 {s.showSNo !== false && <td className="p-1"></td>}
                 {s.showDescription !== false && <td className="p-1">Total</td>}
                 {s.showHSN !== false && <td className="p-1"></td>}
-                {s.showQuantity !== false && <td className="p-1 text-center">2 + 1</td>}
+                {s.showQuantity !== false && <td className="p-1 text-center">{totalQuantity}</td>}
                 {s.showRate !== false && <td className="p-1"></td>}
-                {s.showDiscount !== false && <td className="p-1 text-right">₹ 0.10</td>}
-                {s.showTax !== false && <td className="p-1 text-right">₹ 5.90</td>}
-                <td className="p-1 text-right">₹ 45.80</td>
+                {s.showDiscount !== false && <td className="p-1 text-right">{currencySymbol} {formatAmount(totalDiscount)}</td>}
+                {s.showTax !== false && <td className="p-1 text-right">{currencySymbol} {formatAmount(totalTax)}</td>}
+                <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
             </tbody>
           </table>
@@ -1069,30 +947,22 @@ export default function InvoicePreview({
             <div className="font-bold uppercase mb-0.5">Invoice Amount in Words</div>
             <div className="text-gray-600 mb-2">Forty Two Rupees and Thirty Two Paisa only</div>
 
-            <div className="text-gray-700 mb-2">Due Date: 17-07-2019</div>
+            <div className="text-gray-700 mb-2">Due Date: {dueDate}</div>
 
             <div className="font-bold uppercase mb-0.5">Terms and Conditions</div>
             <div className="text-gray-600">{s.invoiceNotes || 'Thanks for doing business with us!'}</div>
           </div>
 
           <div className="w-[45%] text-[9px]">
-            <div className="flex justify-between py-0.5"><span>Sub Total</span><span>₹ 40.000</span></div>
-            <div className="flex justify-between py-0.5"><span>Discount</span><span>₹ 0.100</span></div>
-            {s.taxDetails !== false && (
-              <>
-                <div className="flex justify-between py-0.5"><span>SGST@2.5%</span><span>₹ 0.25</span></div>
-                <div className="flex justify-between py-0.5"><span>CGST@2.5%</span><span>₹ 0.25</span></div>
-                <div className="flex justify-between py-0.5"><span>SGST@9%</span><span>₹ 2.70</span></div>
-                <div className="flex justify-between py-0.5"><span>CGST@9%</span><span>₹ 2.70</span></div>
-              </>
-            )}
-            <div className="flex justify-between py-0.5"><span>Discount (12%)</span><span>₹ 5.50</span></div>
+            <div className="flex justify-between py-0.5"><span>Sub Total</span><span>{currencySymbol} {formatAmount(subTotal)}</span></div>
+            <div className="flex justify-between py-0.5"><span>Discount</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
+            <div className="flex justify-between py-0.5 border-b border-gray-200"><span>Tax</span><span>{currencySymbol} {formatAmount(totalTax)}</span></div>
             <div className="flex justify-between py-[#3px] px-1.5  text-white font-bold my-1 rounded" style={{ backgroundColor: s.primaryColor || '#8D84E8',  }}>
-              <span>Total</span><span>₹ 42.32</span>
+              <span>Total</span><span>{currencySymbol} {formatAmount(grandTotal)}</span>
             </div>
-            <div className="flex justify-between py-0.5"><span>Received</span><span>₹ 12.000</span></div>
-            <div className="flex justify-between py-0.5 border-b border-gray-200"><span>Balance</span><span>₹ 30.32</span></div>
-            <div className="flex justify-between py-1 font-bold"><span>You Saved</span><span>₹ 42.32</span></div>
+            {received > 0 && <div className="flex justify-between py-0.5"><span>Received</span><span>{currencySymbol} {formatAmount(received)}</span></div>}
+            {balance > 0 && <div className="flex justify-between py-0.5 border-b border-gray-200"><span>Balance</span><span>{currencySymbol} {formatAmount(balance)}</span></div>}
+            <div className="flex justify-between py-1 font-bold"><span>You Saved</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
           </div>
         </div>
 
@@ -1181,10 +1051,9 @@ export default function InvoicePreview({
             <div className="w-[40%] p-2 space-y-0.5 bg-slate-50/50">
               <div className="font-bold text-[8.5px] text-slate-900 mb-0.5">Invoice Details:</div>
               <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
-                <div><span className="font-semibold text-slate-600">Invoice No.:</span> <span className="font-bold text-slate-800">Inv. 101</span></div>
-                <div><span className="font-semibold text-slate-600">Date:</span> 02-07-2019</div>
-                <div><span className="font-semibold text-slate-600">Time:</span> 12:30 PM</div>
-                <div><span className="font-semibold text-slate-600">Due Date:</span> 17-07-2019</div>
+                <div><span className="font-semibold text-slate-600">Invoice No.:</span> <span className="font-bold text-slate-800">{invoiceNumber}</span></div>
+                <div><span className="font-semibold text-slate-600">Date:</span> {invoiceDate}</div>
+                <div><span className="font-semibold text-slate-600">Due Date:</span> {dueDate}</div>
               </div>
             </div>
           </div>
@@ -1194,14 +1063,12 @@ export default function InvoicePreview({
             {/* Left column: Bill To */}
             <div className="w-1/2 border-r p-2" style={{ borderColor: border }}>
               <div className="font-bold text-[9px] text-slate-900 mb-0.5">Bill To:</div>
-              <div className="font-bold text-slate-800">Classic enterprises</div>
-              <div className="text-slate-750">Plot No. 1, Shop No. 8, Koramangala, Banglore, 560034</div>
-              <div className="text-slate-600 mt-1"><span className="font-semibold">Contact No.:</span> 8888888888</div>
+              <div className="font-bold text-slate-800">{partyName}</div>
+              <div className="text-slate-750">{partyAddress}</div>
+              <div className="text-slate-600 mt-1"><span className="font-semibold">Contact No.:</span> {partyPhone}</div>
             </div>
             {/* Right column: Ship To */}
             <div className="w-1/2 p-2">
-              <div className="font-bold text-[9px] text-slate-900 mb-0.5">Ship To:</div>
-              <div className="text-slate-850 font-medium">Mehta Textiles, Marathalli Road, Banglore, Karnataka, 560034</div>
             </div>
           </div>
 
@@ -1220,36 +1087,26 @@ export default function InvoicePreview({
               </tr>
             </thead>
             <tbody>
-              {/* Row 1 */}
-              <tr className="border-b border-slate-200">
-                {s.showSNo !== false && <td className="border-r p-1 text-center" style={{ borderColor: border }}>1</td>}
-                {s.showDescription !== false && <td className="border-r p-1 font-semibold text-slate-850" style={{ borderColor: border }}>ITEM 1</td>}
-                {s.showHSN !== false && <td className="border-r p-1 text-center text-slate-600 font-mono" style={{ borderColor: border }}>1234</td>}
-                {s.showQuantity !== false && <td className="border-r p-1 text-center text-slate-800" style={{ borderColor: border }}>1 + 1</td>}
-                {s.showRate !== false && <td className="border-r p-1 text-right text-slate-700 font-mono" style={{ borderColor: border }}>10.00</td>}
-                {s.showDiscount !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>0.10 (1%)</td>}
-                {s.showTax !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>0.50 (5%)</td>}
-                <td className="p-1 text-right font-bold text-slate-800 font-mono">10.40</td>
-              </tr>
-              {/* Row 2 */}
-              <tr className="border-b bg-slate-50/30" style={{ borderColor: border }}>
-                {s.showSNo !== false && <td className="border-r p-1 text-center" style={{ borderColor: border }}>2</td>}
-                {s.showDescription !== false && <td className="border-r p-1 font-semibold text-slate-850" style={{ borderColor: border }}>ITEM 2</td>}
-                {s.showHSN !== false && <td className="border-r p-1 text-center text-slate-600 font-mono" style={{ borderColor: border }}>6325</td>}
-                {s.showQuantity !== false && <td className="border-r p-1 text-center text-slate-800" style={{ borderColor: border }}>1</td>}
-                {s.showRate !== false && <td className="border-r p-1 text-right text-slate-700 font-mono" style={{ borderColor: border }}>30.00</td>}
-                {s.showDiscount !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>0.00 (0%)</td>}
-                {s.showTax !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>5.40 (18%)</td>}
-                <td className="p-1 text-right font-bold text-slate-800 font-mono">35.40</td>
-              </tr>
+              {dItems.map((item, idx) => (
+                <tr key={idx} className="border-b border-slate-200">
+                  {s.showSNo !== false && <td className="border-r p-1 text-center" style={{ borderColor: border }}>{idx + 1}</td>}
+                  {s.showDescription !== false && <td className="border-r p-1 font-semibold text-slate-850" style={{ borderColor: border }}>{item.itemDescription}</td>}
+                  {s.showHSN !== false && <td className="border-r p-1 text-center text-slate-600 font-mono" style={{ borderColor: border }}>{item.hsnCode}</td>}
+                  {s.showQuantity !== false && <td className="border-r p-1 text-center text-slate-800" style={{ borderColor: border }}>{item.quantity}</td>}
+                  {s.showRate !== false && <td className="border-r p-1 text-right text-slate-700 font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(item.price)}</td>}
+                  {s.showDiscount !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(item.discount)}</td>}
+                  {s.showTax !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(item.cgst + item.sgst)}</td>}
+                  <td className="p-1 text-right font-bold text-slate-800 font-mono">{currencySymbol} {formatAmount(item.totalAmount)}</td>
+                </tr>
+              ))}
               {/* Total Row */}
               <tr className="bg-slate-50 font-bold border-b text-slate-800" style={{ borderColor: border }}>
                 <td colSpan={1 + (s.showSNo !== false ? 1 : 0) + (s.showDescription !== false ? 1 : 0) + (s.showHSN !== false ? 1 : 0) - 1} className="border-r p-1 text-left" style={{ borderColor: border }}>TOTAL</td>
-                {s.showQuantity !== false && <td className="border-r p-1 text-center" style={{ borderColor: border }}>2 + 1</td>}
+                {s.showQuantity !== false && <td className="border-r p-1 text-center" style={{ borderColor: border }}>{totalQuantity}</td>}
                 {s.showRate !== false && <td className="border-r p-1" style={{ borderColor: border }}></td>}
-                {s.showDiscount !== false && <td className="border-r p-1 text-right font-mono" style={{ borderColor: border }}>0.10</td>}
-                {s.showTax !== false && <td className="border-r p-1 text-right font-mono" style={{ borderColor: border }}>5.90</td>}
-                <td className="p-1 text-right font-mono">45.80</td>
+                {s.showDiscount !== false && <td className="border-r p-1 text-right font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(totalDiscount)}</td>}
+                {s.showTax !== false && <td className="border-r p-1 text-right font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(totalTax)}</td>}
+                <td className="p-1 text-right font-mono">{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
             </tbody>
           </table>
@@ -1258,18 +1115,16 @@ export default function InvoicePreview({
           <div className="border-b" style={{ borderColor: border }}>
             {/* Row 1 */}
             <div className="flex border-b bg-slate-50/50 text-[8.5px] font-bold text-slate-800" style={{ borderColor: border }}>
-              <div className="w-[15%] border-r p-1" style={{ borderColor: border }}>Sub Total: 45.80</div>
-              <div className="w-[20%] border-r p-1" style={{ borderColor: border }}>Discount (12%): 5.50</div>
-              <div className="w-[15%] border-r p-1" style={{ borderColor: border }}>Tax (5%): 2.02</div>
-              <div className="w-[15%] border-r p-1" style={{ borderColor: border }}>TCS (1%): 0.42</div>
-              <div className="w-[35%] p-1">Total: ₹ 42.32 (Forty Two Rupees and Thirty Two Paisa only)</div>
+              <div className="w-[15%] border-r p-1" style={{ borderColor: border }}>Sub Total: {currencySymbol} {formatAmount(subTotal)}</div>
+              <div className="w-[20%] border-r p-1" style={{ borderColor: border }}>Discount: {currencySymbol} {formatAmount(totalDiscount)}</div>
+              <div className="w-[15%] border-r p-1" style={{ borderColor: border }}>Tax: {currencySymbol} {formatAmount(totalTax)}</div>
+              <div className="w-[50%] p-1">Total: {currencySymbol} {formatAmount(grandTotal)}</div>
             </div>
             {/* Row 2 */}
             <div className="flex bg-slate-50/20 text-[8.5px] font-bold text-slate-800">
-              <div className="w-[25%] border-r p-1" style={{ borderColor: border }}>Received: 12.00</div>
-              <div className="w-[25%] border-r p-1" style={{ borderColor: border }}>Balance: 30.32</div>
-              <div className="w-[25%] border-r p-1" style={{ borderColor: border }}>Current Balance: 1,24,097.11</div>
-              <div className="w-[25%] p-1 text-emerald-600">You Saved: 111.60</div>
+              {received > 0 && <div className="w-[25%] border-r p-1" style={{ borderColor: border }}>Received: {currencySymbol} {formatAmount(received)}</div>}
+              {balance > 0 && <div className="w-[25%] border-r p-1" style={{ borderColor: border }}>Balance: {currencySymbol} {formatAmount(balance)}</div>}
+              <div className="w-[25%] p-1 text-emerald-600">You Saved: {currencySymbol} {formatAmount(totalDiscount)}</div>
             </div>
           </div>
 
@@ -1422,10 +1277,9 @@ export default function InvoicePreview({
             <div style={{ width: '40%', padding: '6px 8px', background: '#f8fafc' }}>
               <div style={{ fontWeight: 'bold', fontSize: '8.5px', color: '#0f172a', marginBottom: 3 }}>Invoice Details:</div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px 6px', fontSize: '8px' }}>
-                <span style={{ color: '#475569', fontWeight: 600 }}>Invoice No.:</span><span style={{ fontWeight: 700, color: '#0f172a' }}>Inv. 101</span>
-                <span style={{ color: '#475569', fontWeight: 600 }}>Date:</span><span>02-07-2019</span>
-                <span style={{ color: '#475569', fontWeight: 600 }}>Time:</span><span>12:30 PM</span>
-                <span style={{ color: '#475569', fontWeight: 600 }}>Due Date:</span><span>17-07-2019</span>
+                <span style={{ color: '#475569', fontWeight: 600 }}>Invoice No.:</span><span style={{ fontWeight: 700, color: '#0f172a' }}>{invoiceNumber}</span>
+                <span style={{ color: '#475569', fontWeight: 600 }}>Date:</span><span>{invoiceDate}</span>
+                <span style={{ color: '#475569', fontWeight: 600 }}>Due Date:</span><span>{dueDate}</span>
               </div>
             </div>
           </div>
@@ -1434,13 +1288,11 @@ export default function InvoicePreview({
           <div style={{ display: 'flex', borderBottom: `1px solid ${border}` }}>
             <div style={{ width: '50%', borderRight: `1px solid ${border}`, padding: '5px 8px' }}>
               <div style={{ fontWeight: 'bold', fontSize: '8.5px', color: '#0f172a', marginBottom: 2 }}>Bill To:</div>
-              <div style={{ fontWeight: 'bold', color: '#334155' }}>Classic enterprises</div>
-              <div style={{ color: '#334155' }}>Plot No. 1, Shop No. 8, Koramangala, Banglore, 560034</div>
-              <div style={{ marginTop: 2 }}><span style={{ fontWeight: 600 }}>Contact No.:</span> 8888888888</div>
+              <div style={{ fontWeight: 'bold', color: '#334155' }}>{partyName}</div>
+              <div style={{ color: '#334155' }}>{partyAddress}</div>
+              <div style={{ marginTop: 2 }}><span style={{ fontWeight: 600 }}>Contact No.:</span> {partyPhone}</div>
             </div>
             <div style={{ width: '50%', padding: '5px 8px' }}>
-              <div style={{ fontWeight: 'bold', fontSize: '8.5px', color: '#0f172a', marginBottom: 2 }}>Ship To:</div>
-              <div style={{ fontWeight: 500, color: '#0f172a' }}>Mehta Textiles, Marathalli Road, Banglore, Karnataka, 560034</div>
             </div>
           </div>
 
@@ -1459,33 +1311,25 @@ export default function InvoicePreview({
               </tr>
             </thead>
             <tbody>
-              <tr style={{ borderBottom: '1px solid #e2e8f0' }}>
-                {s.showSNo !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #cbd5e1`, padding: '3px 5px' }}>1</td>}
-                {s.showDescription !== false && <td style={{ borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontWeight: 600 }}>ITEM 1</td>}
-                {s.showHSN !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>1234</td>}
-                {s.showQuantity !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #cbd5e1`, padding: '3px 5px' }}>1+1</td>}
-                {s.showRate !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>10.00</td>}
-                {s.showDiscount !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>0.10 (1%)</td>}
-                {s.showTax !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>0.50 (5%)</td>}
-                <td style={{ textAlign: 'right', padding: '3px 5px', fontFamily: 'monospace', fontWeight: 700 }}>10.40</td>
-              </tr>
-              <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
-                {s.showSNo !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #cbd5e1`, padding: '3px 5px' }}>2</td>}
-                {s.showDescription !== false && <td style={{ borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontWeight: 600 }}>ITEM 2</td>}
-                {s.showHSN !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>6325</td>}
-                {s.showQuantity !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #cbd5e1`, padding: '3px 5px' }}>1</td>}
-                {s.showRate !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>30.00</td>}
-                {s.showDiscount !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>0.00 (0%)</td>}
-                {s.showTax !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>5.40 (18%)</td>}
-                <td style={{ textAlign: 'right', padding: '3px 5px', fontFamily: 'monospace', fontWeight: 700 }}>35.40</td>
-              </tr>
+              {dItems.map((item, idx) => (
+                <tr key={idx} style={{ borderBottom: '1px solid #e2e8f0' }}>
+                  {s.showSNo !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #cbd5e1`, padding: '3px 5px' }}>{idx + 1}</td>}
+                  {s.showDescription !== false && <td style={{ borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontWeight: 600 }}>{item.itemDescription}</td>}
+                  {s.showHSN !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>{item.hsnCode}</td>}
+                  {s.showQuantity !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #cbd5e1`, padding: '3px 5px' }}>{item.quantity}</td>}
+                  {s.showRate !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>{currencySymbol} {formatAmount(item.price)}</td>}
+                  {s.showDiscount !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>{currencySymbol} {formatAmount(item.discount)}</td>}
+                  {s.showTax !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #cbd5e1`, padding: '3px 5px', fontFamily: 'monospace' }}>{currencySymbol} {formatAmount(item.cgst + item.sgst)}</td>}
+                  <td style={{ textAlign: 'right', padding: '3px 5px', fontFamily: 'monospace', fontWeight: 700 }}>{currencySymbol} {formatAmount(item.totalAmount)}</td>
+                </tr>
+              ))}
               <tr style={{ background: '#f1f5f9', fontWeight: 700, borderTop: `1px solid ${border}` }}>
                 <td colSpan={1 + (s.showSNo !== false ? 1 : 0) + (s.showDescription !== false ? 1 : 0) + (s.showHSN !== false ? 1 : 0) - 1} style={{ borderRight: `1px solid #94a3b8`, padding: '3px 5px' }}>TOTAL</td>
-                {s.showQuantity !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #94a3b8`, padding: '3px 5px' }}>2+1</td>}
+                {s.showQuantity !== false && <td style={{ textAlign: 'center', borderRight: `1px solid #94a3b8`, padding: '3px 5px' }}>{totalQuantity}</td>}
                 {s.showRate !== false && <td style={{ borderRight: `1px solid #94a3b8`, padding: '3px 5px' }}></td>}
-                {s.showDiscount !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #94a3b8`, padding: '3px 5px', fontFamily: 'monospace' }}>0.10</td>}
-                {s.showTax !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #94a3b8`, padding: '3px 5px', fontFamily: 'monospace' }}>5.90</td>}
-                <td style={{ textAlign: 'right', padding: '3px 5px', fontFamily: 'monospace' }}>45.80</td>
+                {s.showDiscount !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #94a3b8`, padding: '3px 5px', fontFamily: 'monospace' }}>{currencySymbol} {formatAmount(totalDiscount)}</td>}
+                {s.showTax !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #94a3b8`, padding: '3px 5px', fontFamily: 'monospace' }}>{currencySymbol} {formatAmount(totalTax)}</td>}
+                <td style={{ textAlign: 'right', padding: '3px 5px', fontFamily: 'monospace' }}>{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
             </tbody>
           </table>
@@ -1547,11 +1391,10 @@ export default function InvoicePreview({
             {/* Right: Totals panel */}
             <div style={{ width: '42%', padding: '5px 8px', fontSize: '8px' }}>
               {[
-                ['Sub Total', ':', '45.80'],
-                ['Discount (12%)', ':', '5.50'],
-                ['Tax (5%)', ':', '2.02'],
-                ['TCS (1%)', ':', '0.42'],
-                ['Total', ':', '₹ 42.32', true],
+                ['Sub Total', ':', `${currencySymbol} ${formatAmount(subTotal)}`],
+                ['Discount', ':', `${currencySymbol} ${formatAmount(totalDiscount)}`],
+                ['Tax', ':', `${currencySymbol} ${formatAmount(totalTax)}`],
+                ['Total', ':', `${currencySymbol} ${formatAmount(grandTotal)}`, true],
               ].map(([label, colon, value, bold], i) => (
                 <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', borderBottom: '1px solid #e2e8f0', fontWeight: bold ? 800 : 600 }}>
                   <span style={{ color: '#334155' }}>{label}</span>
@@ -1562,13 +1405,11 @@ export default function InvoicePreview({
                 </div>
               ))}
               <div style={{ padding: '3px 0', borderBottom: '1px solid #e2e8f0' }}>
-                <div style={{ fontWeight: 600, color: '#334155', marginBottom: 1 }}>Invoice Amount In Words :</div>
-                <div style={{ color: '#1d4ed8', fontStyle: 'italic', fontWeight: 600, fontSize: '7.5px', lineHeight: '1.3' }}>Forty Two Rupees and Thirty Two Paisa only</div>
               </div>
               {[
-                ['Received', ':', '12.00'],
-                ['Balance', ':', '30.32'],
-                ['You Saved', ':', '₹ 111.60', true, '#059669'],
+                ...(received > 0 ? [['Received', ':', `${currencySymbol} ${formatAmount(received)}`]] : []),
+                ...(balance > 0 ? [['Balance', ':', `${currencySymbol} ${formatAmount(balance)}`]] : []),
+                ['You Saved', ':', `${currencySymbol} ${formatAmount(totalDiscount)}`, true, '#059669'],
               ].map(([label, colon, value, bold, color], i) => (
                 <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', borderBottom: '1px solid #e2e8f0', fontWeight: bold ? 800 : 600 }}>
                   <span style={{ color: '#334155' }}>{label}</span>
@@ -1689,24 +1530,20 @@ export default function InvoicePreview({
             {/* Bill To */}
             <div className="w-1/2 border-r p-2" style={{ borderColor: border }}>
               <div className="font-bold text-[9px] text-slate-900 mb-0.5">Bill To:</div>
-              <div className="font-bold text-slate-800">Classic enterprises</div>
-              <div className="text-slate-750">Plot No. 1, Shop No. 8, Koramangala, Banglore, 560034</div>
-              <div className="text-slate-600 mt-1"><span className="font-semibold">Contact No.:</span> 8888888888</div>
+              <div className="font-bold text-slate-800">{partyName}</div>
+              <div className="text-slate-750">{partyAddress}</div>
+              <div className="text-slate-600 mt-1"><span className="font-semibold">Contact No.:</span> {partyPhone}</div>
             </div>
             {/* Invoice Details */}
             <div className="w-1/2 p-2 space-y-0.5 bg-slate-50/50">
               <div className="font-bold text-[9px] text-slate-900 mb-0.5">Invoice Details:</div>
-              <div><span className="font-semibold text-slate-600">Invoice No.:</span> <span className="font-bold text-slate-800">Inv. 101</span></div>
-              <div><span className="font-semibold text-slate-600">Date:</span> 02-07-2019</div>
-              <div><span className="font-semibold text-slate-600">Time:</span> 12:30 PM</div>
-              <div><span className="font-semibold text-slate-600">Due Date:</span> 17-07-2019</div>
+              <div><span className="font-semibold text-slate-600">Invoice No.:</span> <span className="font-bold text-slate-800">{invoiceNumber}</span></div>
+              <div><span className="font-semibold text-slate-600">Date:</span> {invoiceDate}</div>
+              <div><span className="font-semibold text-slate-600">Due Date:</span> {dueDate}</div>
             </div>
           </div>
 
-          {/* Ship To Row */}
           <div className="border-b p-2" style={{ borderColor: border }}>
-            <div className="font-bold text-[9px] text-slate-900 mb-0.5">Ship To:</div>
-            <div className="text-slate-800 font-medium">Mehta Textiles, Marathalli Road, Banglore, Karnataka, 560034</div>
           </div>
 
           {/* Item Table */}
@@ -1724,38 +1561,26 @@ export default function InvoicePreview({
               </tr>
             </thead>
             <tbody>
-              {/* Row 1 */}
-              <tr className="border-b border-slate-200">
-                {s.showSNo !== false && <td className="border-r p-1 text-center" style={{ borderColor: border }}>1</td>}
-                {s.showDescription !== false && <td className="border-r p-1 font-semibold text-slate-850" style={{ borderColor: border }}>ITEM 1</td>}
-                {s.showHSN !== false && <td className="border-r p-1 text-center text-slate-600 font-mono" style={{ borderColor: border }}>1234</td>}
-                {s.showQuantity !== false && <td className="border-r p-1 text-center text-slate-800" style={{ borderColor: border }}>1 + 1</td>}
-                {s.showRate !== false && <td className="border-r p-1 text-right text-slate-700 font-mono" style={{ borderColor: border }}>₹ 10.00</td>}
-                {s.showDiscount !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>₹ 0.10 (1%)</td>}
-                {s.showTax !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>₹ 0.50 (5%)</td>}
-                <td className="p-1 text-right font-bold text-slate-800 font-mono">₹ 10.40</td>
-              </tr>
-              {/* Row 2 */}
-              <tr className="border-b bg-slate-50/30" style={{ borderColor: border }}>
-                {s.showSNo !== false && <td className="border-r p-1 text-center" style={{ borderColor: border }}>2</td>}
-                {s.showDescription !== false && <td className="border-r p-1 font-semibold text-slate-850" style={{ borderColor: border }}>ITEM 2</td>}
-                {s.showHSN !== false && <td className="border-r p-1 text-center text-slate-600 font-mono" style={{ borderColor: border }}>6325</td>}
-                {s.showQuantity !== false && <td className="border-r p-1 text-center text-slate-800" style={{ borderColor: border }}>1</td>}
-                {s.showRate !== false && <td className="border-r p-1 text-right text-slate-700 font-mono" style={{ borderColor: border }}>₹ 30.00</td>}
-                {s.showDiscount !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>₹ 0.00 (0%)</td>}
-                {s.showTax !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>₹ 5.40 (18%)</td>}
-                <td className="p-1 text-right font-bold text-slate-800 font-mono">₹ 35.40</td>
-              </tr>
+              {dItems.map((item, idx) => (
+                <tr key={idx} className="border-b border-slate-200">
+                  {s.showSNo !== false && <td className="border-r p-1 text-center" style={{ borderColor: border }}>{idx + 1}</td>}
+                  {s.showDescription !== false && <td className="border-r p-1 font-semibold text-slate-850" style={{ borderColor: border }}>{item.itemDescription}</td>}
+                  {s.showHSN !== false && <td className="border-r p-1 text-center text-slate-600 font-mono" style={{ borderColor: border }}>{item.hsnCode}</td>}
+                  {s.showQuantity !== false && <td className="border-r p-1 text-center text-slate-800" style={{ borderColor: border }}>{item.quantity}</td>}
+                  {s.showRate !== false && <td className="border-r p-1 text-right text-slate-700 font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(item.price)}</td>}
+                  {s.showDiscount !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(item.discount)}</td>}
+                  {s.showTax !== false && <td className="border-r p-1 text-right text-slate-600 font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(item.cgst + item.sgst)}</td>}
+                  <td className="p-1 text-right font-bold text-slate-800 font-mono">{currencySymbol} {formatAmount(item.totalAmount)}</td>
+                </tr>
+              ))}
               {/* Total Row */}
               <tr className="bg-slate-50 font-bold border-b text-slate-800" style={{ borderColor: border }}>
-                {s.showSNo !== false && <td className="border-r p-1" style={{ borderColor: border }}></td>}
-                {s.showDescription !== false && <td className="border-r p-1 text-left" style={{ borderColor: border }}>TOTAL</td>}
-                {s.showHSN !== false && <td className="border-r p-1" style={{ borderColor: border }}></td>}
-                {s.showQuantity !== false && <td className="border-r p-1 text-center" style={{ borderColor: border }}>2 + 1</td>}
+                <td colSpan={1 + (s.showSNo !== false ? 1 : 0) + (s.showDescription !== false ? 1 : 0) + (s.showHSN !== false ? 1 : 0) - 1} className="border-r p-1 text-left" style={{ borderColor: border }}>TOTAL</td>
+                {s.showQuantity !== false && <td className="border-r p-1 text-center" style={{ borderColor: border }}>{totalQuantity}</td>}
                 {s.showRate !== false && <td className="border-r p-1" style={{ borderColor: border }}></td>}
-                {s.showDiscount !== false && <td className="border-r p-1 text-right font-mono" style={{ borderColor: border }}>₹ 0.10</td>}
-                {s.showTax !== false && <td className="border-r p-1 text-right font-mono" style={{ borderColor: border }}>₹ 5.90</td>}
-                <td className="p-1 text-right font-mono">₹ 45.80</td>
+                {s.showDiscount !== false && <td className="border-r p-1 text-right font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(totalDiscount)}</td>}
+                {s.showTax !== false && <td className="border-r p-1 text-right font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(totalTax)}</td>}
+                <td className="p-1 text-right font-mono">{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
             </tbody>
           </table>
@@ -1819,15 +1644,13 @@ export default function InvoicePreview({
 
             {/* Right Column: Invoice Totals */}
             <div className="w-[40%] p-1.5 text-[8.5px] space-y-0.5">
-              <div className="flex justify-between border-b border-slate-205 pb-0.5"><span className="text-slate-600 font-semibold">Sub Total:</span><span className="font-bold font-mono">₹ 45.80</span></div>
-              <div className="flex justify-between border-b border-slate-205 pb-0.5"><span className="text-slate-600">Discount (12%):</span><span className="font-mono">₹ 5.50</span></div>
-              <div className="flex justify-between border-b border-slate-205 pb-0.5"><span className="text-slate-600">Tax (5%):</span><span className="font-mono">₹ 2.02</span></div>
-              <div className="flex justify-between border-b border-slate-205 pb-0.5"><span className="text-slate-600">TCS (1%):</span><span className="font-mono">₹ 0.42</span></div>
-              <div className="flex justify-between font-bold border-b pb-1 text-slate-900" style={{ borderColor: border }}><span className="text-[9px]">Total:</span><span className="text-[9px] font-mono">₹ 42.32</span></div>
-              <div className="pt-0.5"><span className="text-slate-600 font-semibold block">Invoice Amount In Words:</span><span className="italic font-medium text-slate-800">Forty Two Rupees and Thirty Two Paisa only</span></div>
-              <div className="flex justify-between border-t border-slate-200 pt-1"><span className="text-slate-600">Received:</span><span className="font-mono">₹ 12.00</span></div>
-              <div className="flex justify-between text-red-600 font-bold"><span className="">Balance:</span><span className="font-mono">₹ 30.32</span></div>
-              <div className="flex justify-between text-emerald-600 font-bold border-t border-slate-200 pt-1"><span className="">You Saved:</span><span className="font-mono">₹ 111.60</span></div>
+              <div className="flex justify-between border-b border-slate-205 pb-0.5"><span className="text-slate-600 font-semibold">Sub Total:</span><span className="font-bold font-mono">{currencySymbol} {formatAmount(subTotal)}</span></div>
+              <div className="flex justify-between border-b border-slate-205 pb-0.5"><span className="text-slate-600">Discount:</span><span className="font-mono">{currencySymbol} {formatAmount(totalDiscount)}</span></div>
+              <div className="flex justify-between border-b border-slate-205 pb-0.5"><span className="text-slate-600">Tax:</span><span className="font-mono">{currencySymbol} {formatAmount(totalTax)}</span></div>
+              <div className="flex justify-between font-bold border-b pb-1 text-slate-900" style={{ borderColor: border }}><span className="text-[9px]">Total:</span><span className="text-[9px] font-mono">{currencySymbol} {formatAmount(grandTotal)}</span></div>
+              {received > 0 && <div className="flex justify-between border-t border-slate-200 pt-1"><span className="text-slate-600">Received:</span><span className="font-mono">{currencySymbol} {formatAmount(received)}</span></div>}
+              {balance > 0 && <div className="flex justify-between text-red-600 font-bold"><span className="">Balance:</span><span className="font-mono">{currencySymbol} {formatAmount(balance)}</span></div>}
+              <div className="flex justify-between text-emerald-600 font-bold border-t border-slate-200 pt-1"><span className="">You Saved:</span><span className="font-mono">{currencySymbol} {formatAmount(totalDiscount)}</span></div>
             </div>
           </div>
 
