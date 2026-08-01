@@ -434,106 +434,213 @@ export default function SettingsPage() {
 
         {/* GENERAL section content */}
         {activeSection === 'GENERAL' && (
-          <div style={{ padding: '28px 32px' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 28 }}>
-
-              {/* â”€â”€ Column 1: Application â”€â”€ */}
-              <div>
-                <div style={{ fontWeight: 700, fontSize: 14, color: '#111827', marginBottom: 16 }}>Application</div>
-                <div style={{ background: '#fff', border: '1px solid #E5E7EB', borderRadius: 8, padding: '16px 18px' }}>
-                  <SettingRow checked={enablePasscode} onChange={setEnablePasscode} label="Enable Passcode" info="Require a passcode to open the application." />
-                  {enablePasscode && (
-                    <div style={{ padding: '4px 0 8px 32px' }}>
-                      <input 
-                        type="password" 
-                        maxLength={4}
-                        placeholder="Enter 4-digit PIN"
-                        value={passcodePin}
-                        onChange={e => setPasscodePin(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                        style={{ border: '1px solid #D1D5DB', borderRadius: 6, padding: '6px 12px', fontSize: 13, width: '140px' }}
-                      />
-                    </div>
-                  )}
-
+          <div className="max-w-5xl mx-auto space-y-8 p-8">
+              
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              
+              {/* ── Financial Preferences Card ── */}
+              <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+                  <span className="text-xl">💱</span>
+                  <h3 className="font-extrabold text-slate-800 tracking-wide">Financial Preferences</h3>
+                </div>
+                <div className="p-6 space-y-6 flex-1">
+                  
                   {/* Business Currency */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0', borderTop: '1px solid #F3F4F6', marginTop: 4 }}>
-                    <span style={{ fontSize: 13, color: '#374151' }}>Business Currency</span>
-                    <HelpTooltip text="Select the primary currency for your business." />
-                    <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <span style={{ fontSize: 14, color: '#111827', fontWeight: 600 }}>{businessCurrency}</span>
-                      <select value={businessCurrency} onChange={e => setBusinessCurrency(e.target.value)}
-                        style={{ border: 'none', background: 'transparent', fontSize: 13, color: '#6B7280', cursor: 'pointer', outline: 'none' }}>
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <label className="text-[14px] font-semibold text-slate-700">Business Currency</label>
+                      <HelpTooltip text="Select the primary currency for your business." />
+                    </div>
+                    <div className="relative">
+                      <select 
+                        value={businessCurrency} 
+                        onChange={e => setBusinessCurrency(e.target.value)}
+                        className="w-full appearance-none px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-medium hover:border-indigo-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all cursor-pointer"
+                      >
                         <option value="₹">INR (₹)</option>
                         <option value="$">USD ($)</option>
                         <option value="€">EUR (€)</option>
                       </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Amount decimal */}
-                  <div style={{ padding: '8px 0', borderTop: '1px solid #F3F4F6' }}>
-                    <div style={{ fontSize: 12, color: '#374151', marginBottom: 6 }}>Amount</div>
-                    <div style={{ fontSize: 10, color: '#9CA3AF', marginBottom: 6 }}>(upto Decimal Places)</div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  {/* Amount Decimal Places */}
+                  <div className="pt-4 border-t border-slate-100">
+                    <div className="flex items-center justify-between mb-3">
+                      <label className="text-[14px] font-semibold text-slate-700">Decimal Places</label>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold font-mono tracking-wider">
+                        e.g. {(0).toFixed(decimalPlaces)}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-500 mb-3">Number of decimal places to show for all amounts.</p>
+                    <div className="flex items-center gap-3">
+                      <button 
+                        onClick={() => setDecimalPlaces(Math.max(0, decimalPlaces - 1))}
+                        className="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors"
+                      >
+                        -
+                      </button>
                       <input
                         type="number" min={0} max={4} value={decimalPlaces}
                         onChange={e => setDecimalPlaces(Number(e.target.value))}
-                        style={{ width: 56, padding: '4px 8px', border: '1px solid #D1D5DB', borderRadius: 4, fontSize: 13, textAlign: 'center' }}
+                        className="w-16 h-10 text-center border border-slate-200 rounded-xl font-bold text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
                       />
-                      <span style={{ fontSize: 11, color: '#9CA3AF' }}>e.g. {(0).toFixed(decimalPlaces)}</span>
+                      <button 
+                        onClick={() => setDecimalPlaces(Math.min(4, decimalPlaces + 1))}
+                        className="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-indigo-600 transition-colors"
+                      >
+                        +
+                      </button>
                     </div>
                   </div>
 
-                  <div style={{ borderTop: '1px solid #F3F4F6', marginTop: 4 }}>
-                    <SettingRow checked={gstinNumber} onChange={setGstinNumber} label="GSTIN Number" info="Enable GSTIN number for transactions." />
-                    <SettingRow checked={stopSaleOnNegativeStock} onChange={setStopSaleOnNegativeStock} label="Stop Sale on Negative Stock" info="Prevent sales if the stock goes below zero." />
-                    <SettingRow checked={blockNewItemsFromTxn} onChange={setBlockNewItemsFromTxn} label="Block New Items from Txn Form" info="Do not allow creating new items directly from the transaction form." />
-                    <SettingRow checked={blockNewPartiesFromTxn} onChange={setBlockNewPartiesFromTxn} label="Block New Parties from Txn Form" info="Do not allow creating new parties directly from the transaction form." />
-                    <SettingRow checked={autoSendEmail} onChange={setAutoSendEmail} label="Auto-send Email" info="Automatically send invoices via Email when created." />
-                  </div>
                 </div>
-
               </div>
 
-              {/* â”€â”€ Column 2: Multi Firm (Disabled) â”€â”€ */}
-              <div>
-                {/* Feature removed: Each user is now an independent tenant/business */}
-              </div>
-
-              {/* ── Column 3: Customize View ── */}
-              <div>
-
-                {/* Customize Your View */}
-                <div style={{ fontWeight: 700, fontSize: 14, color: '#111827', margin: '24px 0 14px' }}>Customize Your View</div>
-                <div style={{ background: '#fff', border: '1px solid #E5E7EB', borderRadius: 8, padding: '16px 18px' }}>
-                  <div style={{ fontSize: 13, color: '#374151', fontWeight: 600, marginBottom: 4 }}>Choose Your Screen Zoom/Scale</div>
-                  <p style={{ fontSize: 11, color: '#6B7280', lineHeight: 1.5, marginBottom: 14 }}>
-                    You can use this setting to resize the screen, making it larger or smaller to fit your preferences.
-                  </p>
-                  {/* Zoom slider */}
-                  <input
-                    type="range" min={70} max={150} step={5} value={zoomLevel}
-                    onChange={e => setZoomLevel(Number(e.target.value))}
-                    style={{ width: '100%', accentColor: '#3B82F6', cursor: 'pointer', marginBottom: 8 }}
+              {/* ── Security & Access Card ── */}
+              <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+                  <span className="text-xl">🔒</span>
+                  <h3 className="font-extrabold text-slate-800 tracking-wide">Security & Access</h3>
+                </div>
+                <div className="p-6 space-y-6 flex-1">
+                  <SettingRow 
+                    checked={enablePasscode} 
+                    onChange={setEnablePasscode} 
+                    label="Enable Application Passcode" 
+                    description="Require a 4-digit PIN every time the application is opened."
+                    info="Provides an extra layer of security to prevent unauthorized access." 
                   />
-                  {/* Tick labels */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#9CA3AF', marginBottom: 10 }}>
-                    {[70, 80, 90, 100, 110, 115, 120, 130].map(v => (
-                      <span key={v} style={{ fontWeight: v === zoomLevel ? 700 : 400, color: v === zoomLevel ? '#3B82F6' : '#9CA3AF' }}>{v}%</span>
-                    ))}
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                    <button
-                      onClick={() => document.documentElement.style.zoom = `${zoomLevel}%`}
-                      style={{ background: '#3B82F6', color: '#fff', border: 'none', borderRadius: 5, padding: '6px 16px', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
-                    >
-                      Apply
-                    </button>
+                  
+                  <div 
+                    className={`transition-all duration-300 ease-in-out overflow-hidden ${enablePasscode ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}`}
+                  >
+                    <div className="pt-2 pl-4 border-l-2 border-indigo-100 ml-4">
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                        Enter 4-Digit PIN
+                      </label>
+                      <div className="relative max-w-[200px]">
+                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                          <Lock className="h-4 w-4 text-slate-400" />
+                        </div>
+                        <input 
+                          type="password" 
+                          maxLength={4}
+                          placeholder="****"
+                          value={passcodePin}
+                          onChange={e => setPasscodePin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                          className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-800 font-mono font-bold tracking-[0.5em] focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all shadow-sm"
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
 
-            </div>{/* end 3-col grid */}
+            </div>
+
+            {/* ── Interface Scaling Card ── */}
+            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+              <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+                <span className="text-xl">👁️</span>
+                <h3 className="font-extrabold text-slate-800 tracking-wide">Interface Scaling</h3>
+              </div>
+              <div className="p-6">
+                <div className="max-w-2xl">
+                  <h4 className="text-[14px] font-semibold text-slate-700 mb-1">Adjust Application Zoom Level</h4>
+                  <p className="text-[13px] text-slate-500 leading-relaxed mb-6">
+                    Customize the scale of the entire interface to fit your screen perfectly. This affects all pages.
+                  </p>
+
+                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                    <div className="flex items-center gap-6 mb-6">
+                      <span className="text-xs font-bold text-slate-500 w-12 text-right">70%</span>
+                      <input
+                        type="range" min={70} max={150} step={5} value={zoomLevel}
+                        onChange={e => setZoomLevel(Number(e.target.value))}
+                        className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600 hover:accent-indigo-500 transition-colors"
+                      />
+                      <span className="text-xs font-bold text-slate-500 w-12 text-left">150%</span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-8">
+                      {[80, 100, 120, 150].map(v => (
+                        <button
+                          key={v}
+                          onClick={() => setZoomLevel(v)}
+                          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                            v === zoomLevel 
+                              ? 'bg-indigo-600 text-white shadow-md' 
+                              : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-indigo-600'
+                          }`}
+                        >
+                          {v === 100 ? 'Default (100%)' : `${v}%`}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="flex justify-end pt-4 border-t border-slate-200">
+                      <button
+                        onClick={() => document.documentElement.style.zoom = `${zoomLevel}%`}
+                        className="bg-slate-800 hover:bg-slate-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-all active:scale-95 flex items-center gap-2 shadow-md"
+                      >
+                        <Eye className="h-4 w-4" />
+                        Apply Scale
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ── Business Rules & Automation Settings ── */}
+            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden mb-12">
+              <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="text-xl">⚙️</span>
+                  <h3 className="font-extrabold text-slate-800 tracking-wide">Business Rules & Automation Settings</h3>
+                </div>
+              </div>
+              <div className="p-6 bg-slate-50/30">
+                <div className="max-w-4xl space-y-4">
+                  <SettingRow 
+                    checked={gstinNumber} 
+                    onChange={setGstinNumber} 
+                    label="GSTIN Number" 
+                    description="Require GSTIN details while creating or editing parties for GST-compliant transactions."
+                    info="When enabled, GSTIN becomes available and can be validated for customers and suppliers." 
+                  />
+                  <SettingRow 
+                    checked={stopSaleOnNegativeStock} 
+                    onChange={setStopSaleOnNegativeStock} 
+                    label="Stop Sale on Negative Stock" 
+                    description="Prevent invoice creation when available stock is less than the quantity being sold."
+                    info="If inventory becomes negative, the system blocks the transaction until stock is available." 
+                  />
+                  <SettingRow 
+                    checked={blockNewItemsFromTxn} 
+                    onChange={setBlockNewItemsFromTxn} 
+                    label="Block New Items from Transaction Form" 
+                    description="Allow item creation only from the Inventory module."
+                    info="Users cannot create new products while preparing invoices." 
+                  />
+                  <SettingRow 
+                    checked={blockNewPartiesFromTxn} 
+                    onChange={setBlockNewPartiesFromTxn} 
+                    label="Block New Parties from Transaction Form" 
+                    description="Allow customer and supplier creation only from the Party Master."
+                    info="Quick customer creation inside invoices will be disabled." 
+                  />
+                </div>
+              </div>
+            </div>
+
           </div>
         )}
 

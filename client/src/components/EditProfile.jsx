@@ -1,6 +1,7 @@
-// client/src/components/EditProfile.jsx
 import React, { useRef, useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { getStoreSettings, updateStoreSettings } from '../services/settings';
+import { updateUserProfile } from '../services/auth';
 import {
   Camera, CloudUpload, ChevronDown, HelpCircle,
   Calendar, AlertCircle, CheckCircle, Loader2,
@@ -121,40 +122,67 @@ const ErrMsg = ({ msg }) => msg
 
 /* ── Main component ──────────────────────────────────────────────────────────── */
 export default function EditProfile({ onCancel, onSaved }) {
-  const { user } = useAuth();
-  const LS_KEY = user ? `edit_profile_data_${user._id}` : 'edit_profile_data';
-  const loadSaved = () => {
-    try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch { return {}; }
-  };
-
-  const saved = loadSaved();
+  const { user, updateUser } = useAuth();
+  
+  // Loading state for initial fetch
+  const [loading, setLoading] = useState(true);
 
   // Logo
-  const [logoUrl, setLogoUrl] = useState(saved.logoUrl || user?.avatarUrl || '');
+  const [logoUrl, setLogoUrl] = useState(user?.avatarUrl || '');
   const logoRef = useRef(null);
 
   // Business Details
-  const [businessName, setBusinessName] = useState(saved.businessName || user?.companyName || '');
-  const [phone, setPhone]               = useState(saved.phone        || user?.phoneNumber || '');
-  const [gstin, setGstin]               = useState(saved.gstin        || '');
-  const [email, setEmail]               = useState(saved.email        || user?.email || '');
-  const [beginDate, setBeginDate]       = useState(saved.beginDate    || '');
+  const [businessName, setBusinessName] = useState(user?.companyName || '');
+  const [phone, setPhone]               = useState(user?.phoneNumber || '');
+  const [gstin, setGstin]               = useState('');
+  const [email, setEmail]               = useState(user?.email || '');
+  const [beginDate, setBeginDate]       = useState('');
 
   // More Details
-  const [businessType, setBusinessType]         = useState(saved.businessType     || '');
-  const [businessCategory, setBusinessCategory] = useState(saved.businessCategory || '');
-  const [state, setState]                       = useState(saved.state            || '');
-  const [pincode, setPincode]                   = useState(saved.pincode          || '');
+  const [businessType, setBusinessType]         = useState('');
+  const [businessCategory, setBusinessCategory] = useState('');
+  const [state, setState]                       = useState('');
+  const [pincode, setPincode]                   = useState('');
 
   // Right column
-  const [address, setAddress]     = useState(saved.address   || '');
-  const [signatureUrl, setSignatureUrl] = useState(saved.signatureUrl || '');
+  const [address, setAddress]     = useState('');
+  const [signatureUrl, setSignatureUrl] = useState('');
   const sigRef = useRef(null);
 
   // UI state
   const [errors, setErrors]     = useState({});
   const [saving, setSaving]     = useState(false);
   const [success, setSuccess]   = useState('');
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const res = await getStoreSettings();
+        if (res.success && res.settings) {
+          const s = res.settings;
+          setLogoUrl(s.logoUrl || user?.avatarUrl || '');
+          setBusinessName(s.shopName || user?.companyName || '');
+          setPhone(s.phoneNumber || user?.phoneNumber || '');
+          setGstin(s.gstin || '');
+          setEmail(s.email || user?.email || '');
+          setBusinessType(s.businessType || '');
+          setAddress(s.address || '');
+          setSignatureUrl(s.signatureUrl || '');
+          // If you added custom fields to CompanySettings, they would be loaded here.
+          // Fallbacks for fields that might not exist in backend schema yet:
+          setBeginDate(localStorage.getItem('ep_beginDate') || '');
+          setBusinessCategory(localStorage.getItem('ep_businessCategory') || '');
+          setState(localStorage.getItem('ep_state') || '');
+          setPincode(localStorage.getItem('ep_pincode') || '');
+        }
+      } catch (err) {
+        console.error('Failed to load profile data', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
+  }, [user]);
 
   /* ── helpers ─── */
   const handleLogoUpload = (e) => {
@@ -186,25 +214,50 @@ export default function EditProfile({ onCancel, onSaved }) {
     return errs;
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
     const errs = validate();
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
     setSaving(true);
-    const data = {
-      logoUrl, businessName, phone, gstin, email, beginDate,
-      businessType, businessCategory, state, pincode,
-      address, signatureUrl,
-    };
-    setTimeout(() => {
-      localStorage.setItem(LS_KEY, JSON.stringify(data));
-      setSaving(false);
+    
+    try {
+      // 1. Update user auth profile
+      await updateUser({
+        name: user?.name, // keep existing
+        companyName: businessName,
+        phoneNumber: phone
+      });
+
+      // 2. Update store settings
+      const settingsPayload = {
+        shopName: businessName,
+        phoneNumber: phone,
+        email: email,
+        gstin: gstin,
+        address: address,
+        businessType: businessType,
+        logoUrl: logoUrl,
+        signatureUrl: signatureUrl
+      };
+      await updateStoreSettings(settingsPayload);
+
+      // Save fields not yet in backend schema to localStorage
+      localStorage.setItem('ep_beginDate', beginDate);
+      localStorage.setItem('ep_businessCategory', businessCategory);
+      localStorage.setItem('ep_state', state);
+      localStorage.setItem('ep_pincode', pincode);
+
       setSuccess('Profile saved successfully!');
       setTimeout(() => setSuccess(''), 3000);
-      if (onSaved) onSaved(data);
-    }, 600);
+      if (onSaved) onSaved(settingsPayload);
+    } catch (err) {
+      console.error('Save failed', err);
+      setErrors({ form: 'Failed to save profile. Please try again.' });
+    } finally {
+      setSaving(false);
+    }
   };
 
   /* ── field style ─── */
@@ -232,6 +285,11 @@ export default function EditProfile({ onCancel, onSaved }) {
         maxWidth: 1100,
         boxSizing: 'border-box',
       }}>
+        {loading ? (
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 400 }}>
+            <Loader2 style={{ animation: 'spin 1s linear infinite', width: 30, height: 30, color: '#3B82F6' }} />
+          </div>
+        ) : (
         <form onSubmit={handleSave} noValidate>
 
           {/* ── Success banner ── */}
@@ -507,6 +565,7 @@ export default function EditProfile({ onCancel, onSaved }) {
           </div>
 
         </form>
+        )}
       </div>
     </div>
   );

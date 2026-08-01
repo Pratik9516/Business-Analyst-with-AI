@@ -242,6 +242,10 @@ const storeSettingsSchema = new mongoose.Schema(
       type: String,
       default: ''
     },
+    descriptionText: {
+      type: String,
+      default: ''
+    },
 
     // Bank Details
     printBankDetails: {

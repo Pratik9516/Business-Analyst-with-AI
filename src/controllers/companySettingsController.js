@@ -83,6 +83,16 @@ const updateStoreSettings = async (req, res) => {
       { new: true, upsert: true }
     );
 
+    // Sync back to User model
+    const User = require('../models/User');
+    const userUpdates = {};
+    if (patch.shopName !== undefined) userUpdates.companyName = patch.shopName;
+    if (patch.phoneNumber !== undefined) userUpdates.phoneNumber = patch.phoneNumber;
+    
+    if (Object.keys(userUpdates).length > 0) {
+      await User.updateOne({ _id: req.user._id }, { $set: userUpdates });
+    }
+
     res.status(200).json({ success: true, settings });
   } catch (error) {
     console.error('Update settings error:', error.message);

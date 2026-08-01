@@ -2,7 +2,7 @@
 
 const express = require('express');
 const router = express.Router();
-const { createInvoice, getInvoice, getInvoices, getUpcomingInvoiceNumber, sendInvoiceEmail, getProfitAnalytics } = require('../controllers/saleController');
+const { createInvoice, getInvoice, getInvoices, getUpcomingInvoiceNumber, getProfitAnalytics } = require('../controllers/saleController');
 const { printInvoice } = require('../controllers/pdfController');
 const { protect, admin } = require('../middleware/auth');
 
@@ -19,7 +19,5 @@ router.post('/', createInvoice);
 router.get('/', getInvoices);
 router.get('/analytics/profit', admin, getProfitAnalytics);
 router.get('/:id', getInvoice);
-
-router.post('/:id/send-email', sendInvoiceEmail);
 
 module.exports = router;

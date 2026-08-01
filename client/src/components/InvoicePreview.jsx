@@ -159,6 +159,12 @@ export default function InvoicePreview({
                 {s.showTax !== false && <td className="p-1 text-right border-r border-[#CFCFCF]">{currencySymbol} {formatAmount(totalTax)}</td>}
                 <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
+                  {s.printTotalQty !== false && totalQuantity > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Total Qty: {totalQuantity}</td></tr>}
+                  {s.printTaxDetails !== false && totalTax > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Tax Details: {currencySymbol} {formatAmount(totalTax)}</td></tr>}
+                  {s.printYouSaved !== false && youSaved > 0 && <tr><td colSpan="100%" className="p-1 text-right text-green-600 font-bold text-[10px] border-b border-gray-200">You Saved: {currencySymbol} {formatAmount(youSaved)}</td></tr>}
+                  {s.printReceivedAmount !== false && received > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Received: {currencySymbol} {formatAmount(received)}</td></tr>}
+                  {s.printBalanceAmount !== false && balance > 0 && <tr><td colSpan="100%" className="p-1 text-right text-red-600 font-bold text-[10px] border-b border-gray-200">Balance: {currencySymbol} {formatAmount(balance)}</td></tr>}
+
             </tbody>
           </table>
 
@@ -225,6 +231,12 @@ export default function InvoicePreview({
                     <td className="p-1 border-r border-[#CFCFCF]">Grand Total</td>
                     <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
                   </tr>
+                  {s.printTotalQty !== false && totalQuantity > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Total Qty: {totalQuantity}</td></tr>}
+                  {s.printTaxDetails !== false && totalTax > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Tax Details: {currencySymbol} {formatAmount(totalTax)}</td></tr>}
+                  {s.printYouSaved !== false && youSaved > 0 && <tr><td colSpan="100%" className="p-1 text-right text-green-600 font-bold text-[10px] border-b border-gray-200">You Saved: {currencySymbol} {formatAmount(youSaved)}</td></tr>}
+                  {s.printReceivedAmount !== false && received > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Received: {currencySymbol} {formatAmount(received)}</td></tr>}
+                  {s.printBalanceAmount !== false && balance > 0 && <tr><td colSpan="100%" className="p-1 text-right text-red-600 font-bold text-[10px] border-b border-gray-200">Balance: {currencySymbol} {formatAmount(balance)}</td></tr>}
+
                   {received > 0 && (
                     <tr className="border-b border-[#CFCFCF]">
                       <td className="p-1 border-r border-[#CFCFCF]">Received</td>
@@ -340,6 +352,12 @@ export default function InvoicePreview({
                 {s.showTax !== false && <td className="p-1 text-right border-r border-[#D0D0D0]">{currencySymbol} {formatAmount(totalTax)}</td>}
                 <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
+                  {s.printTotalQty !== false && totalQuantity > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Total Qty: {totalQuantity}</td></tr>}
+                  {s.printTaxDetails !== false && totalTax > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Tax Details: {currencySymbol} {formatAmount(totalTax)}</td></tr>}
+                  {s.printYouSaved !== false && youSaved > 0 && <tr><td colSpan="100%" className="p-1 text-right text-green-600 font-bold text-[10px] border-b border-gray-200">You Saved: {currencySymbol} {formatAmount(youSaved)}</td></tr>}
+                  {s.printReceivedAmount !== false && received > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Received: {currencySymbol} {formatAmount(received)}</td></tr>}
+                  {s.printBalanceAmount !== false && balance > 0 && <tr><td colSpan="100%" className="p-1 text-right text-red-600 font-bold text-[10px] border-b border-gray-200">Balance: {currencySymbol} {formatAmount(balance)}</td></tr>}
+
             </tbody>
           </table>
 
@@ -398,7 +416,7 @@ export default function InvoicePreview({
                     <td className="p-1 border-r border-[#D0D0D0]">Discount</td>
                     <td className="p-1 text-right">₹ 2,312.72</td>
                   </tr>
-                  {s.taxDetails !== false && (
+                  {s.printTaxDetails !== false && (
                     <>
                       <tr className="border-b border-[#D0D0D0]">
                         <td className="p-1 border-r border-[#D0D0D0]">IGST@3%</td>
@@ -430,6 +448,12 @@ export default function InvoicePreview({
                     <td className="p-1 border-r border-[#D0D0D0]">Total</td>
                     <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
                   </tr>
+                  {s.printTotalQty !== false && totalQuantity > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Total Qty: {totalQuantity}</td></tr>}
+                  {s.printTaxDetails !== false && totalTax > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Tax Details: {currencySymbol} {formatAmount(totalTax)}</td></tr>}
+                  {s.printYouSaved !== false && youSaved > 0 && <tr><td colSpan="100%" className="p-1 text-right text-green-600 font-bold text-[10px] border-b border-gray-200">You Saved: {currencySymbol} {formatAmount(youSaved)}</td></tr>}
+                  {s.printReceivedAmount !== false && received > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Received: {currencySymbol} {formatAmount(received)}</td></tr>}
+                  {s.printBalanceAmount !== false && balance > 0 && <tr><td colSpan="100%" className="p-1 text-right text-red-600 font-bold text-[10px] border-b border-gray-200">Balance: {currencySymbol} {formatAmount(balance)}</td></tr>}
+
                   {received > 0 && (
                     <tr className="border-b border-[#D0D0D0]">
                       <td className="p-1 border-r border-[#D0D0D0]">Received</td>
@@ -548,6 +572,12 @@ export default function InvoicePreview({
                   {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(totalTax)}</td>}
                   <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
                 </tr>
+                  {s.printTotalQty !== false && totalQuantity > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Total Qty: {totalQuantity}</td></tr>}
+                  {s.printTaxDetails !== false && totalTax > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Tax Details: {currencySymbol} {formatAmount(totalTax)}</td></tr>}
+                  {s.printYouSaved !== false && youSaved > 0 && <tr><td colSpan="100%" className="p-1 text-right text-green-600 font-bold text-[10px] border-b border-gray-200">You Saved: {currencySymbol} {formatAmount(youSaved)}</td></tr>}
+                  {s.printReceivedAmount !== false && received > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Received: {currencySymbol} {formatAmount(received)}</td></tr>}
+                  {s.printBalanceAmount !== false && balance > 0 && <tr><td colSpan="100%" className="p-1 text-right text-red-600 font-bold text-[10px] border-b border-gray-200">Balance: {currencySymbol} {formatAmount(balance)}</td></tr>}
+
               </tbody>
             </table>
 
@@ -561,7 +591,7 @@ export default function InvoicePreview({
                   <div className="text-right">Rate</div>
                   <div className="text-right">Tax amount</div>
                 </div>
-                {s.taxDetails !== false && (
+                {s.printTaxDetails !== false && (
                   <>
                     <div className="p-1 grid grid-cols-4 mt-1">
                       <div>SGST</div><div className="text-right">₹ 50.20</div><div className="text-right">2.5%</div><div className="text-right">₹ 1.26</div>
@@ -585,8 +615,12 @@ export default function InvoicePreview({
                 <div className="flex justify-between p-1"><span>Discount</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
                 <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Tax</span><span>{currencySymbol} {formatAmount(totalTax)}</span></div>
                 <div className="flex justify-between p-1 font-bold"><span>Total</span><span>{currencySymbol} {formatAmount(grandTotal)}</span></div>
-                {received > 0 && <div className="flex justify-between p-1"><span>Received</span><span>{currencySymbol} {formatAmount(received)}</span></div>}
-                {balance > 0 && <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Balance</span><span>{currencySymbol} {formatAmount(balance)}</span></div>}
+              {s.printTotalQty !== false && totalQuantity > 0 && <div className="flex justify-between p-1 text-gray-500 text-[10px]"><span>Total Qty</span><span>{totalQuantity}</span></div>}
+              {s.printTaxDetails !== false && totalTax > 0 && <div className="flex justify-between p-1 text-gray-500 text-[10px]"><span>Tax Details</span><span>{currencySymbol} {formatAmount(totalTax)}</span></div>}
+              {s.printYouSaved !== false && youSaved > 0 && <div className="flex justify-between p-1 text-green-600 font-bold text-[10px]"><span>You Saved</span><span>{currencySymbol} {formatAmount(youSaved)}</span></div>}
+              {s.printReceivedAmount !== false && received > 0 && <div className="flex justify-between p-1 text-gray-500 text-[10px]"><span>Received</span><span>{currencySymbol} {formatAmount(received)}</span></div>}
+              {s.printBalanceAmount !== false && balance > 0 && <div className="flex justify-between p-1 text-red-600 font-bold text-[10px]"><span>Balance</span><span>{currencySymbol} {formatAmount(balance)}</span></div>}
+
                 <div className="flex justify-between p-1 font-bold"><span>You Saved</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
               </div>
             </div>
@@ -599,7 +633,7 @@ export default function InvoicePreview({
               </div>
               <div>
                 <div className="text-white font-bold p-1 text-center border-b border-[#BDBDBD]" style={{ backgroundColor: s.primaryColor || '#0C7DA8',  }}>Description</div>
-                <div className="p-2 text-center text-gray-700 h-full">Sale Description</div>
+                <div className="p-2 text-center text-gray-700 h-full">{s.descriptionText || 'Sale Description'}</div>
               </div>
             </div>
 
@@ -741,6 +775,12 @@ export default function InvoicePreview({
                   {s.showTax !== false && <td className="p-1 text-right border-r border-[#BDBDBD]">{currencySymbol} {formatAmount(totalTax / 2)}</td>}
                   <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
                 </tr>
+                  {s.printTotalQty !== false && totalQuantity > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Total Qty: {totalQuantity}</td></tr>}
+                  {s.printTaxDetails !== false && totalTax > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Tax Details: {currencySymbol} {formatAmount(totalTax)}</td></tr>}
+                  {s.printYouSaved !== false && youSaved > 0 && <tr><td colSpan="100%" className="p-1 text-right text-green-600 font-bold text-[10px] border-b border-gray-200">You Saved: {currencySymbol} {formatAmount(youSaved)}</td></tr>}
+                  {s.printReceivedAmount !== false && received > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Received: {currencySymbol} {formatAmount(received)}</td></tr>}
+                  {s.printBalanceAmount !== false && balance > 0 && <tr><td colSpan="100%" className="p-1 text-right text-red-600 font-bold text-[10px] border-b border-gray-200">Balance: {currencySymbol} {formatAmount(balance)}</td></tr>}
+
               </tbody>
             </table>
 
@@ -754,7 +794,7 @@ export default function InvoicePreview({
                   <div className="text-right">Rate</div>
                   <div className="text-right">Tax amount</div>
                 </div>
-                {s.taxDetails !== false && (
+                {s.printTaxDetails !== false && (
                   <>
                     <div className="p-1 grid grid-cols-4 mt-1">
                       <div>SGST</div><div className="text-right">₹ 50.20</div><div className="text-right">2.5%</div><div className="text-right">₹ 1.26</div>
@@ -778,8 +818,12 @@ export default function InvoicePreview({
                 <div className="flex justify-between p-1"><span>Discount</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
                 <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Tax</span><span>{currencySymbol} {formatAmount(totalTax)}</span></div>
                 <div className="flex justify-between p-1 font-bold"><span>Total</span><span>{currencySymbol} {formatAmount(grandTotal)}</span></div>
-                {received > 0 && <div className="flex justify-between p-1"><span>Received</span><span>{currencySymbol} {formatAmount(received)}</span></div>}
-                {balance > 0 && <div className="flex justify-between p-1 border-b border-[#BDBDBD]"><span>Balance</span><span>{currencySymbol} {formatAmount(balance)}</span></div>}
+              {s.printTotalQty !== false && totalQuantity > 0 && <div className="flex justify-between p-1 text-gray-500 text-[10px]"><span>Total Qty</span><span>{totalQuantity}</span></div>}
+              {s.printTaxDetails !== false && totalTax > 0 && <div className="flex justify-between p-1 text-gray-500 text-[10px]"><span>Tax Details</span><span>{currencySymbol} {formatAmount(totalTax)}</span></div>}
+              {s.printYouSaved !== false && youSaved > 0 && <div className="flex justify-between p-1 text-green-600 font-bold text-[10px]"><span>You Saved</span><span>{currencySymbol} {formatAmount(youSaved)}</span></div>}
+              {s.printReceivedAmount !== false && received > 0 && <div className="flex justify-between p-1 text-gray-500 text-[10px]"><span>Received</span><span>{currencySymbol} {formatAmount(received)}</span></div>}
+              {s.printBalanceAmount !== false && balance > 0 && <div className="flex justify-between p-1 text-red-600 font-bold text-[10px]"><span>Balance</span><span>{currencySymbol} {formatAmount(balance)}</span></div>}
+
                 <div className="flex justify-between p-1 font-bold"><span>You Saved</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
               </div>
             </div>
@@ -792,7 +836,7 @@ export default function InvoicePreview({
               </div>
               <div>
                 <div className="text-white font-bold p-1 text-center border-b border-[#BDBDBD]" style={{ backgroundColor: s.primaryColor || '#8D84E8',  }}>Description</div>
-                <div className="p-2 text-center text-gray-700 h-full">Sale Description</div>
+                <div className="p-2 text-center text-gray-700 h-full">{s.descriptionText || 'Sale Description'}</div>
               </div>
             </div>
 
@@ -934,6 +978,12 @@ export default function InvoicePreview({
                 {s.showTax !== false && <td className="p-1 text-right">{currencySymbol} {formatAmount(totalTax)}</td>}
                 <td className="p-1 text-right">{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
+                  {s.printTotalQty !== false && totalQuantity > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Total Qty: {totalQuantity}</td></tr>}
+                  {s.printTaxDetails !== false && totalTax > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Tax Details: {currencySymbol} {formatAmount(totalTax)}</td></tr>}
+                  {s.printYouSaved !== false && youSaved > 0 && <tr><td colSpan="100%" className="p-1 text-right text-green-600 font-bold text-[10px] border-b border-gray-200">You Saved: {currencySymbol} {formatAmount(youSaved)}</td></tr>}
+                  {s.printReceivedAmount !== false && received > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Received: {currencySymbol} {formatAmount(received)}</td></tr>}
+                  {s.printBalanceAmount !== false && balance > 0 && <tr><td colSpan="100%" className="p-1 text-right text-red-600 font-bold text-[10px] border-b border-gray-200">Balance: {currencySymbol} {formatAmount(balance)}</td></tr>}
+
             </tbody>
           </table>
         </div>
@@ -942,7 +992,7 @@ export default function InvoicePreview({
         <div className="flex justify-between gap-4 mb-4 text-[9px]">
           <div className="w-[50%]">
             <div className="font-bold mb-0.5">Description</div>
-            <div className="text-gray-600 mb-2">Sale Description</div>
+            <div className="text-gray-600 mb-2">{s.descriptionText || 'Sale Description'}</div>
 
             <div className="font-bold uppercase mb-0.5">Invoice Amount in Words</div>
             <div className="text-gray-600 mb-2">Forty Two Rupees and Thirty Two Paisa only</div>
@@ -960,8 +1010,6 @@ export default function InvoicePreview({
             <div className="flex justify-between py-[#3px] px-1.5  text-white font-bold my-1 rounded" style={{ backgroundColor: s.primaryColor || '#8D84E8',  }}>
               <span>Total</span><span>{currencySymbol} {formatAmount(grandTotal)}</span>
             </div>
-            {received > 0 && <div className="flex justify-between py-0.5"><span>Received</span><span>{currencySymbol} {formatAmount(received)}</span></div>}
-            {balance > 0 && <div className="flex justify-between py-0.5 border-b border-gray-200"><span>Balance</span><span>{currencySymbol} {formatAmount(balance)}</span></div>}
             <div className="flex justify-between py-1 font-bold"><span>You Saved</span><span>{currencySymbol} {formatAmount(totalDiscount)}</span></div>
           </div>
         </div>
@@ -1108,6 +1156,12 @@ export default function InvoicePreview({
                 {s.showTax !== false && <td className="border-r p-1 text-right font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(totalTax)}</td>}
                 <td className="p-1 text-right font-mono">{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
+                  {s.printTotalQty !== false && totalQuantity > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Total Qty: {totalQuantity}</td></tr>}
+                  {s.printTaxDetails !== false && totalTax > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Tax Details: {currencySymbol} {formatAmount(totalTax)}</td></tr>}
+                  {s.printYouSaved !== false && youSaved > 0 && <tr><td colSpan="100%" className="p-1 text-right text-green-600 font-bold text-[10px] border-b border-gray-200">You Saved: {currencySymbol} {formatAmount(youSaved)}</td></tr>}
+                  {s.printReceivedAmount !== false && received > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Received: {currencySymbol} {formatAmount(received)}</td></tr>}
+                  {s.printBalanceAmount !== false && balance > 0 && <tr><td colSpan="100%" className="p-1 text-right text-red-600 font-bold text-[10px] border-b border-gray-200">Balance: {currencySymbol} {formatAmount(balance)}</td></tr>}
+
             </tbody>
           </table>
 
@@ -1120,10 +1174,14 @@ export default function InvoicePreview({
               <div className="w-[15%] border-r p-1" style={{ borderColor: border }}>Tax: {currencySymbol} {formatAmount(totalTax)}</div>
               <div className="w-[50%] p-1">Total: {currencySymbol} {formatAmount(grandTotal)}</div>
             </div>
+              {s.printTotalQty !== false && totalQuantity > 0 && <div className="flex justify-between p-1 text-gray-500 text-[10px]"><span>Total Qty</span><span>{totalQuantity}</span></div>}
+              {s.printTaxDetails !== false && totalTax > 0 && <div className="flex justify-between p-1 text-gray-500 text-[10px]"><span>Tax Details</span><span>{currencySymbol} {formatAmount(totalTax)}</span></div>}
+              {s.printYouSaved !== false && youSaved > 0 && <div className="flex justify-between p-1 text-green-600 font-bold text-[10px]"><span>You Saved</span><span>{currencySymbol} {formatAmount(youSaved)}</span></div>}
+              {s.printReceivedAmount !== false && received > 0 && <div className="flex justify-between p-1 text-gray-500 text-[10px]"><span>Received</span><span>{currencySymbol} {formatAmount(received)}</span></div>}
+              {s.printBalanceAmount !== false && balance > 0 && <div className="flex justify-between p-1 text-red-600 font-bold text-[10px]"><span>Balance</span><span>{currencySymbol} {formatAmount(balance)}</span></div>}
+
             {/* Row 2 */}
             <div className="flex bg-slate-50/20 text-[8.5px] font-bold text-slate-800">
-              {received > 0 && <div className="w-[25%] border-r p-1" style={{ borderColor: border }}>Received: {currencySymbol} {formatAmount(received)}</div>}
-              {balance > 0 && <div className="w-[25%] border-r p-1" style={{ borderColor: border }}>Balance: {currencySymbol} {formatAmount(balance)}</div>}
               <div className="w-[25%] p-1 text-emerald-600">You Saved: {currencySymbol} {formatAmount(totalDiscount)}</div>
             </div>
           </div>
@@ -1132,7 +1190,7 @@ export default function InvoicePreview({
           <div className="flex border-b" style={{ borderColor: border }}>
             {/* Left side: Tax Summary table */}
             <div className="w-[65%] border-r p-1.5" style={{ borderColor: border }}>
-              {s.taxDetails !== false && (
+              {s.printTaxDetails !== false && (
                 <table className="w-full border-collapse text-[8px] text-center border" style={{ borderCollapse: 'collapse', borderColor: border }}>
                   <thead>
                     <tr className="bg-slate-50 font-bold text-slate-700">
@@ -1207,12 +1265,12 @@ export default function InvoicePreview({
             {/* Left column: Description */}
             <div className="w-[35%] border-r p-1.5" style={{ borderColor: border }}>
               <div className="font-bold text-[8px] uppercase text-slate-500 mb-0.5">Description:</div>
-              <div className="text-slate-800 font-semibold">Sale Description</div>
+              <div className="text-slate-800 font-semibold">{s.descriptionText || 'Sale Description'}</div>
             </div>
             {/* Center column: Terms */}
             <div className="w-[35%] border-r p-1.5" style={{ borderColor: border }}>
               <div className="font-bold text-[8px] uppercase text-slate-500 mb-0.5">Terms & Conditions:</div>
-              <div className="text-slate-650 leading-relaxed font-semibold">Thanks for doing business with us!</div>
+              <div className="text-slate-650 leading-relaxed font-semibold">{s.invoiceNotes || 'Thanks for doing business with us!'}</div>
             </div>
             {/* Right column: Signature */}
             <div className="w-[30%] p-1.5 flex flex-col justify-between h-20 bg-slate-50/30">
@@ -1331,6 +1389,12 @@ export default function InvoicePreview({
                 {s.showTax !== false && <td style={{ textAlign: 'right', borderRight: `1px solid #94a3b8`, padding: '3px 5px', fontFamily: 'monospace' }}>{currencySymbol} {formatAmount(totalTax)}</td>}
                 <td style={{ textAlign: 'right', padding: '3px 5px', fontFamily: 'monospace' }}>{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
+                  {s.printTotalQty !== false && totalQuantity > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Total Qty: {totalQuantity}</td></tr>}
+                  {s.printTaxDetails !== false && totalTax > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Tax Details: {currencySymbol} {formatAmount(totalTax)}</td></tr>}
+                  {s.printYouSaved !== false && youSaved > 0 && <tr><td colSpan="100%" className="p-1 text-right text-green-600 font-bold text-[10px] border-b border-gray-200">You Saved: {currencySymbol} {formatAmount(youSaved)}</td></tr>}
+                  {s.printReceivedAmount !== false && received > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Received: {currencySymbol} {formatAmount(received)}</td></tr>}
+                  {s.printBalanceAmount !== false && balance > 0 && <tr><td colSpan="100%" className="p-1 text-right text-red-600 font-bold text-[10px] border-b border-gray-200">Balance: {currencySymbol} {formatAmount(balance)}</td></tr>}
+
             </tbody>
           </table>
 
@@ -1338,7 +1402,7 @@ export default function InvoicePreview({
           <div style={{ display: 'flex', borderTop: `1px solid ${border}`, borderBottom: `1px solid ${border}` }}>
             {/* Left: Tax Summary */}
             <div style={{ width: '58%', borderRight: `1px solid ${border}`, padding: '5px' }}>
-              {s.taxDetails !== false && (
+              {s.printTaxDetails !== false && (
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '7.5px', border: `1px solid #94a3b8` }}>
                   <thead>
                     <tr style={{ background: '#f1f5f9', fontWeight: 700, color: '#334155' }}>
@@ -1426,11 +1490,11 @@ export default function InvoicePreview({
           <div style={{ display: 'flex', borderBottom: `1px solid ${border}` }}>
             <div style={{ width: '50%', borderRight: `1px solid ${border}`, padding: '5px 8px' }}>
               <div style={{ fontWeight: 700, fontSize: '8px', color: '#475569', textTransform: 'uppercase', marginBottom: 2 }}>Description:</div>
-              <div style={{ fontWeight: 600, color: '#1d4ed8' }}>Sale Description</div>
+              <div style={{ fontWeight: 600, color: '#1d4ed8' }}>{s.descriptionText || 'Sale Description'}</div>
             </div>
             <div style={{ width: '50%', padding: '5px 8px' }}>
               <div style={{ fontWeight: 700, fontSize: '8px', color: '#475569', textTransform: 'uppercase', marginBottom: 2 }}>Terms &amp; Conditions:</div>
-              <div style={{ fontWeight: 600, color: '#1d4ed8' }}>Thanks for doing business with us!</div>
+              <div style={{ fontWeight: 600, color: '#1d4ed8' }}>{s.invoiceNotes || 'Thanks for doing business with us!'}</div>
             </div>
           </div>
 
@@ -1582,6 +1646,12 @@ export default function InvoicePreview({
                 {s.showTax !== false && <td className="border-r p-1 text-right font-mono" style={{ borderColor: border }}>{currencySymbol} {formatAmount(totalTax)}</td>}
                 <td className="p-1 text-right font-mono">{currencySymbol} {formatAmount(grandTotal)}</td>
               </tr>
+                  {s.printTotalQty !== false && totalQuantity > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Total Qty: {totalQuantity}</td></tr>}
+                  {s.printTaxDetails !== false && totalTax > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Tax Details: {currencySymbol} {formatAmount(totalTax)}</td></tr>}
+                  {s.printYouSaved !== false && youSaved > 0 && <tr><td colSpan="100%" className="p-1 text-right text-green-600 font-bold text-[10px] border-b border-gray-200">You Saved: {currencySymbol} {formatAmount(youSaved)}</td></tr>}
+                  {s.printReceivedAmount !== false && received > 0 && <tr><td colSpan="100%" className="p-1 text-right text-gray-500 text-[10px] border-b border-gray-200">Received: {currencySymbol} {formatAmount(received)}</td></tr>}
+                  {s.printBalanceAmount !== false && balance > 0 && <tr><td colSpan="100%" className="p-1 text-right text-red-600 font-bold text-[10px] border-b border-gray-200">Balance: {currencySymbol} {formatAmount(balance)}</td></tr>}
+
             </tbody>
           </table>
 
@@ -1589,7 +1659,7 @@ export default function InvoicePreview({
           <div className="flex border-b" style={{ borderColor: border }}>
             {/* Left Column: Tax Summary */}
             <div className="w-[60%] border-r p-1.5" style={{ borderColor: border }}>
-              {s.taxDetails !== false && (
+              {s.printTaxDetails !== false && (
                 <>
                   <div className="font-bold text-[8px] uppercase text-slate-500 mb-1">Tax Summary:</div>
                   <table className="w-full border-collapse text-[8px] text-center border" style={{ borderCollapse: 'collapse', borderColor: border }}>
@@ -1648,8 +1718,6 @@ export default function InvoicePreview({
               <div className="flex justify-between border-b border-slate-205 pb-0.5"><span className="text-slate-600">Discount:</span><span className="font-mono">{currencySymbol} {formatAmount(totalDiscount)}</span></div>
               <div className="flex justify-between border-b border-slate-205 pb-0.5"><span className="text-slate-600">Tax:</span><span className="font-mono">{currencySymbol} {formatAmount(totalTax)}</span></div>
               <div className="flex justify-between font-bold border-b pb-1 text-slate-900" style={{ borderColor: border }}><span className="text-[9px]">Total:</span><span className="text-[9px] font-mono">{currencySymbol} {formatAmount(grandTotal)}</span></div>
-              {received > 0 && <div className="flex justify-between border-t border-slate-200 pt-1"><span className="text-slate-600">Received:</span><span className="font-mono">{currencySymbol} {formatAmount(received)}</span></div>}
-              {balance > 0 && <div className="flex justify-between text-red-600 font-bold"><span className="">Balance:</span><span className="font-mono">{currencySymbol} {formatAmount(balance)}</span></div>}
               <div className="flex justify-between text-emerald-600 font-bold border-t border-slate-200 pt-1"><span className="">You Saved:</span><span className="font-mono">{currencySymbol} {formatAmount(totalDiscount)}</span></div>
             </div>
           </div>
@@ -1661,7 +1729,7 @@ export default function InvoicePreview({
               {/* Description */}
               <div className="border-b p-2" style={{ borderColor: border }}>
                 <div className="font-bold text-[8.5px] uppercase text-slate-500 mb-0.5">Description:</div>
-                <div className="text-slate-800 font-semibold">Sale Description</div>
+                <div className="text-slate-800 font-semibold">{s.descriptionText || 'Sale Description'}</div>
               </div>
               {/* Bank Details */}
               {s.printBankDetails && (
@@ -1690,7 +1758,7 @@ export default function InvoicePreview({
               {/* Terms */}
               <div className="border-b p-2" style={{ borderColor: border }}>
                 <div className="font-bold text-[8.5px] uppercase text-slate-500 mb-0.5">Terms & Conditions:</div>
-                <div className="text-slate-650 leading-relaxed font-semibold">Thanks for doing business with us!</div>
+                <div className="text-slate-650 leading-relaxed font-semibold">{s.invoiceNotes || 'Thanks for doing business with us!'}</div>
               </div>
               {/* For signature */}
               <div className="p-2 flex flex-col justify-between h-20 bg-slate-50/30">
@@ -1869,7 +1937,7 @@ export default function InvoicePreview({
       {/* Totals */}
       <div className="flex" style={{ borderBottom: `1px solid ${border}` }}>
         {/* Left: taxes */}
-        {s.taxDetails && (
+        {s.printTaxDetails && (
           <div className="flex-1 px-3 py-2" style={{ fontSize: bodySize }}>
             <div className="font-semibold mb-1" style={{ color: pc }}>Tax Summary</div>
             {fbITEMS.map((item, i) => (
@@ -1886,12 +1954,12 @@ export default function InvoicePreview({
           <div className="flex justify-between text-gray-600 mb-0.5">
             <span>Subtotal</span><span>₹{fbSubtotal.toLocaleString('en-IN')}</span>
           </div>
-          {s.taxDetails && (
+          {s.printTaxDetails && (
             <div className="flex justify-between text-gray-600 mb-0.5">
               <span>GST</span><span>₹{fbTotalTax.toFixed(2)}</span>
             </div>
           )}
-          {s.youSaved && (
+          {s.printYouSaved && (
             <div className="flex justify-between mb-0.5" style={{ color: '#16A34A' }}>
               <span>You Saved</span><span>-₹50</span>
             </div>
@@ -1902,22 +1970,22 @@ export default function InvoicePreview({
           >
             <span>Total</span><span>₹{fbGrandTotal.toLocaleString('en-IN', { maximumFractionDigits: s.amountWithDecimal ? 2 : 0 })}</span>
           </div>
-          {s.receivedAmount && (
+          {s.printReceivedAmount && (
             <div className="flex justify-between text-gray-600 mt-0.5">
               <span>Received</span><span>₹{fbGrandTotal.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</span>
             </div>
           )}
-          {s.balanceAmount && (
+          {s.printBalanceAmount && (
             <div className="flex justify-between font-semibold" style={{ color: '#EF4444' }}>
               <span>Balance</span><span>₹0</span>
             </div>
           )}
-          {s.totalItemQuantity && (
+          {s.printTotalQty && (
             <div className="flex justify-between text-gray-500 border-t mt-1 pt-1" style={{ borderColor: border }}>
               <span>Total Qty</span><span>3</span>
             </div>
           )}
-          {s.amountInWords && (
+          {s.amountInWordsFormat && (
             <div className="mt-1 text-gray-400 italic" style={{ fontSize: bodySize - 1 }}>
               Rupees {fbGrandTotal > 0 ? 'One Thousand Eight Hundred Fourteen' : 'Zero'} Only
             </div>
@@ -1930,14 +1998,10 @@ export default function InvoicePreview({
         {s.printTermsAndConditions && (
           <div className="mb-2" style={{ fontSize: bodySize }}>
             <span className="font-semibold text-gray-700">Terms & Conditions: </span>
-            <span className="text-gray-500">Goods once sold will not be returned. All disputes subject to local jurisdiction.</span>
+            <span className="text-gray-500">{s.invoiceNotes || 'Goods once sold will not be returned. All disputes subject to local jurisdiction.'}</span>
           </div>
         )}
-        {s.printDescription && (
-          <div className="mb-2 text-gray-500" style={{ fontSize: bodySize }}>
-            Note: Please make payment within 15 days of invoice date.
-          </div>
-        )}
+        {s.printDescription !== false && <div className="mb-2 text-gray-500" style={{ fontSize: bodySize }}><strong>Note/Declaration:</strong> {s.descriptionText || 'We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.'}</div>}
         <div className="flex items-end justify-between mt-3">
           {s.printReceivedBy && (
             <div className="text-center" style={{ fontSize: bodySize }}>

@@ -194,6 +194,13 @@ const getInvoiceHTML = (invoice, store, template) => {
       <tr class="grand-total" style="font-weight: bold; border-top: 1.5px solid #000;">
         <td style="padding: 6px 8px; font-size: 14px;">Grand Total:</td>
         <td style="text-align: right; font-family: monospace; padding: 6px 8px; font-size: 14px;">${currencySymbol}${formatAmount(invoice.grandTotal)}</td>
+
+            ${store.printTotalQty !== false ? `<tr><td colspan="100%" style="text-align: right; padding: 4px 8px; font-size: 12px; color: #6b7280; border-bottom: 1px solid #e5e7eb;">Total Qty: ${totalQty}</td></tr>` : ''}
+            ${store.printTaxDetails !== false && totalTaxAmt > 0 ? `<tr><td colspan="100%" style="text-align: right; padding: 4px 8px; font-size: 12px; color: #6b7280; border-bottom: 1px solid #e5e7eb;">Tax Details: ${currencySymbol}${formatAmount(totalTaxAmt)}</td></tr>` : ''}
+            ${store.printYouSaved !== false && totalDisc > 0 ? `<tr><td colspan="100%" style="text-align: right; padding: 4px 8px; font-size: 12px; color: #059669; font-weight: bold; border-bottom: 1px solid #e5e7eb;">You Saved: ${currencySymbol}${formatAmount(totalDisc)}</td></tr>` : ''}
+            ${store.printReceivedAmount !== false && invoice.amountPaid > 0 ? `<tr><td colspan="100%" style="text-align: right; padding: 4px 8px; font-size: 12px; color: #6b7280; border-bottom: 1px solid #e5e7eb;">Received: ${currencySymbol}${formatAmount(invoice.amountPaid)}</td></tr>` : ''}
+            ${store.printBalanceAmount !== false && invoice.outstandingAmount > 0 ? `<tr><td colspan="100%" style="text-align: right; padding: 4px 8px; font-size: 12px; color: #dc2626; font-weight: bold; border-bottom: 1px solid #e5e7eb;">Balance: ${currencySymbol}${formatAmount(invoice.outstandingAmount)}</td></tr>` : ''}
+
       </tr>
     `;
 
@@ -640,11 +647,25 @@ const getInvoiceHTML = (invoice, store, template) => {
               <div class="tally-totals-row-item highlight">
                 <span>Total:</span>
                 <span>${currencySymbol}${formatAmount(invoice.grandTotal)}</span>
+
+              ${store.printTotalQty !== false ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Total Qty</span><span>${totalQty}</span></div>` : ''}
+              ${store.printTaxDetails !== false && totalTaxAmt > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Tax Details</span><span>${currencySymbol}${formatAmount(totalTaxAmt)}</span></div>` : ''}
+              ${store.printYouSaved !== false && totalDisc > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #059669; font-weight: bold;"><span>You Saved</span><span>${currencySymbol}${formatAmount(totalDisc)}</span></div>` : ''}
+              ${store.printReceivedAmount !== false && invoice.amountPaid > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Received</span><span>${currencySymbol}${formatAmount(invoice.amountPaid)}</span></div>` : ''}
+              ${store.printBalanceAmount !== false && invoice.outstandingAmount > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #dc2626; font-weight: bold;"><span>Balance</span><span>${currencySymbol}${formatAmount(invoice.outstandingAmount)}</span></div>` : ''}
+
               </div>
               
               <div class="tally-words-box">
                 <span style="font-weight: bold; color: #475569; display: block; margin-bottom: 2px;">Invoice Amount In Words:</span>
                 <span style="font-style: italic; font-weight: 600; color: #1e293b; font-size: 10px; display: block; line-height: 1.3;">${numberToWords(invoice.grandTotal)}</span>
+
+              ${store.printTotalQty !== false ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Total Qty</span><span>${totalQty}</span></div>` : ''}
+              ${store.printTaxDetails !== false && totalTaxAmt > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Tax Details</span><span>${currencySymbol}${formatAmount(totalTaxAmt)}</span></div>` : ''}
+              ${store.printYouSaved !== false && totalDisc > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #059669; font-weight: bold;"><span>You Saved</span><span>${currencySymbol}${formatAmount(totalDisc)}</span></div>` : ''}
+              ${store.printReceivedAmount !== false && invoice.amountPaid > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Received</span><span>${currencySymbol}${formatAmount(invoice.amountPaid)}</span></div>` : ''}
+              ${store.printBalanceAmount !== false && invoice.outstandingAmount > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #dc2626; font-weight: bold;"><span>Balance</span><span>${currencySymbol}${formatAmount(invoice.outstandingAmount)}</span></div>` : ''}
+
               </div>
               
               <div class="tally-totals-row-item" style="margin-top: 6px; border-top: 1px solid #e2e8f0; padding-top: 4px;">
@@ -2987,6 +3008,13 @@ const getInvoiceHTML = (invoice, store, template) => {
           <div class="invoice-total-banner">
             <span class="total-title">Invoice Total</span>
             <span class="total-value">${currencySymbol}${formatAmount(invoice.grandTotal)}</span>
+
+              ${store.printTotalQty !== false ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Total Qty</span><span>${totalQty}</span></div>` : ''}
+              ${store.printTaxDetails !== false && totalTaxAmt > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Tax Details</span><span>${currencySymbol}${formatAmount(totalTaxAmt)}</span></div>` : ''}
+              ${store.printYouSaved !== false && totalDisc > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #059669; font-weight: bold;"><span>You Saved</span><span>${currencySymbol}${formatAmount(totalDisc)}</span></div>` : ''}
+              ${store.printReceivedAmount !== false && invoice.amountPaid > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Received</span><span>${currencySymbol}${formatAmount(invoice.amountPaid)}</span></div>` : ''}
+              ${store.printBalanceAmount !== false && invoice.outstandingAmount > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #dc2626; font-weight: bold;"><span>Balance</span><span>${currencySymbol}${formatAmount(invoice.outstandingAmount)}</span></div>` : ''}
+
           </div>
           
           <table class="minimal-table">
@@ -3153,15 +3181,16 @@ const getInvoiceHTML = (invoice, store, template) => {
               <span>Subtotal:</span>
               <span style="font-family: monospace;">${currencySymbol}${formatAmount(invoice.subTotal)}</span>
             </div>
-            ${store.printTaxDetails !== false ? `
-              <div class="total-row">
-                <span>Sales Tax:</span>
-                <span style="font-family: monospace;">${currencySymbol}${formatAmount(invoice.taxTotal)}</span>
-              </div>
-            ` : ''}
             <div class="total-row highlight">
               <span>Total:</span>
               <span style="font-family: monospace;">${currencySymbol}${formatAmount(invoice.grandTotal)}</span>
+
+              ${store.printTotalQty !== false ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Total Qty</span><span>${totalQty}</span></div>` : ''}
+              ${store.printTaxDetails !== false && totalTaxAmt > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Tax Details</span><span>${currencySymbol}${formatAmount(totalTaxAmt)}</span></div>` : ''}
+              ${store.printYouSaved !== false && totalDisc > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #059669; font-weight: bold;"><span>You Saved</span><span>${currencySymbol}${formatAmount(totalDisc)}</span></div>` : ''}
+              ${store.printReceivedAmount !== false && invoice.amountPaid > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Received</span><span>${currencySymbol}${formatAmount(invoice.amountPaid)}</span></div>` : ''}
+              ${store.printBalanceAmount !== false && invoice.outstandingAmount > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #dc2626; font-weight: bold;"><span>Balance</span><span>${currencySymbol}${formatAmount(invoice.outstandingAmount)}</span></div>` : ''}
+
             </div>
           </div>
         </div>
@@ -3677,6 +3706,13 @@ const getInvoiceHTML = (invoice, store, template) => {
                 <tr class="highlight">
                   <td>Total Amount:</td>
                   <td style="text-align: right; font-family: monospace;">${currencySymbol}${formatAmount(invoice.grandTotal)}</td>
+
+            ${store.printTotalQty !== false ? `<tr><td colspan="100%" style="text-align: right; padding: 4px 8px; font-size: 12px; color: #6b7280; border-bottom: 1px solid #e5e7eb;">Total Qty: ${totalQty}</td></tr>` : ''}
+            ${store.printTaxDetails !== false && totalTaxAmt > 0 ? `<tr><td colspan="100%" style="text-align: right; padding: 4px 8px; font-size: 12px; color: #6b7280; border-bottom: 1px solid #e5e7eb;">Tax Details: ${currencySymbol}${formatAmount(totalTaxAmt)}</td></tr>` : ''}
+            ${store.printYouSaved !== false && totalDisc > 0 ? `<tr><td colspan="100%" style="text-align: right; padding: 4px 8px; font-size: 12px; color: #059669; font-weight: bold; border-bottom: 1px solid #e5e7eb;">You Saved: ${currencySymbol}${formatAmount(totalDisc)}</td></tr>` : ''}
+            ${store.printReceivedAmount !== false && invoice.amountPaid > 0 ? `<tr><td colspan="100%" style="text-align: right; padding: 4px 8px; font-size: 12px; color: #6b7280; border-bottom: 1px solid #e5e7eb;">Received: ${currencySymbol}${formatAmount(invoice.amountPaid)}</td></tr>` : ''}
+            ${store.printBalanceAmount !== false && invoice.outstandingAmount > 0 ? `<tr><td colspan="100%" style="text-align: right; padding: 4px 8px; font-size: 12px; color: #dc2626; font-weight: bold; border-bottom: 1px solid #e5e7eb;">Balance: ${currencySymbol}${formatAmount(invoice.outstandingAmount)}</td></tr>` : ''}
+
                 </tr>
               </table>
             </div>
@@ -3755,7 +3791,6 @@ const getInvoiceHTML = (invoice, store, template) => {
       (item) => `
     <tr>
       <td>${item.description}<br><small style="color: #64748b">HSN: ${item.hsnCode}</small></td>
-      ${store.printTaxDetails !== false ? `<td style="text-align: center;">${item.gstRate}%</td>` : ''}
       ${store.printTotalQty !== false ? `<td style="text-align: center;">${item.quantity}</td>` : ''}
       <td style="text-align: right;">${currencySymbol}${formatAmount(item.isTaxInclusive ? item.mrp : item.price)}</td>
       <td style="text-align: right;">${currencySymbol}${formatAmount(item.totalAmount)}</td>
@@ -3824,7 +3859,6 @@ const getInvoiceHTML = (invoice, store, template) => {
           </div>
           <div style="display: flex; font-weight: bold; margin-left: ${store.showSNo !== false ? '20px' : '0'};">
             <span style="flex: 1;">Discount(%)</span>
-            ${store.printTaxDetails !== false ? `<span style="flex: 1; text-align: center;">Tax(%)</span>` : ''}
             <span style="flex: 1; text-align: right;">Final Amt</span>
           </div>
           <div style="margin-left: ${store.showSNo !== false ? '20px' : '0'}; font-style: italic; font-size: 9px; font-weight: bold;">Description</div>
@@ -3855,7 +3889,6 @@ const getInvoiceHTML = (invoice, store, template) => {
               </div>
               <div style="display: flex; margin-left: ${store.showSNo !== false ? '20px' : '0'}; margin-top: 2px;">
                 <span style="flex: 1;">${disc > 0 ? `${currencySymbol}${formatAmount(disc)}(${item.discountPercent || 0}%)` : ''}</span>
-                ${store.printTaxDetails !== false ? `<span style="flex: 1; text-align: center;">${taxAmt > 0 ? `${currencySymbol}${formatAmount(taxAmt)}(${item.gstRate || 0}%)` : ''}</span>` : ''}
                 <span style="flex: 1; text-align: right;">${currencySymbol}${formatAmount(item.totalAmount + taxAmt - disc)}</span>
               </div>
               ${store.showDescription !== false && item.itemDescription ? `<div style="margin-left: ${store.showSNo !== false ? '20px' : '0'}; font-style: italic; font-size: 9px; margin-top: 2px;">${item.itemDescription}</div>` : ''}
@@ -3874,7 +3907,7 @@ const getInvoiceHTML = (invoice, store, template) => {
       const theme4Totals = `
         <div style="padding: 4px 5px; font-size: 10px;">
           <div style="display: flex; font-weight: bold; justify-content: space-between;">
-            ${store.totalItemQuantity !== false ? `<span>Qty: ${totalQty}</span>` : '<span></span>'}
+            ${store.printTotalQty !== false ? `<span>Qty: ${totalQty}</span>` : '<span></span>'}
             <span>Items: ${totalItems}</span>
             <span style="text-align: right;">${currencySymbol}${formatAmount(invoice.subTotal)}</span>
           </div>
@@ -3886,11 +3919,6 @@ const getInvoiceHTML = (invoice, store, template) => {
                   <span style="flex: 1;">Disc.</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">-${currencySymbol}${formatAmount(totalDisc)}</span>
                 </div>
               ` : ''}
-              ${store.printTaxDetails !== false ? `
-                <div style="display: flex; width: 100%;">
-                  <span style="flex: 1;">Tax</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(totalTaxAmt)}</span>
-                </div>
-              ` : ''}
               ${totalDisc > 0 ? `
                 <div style="display: flex; width: 100%;">
                   <span style="flex: 1;">Total Disc.</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">-${currencySymbol}${formatAmount(totalDisc)}</span>
@@ -3898,17 +3926,14 @@ const getInvoiceHTML = (invoice, store, template) => {
               ` : ''}
               <div style="display: flex; width: 100%; font-weight: bold; margin-top: 2px;">
                 <span style="flex: 1;">Total</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.grandTotal)}</span>
+
+              ${store.printTotalQty !== false ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Total Qty</span><span>${totalQty}</span></div>` : ''}
+              ${store.printTaxDetails !== false && totalTaxAmt > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Tax Details</span><span>${currencySymbol}${formatAmount(totalTaxAmt)}</span></div>` : ''}
+              ${store.printYouSaved !== false && totalDisc > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #059669; font-weight: bold;"><span>You Saved</span><span>${currencySymbol}${formatAmount(totalDisc)}</span></div>` : ''}
+              ${store.printReceivedAmount !== false && invoice.amountPaid > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Received</span><span>${currencySymbol}${formatAmount(invoice.amountPaid)}</span></div>` : ''}
+              ${store.printBalanceAmount !== false && invoice.outstandingAmount > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #dc2626; font-weight: bold;"><span>Balance</span><span>${currencySymbol}${formatAmount(invoice.outstandingAmount)}</span></div>` : ''}
+
               </div>
-              ${store.printReceivedAmount !== false ? `
-                <div style="display: flex; width: 100%;">
-                  <span style="flex: 1;">Received</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.amountPaid || 0)}</span>
-                </div>
-              ` : ''}
-              ${store.printBalanceAmount !== false ? `
-                <div style="display: flex; width: 100%;">
-                  <span style="flex: 1;">Balance</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.outstandingAmount || 0)}</span>
-                </div>
-              ` : ''}
             </div>
           </div>
         </div>
@@ -4046,7 +4071,7 @@ const getInvoiceHTML = (invoice, store, template) => {
       const theme3Totals = `
         <div style="padding: 4px 5px; display: flex; font-size: 10px; justify-content: space-between;">
           <div style="font-weight: bold;">
-            ${store.totalItemQuantity !== false ? `Qty: ${totalQty}` : ''}
+            ${store.printTotalQty !== false ? `Qty: ${totalQty}` : ''}
           </div>
           <div style="width: 100%; max-width: 200px; display: flex; flex-direction: column; align-items: flex-end;">
             <div style="display: flex; width: 100%; font-weight: bold; margin-bottom: 4px;">
@@ -4057,11 +4082,6 @@ const getInvoiceHTML = (invoice, store, template) => {
                 <span style="flex: 1;">Disc.</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">-${currencySymbol}${formatAmount(totalDisc)}</span>
               </div>
             ` : ''}
-            ${store.printTaxDetails !== false ? `
-              <div style="display: flex; width: 100%;">
-                <span style="flex: 1;">Tax</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(totalTaxAmt)}</span>
-              </div>
-            ` : ''}
             ${totalDisc > 0 ? `
               <div style="display: flex; width: 100%;">
                 <span style="flex: 1;">Total Disc.</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">-${currencySymbol}${formatAmount(totalDisc)}</span>
@@ -4069,17 +4089,14 @@ const getInvoiceHTML = (invoice, store, template) => {
             ` : ''}
             <div style="display: flex; width: 100%; font-weight: bold; margin-top: 2px;">
               <span style="flex: 1;">Total</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.grandTotal)}</span>
+
+              ${store.printTotalQty !== false ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Total Qty</span><span>${totalQty}</span></div>` : ''}
+              ${store.printTaxDetails !== false && totalTaxAmt > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Tax Details</span><span>${currencySymbol}${formatAmount(totalTaxAmt)}</span></div>` : ''}
+              ${store.printYouSaved !== false && totalDisc > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #059669; font-weight: bold;"><span>You Saved</span><span>${currencySymbol}${formatAmount(totalDisc)}</span></div>` : ''}
+              ${store.printReceivedAmount !== false && invoice.amountPaid > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Received</span><span>${currencySymbol}${formatAmount(invoice.amountPaid)}</span></div>` : ''}
+              ${store.printBalanceAmount !== false && invoice.outstandingAmount > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #dc2626; font-weight: bold;"><span>Balance</span><span>${currencySymbol}${formatAmount(invoice.outstandingAmount)}</span></div>` : ''}
+
             </div>
-            ${store.printReceivedAmount !== false ? `
-              <div style="display: flex; width: 100%;">
-                <span style="flex: 1;">Received</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.amountPaid || 0)}</span>
-              </div>
-            ` : ''}
-            ${store.printBalanceAmount !== false ? `
-              <div style="display: flex; width: 100%;">
-                <span style="flex: 1;">Balance</span><span style="padding: 0 4px;">:</span><span style="width: 80px; text-align: right;">${currencySymbol}${formatAmount(invoice.outstandingAmount || 0)}</span>
-              </div>
-            ` : ''}
           </div>
         </div>
         <div style="padding: 0 5px; font-size: 10px; text-align: center;">--------------------------------------------------</div>
@@ -4187,12 +4204,16 @@ const getInvoiceHTML = (invoice, store, template) => {
       const theme2Totals = `
         <div style="padding: 4px 5px; display: flex; justify-content: flex-end; font-size: 11px;">
           <div style="width: 70%; max-width: 180px; text-align: right;">
-            ${store.totalItemQuantity !== false ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span>Qty Total :</span><span>${totalQty}</span></div>` : ''}
+            ${store.printTotalQty !== false ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span>Qty Total :</span><span>${totalQty}</span></div>` : ''}
             ${totalDisc > 0 ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span>Discount :</span><span>${currencySymbol}${formatAmount(totalDisc)}</span></div>` : ''}
-            ${store.printTaxDetails !== false ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span>Tax :</span><span>${currencySymbol}${formatAmount(totalTaxAmt)}</span></div>` : ''}
             <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 12px; margin-top: 4px; padding-top: 2px; border-top: 1px dashed #000;"><span>Grand Total :</span><span>${currencySymbol}${formatAmount(invoice.grandTotal)}</span></div>
-            ${store.printReceivedAmount !== false ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px; margin-top: 2px;"><span>Received :</span><span>${currencySymbol}${formatAmount(invoice.amountPaid || 0)}</span></div>` : ''}
-            ${store.printBalanceAmount !== false ? `<div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span>Balance :</span><span>${currencySymbol}${formatAmount(invoice.outstandingAmount || 0)}</span></div>` : ''}
+
+              ${store.printTotalQty !== false ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Total Qty</span><span>${totalQty}</span></div>` : ''}
+              ${store.printTaxDetails !== false && totalTaxAmt > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Tax Details</span><span>${currencySymbol}${formatAmount(totalTaxAmt)}</span></div>` : ''}
+              ${store.printYouSaved !== false && totalDisc > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #059669; font-weight: bold;"><span>You Saved</span><span>${currencySymbol}${formatAmount(totalDisc)}</span></div>` : ''}
+              ${store.printReceivedAmount !== false && invoice.amountPaid > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Received</span><span>${currencySymbol}${formatAmount(invoice.amountPaid)}</span></div>` : ''}
+              ${store.printBalanceAmount !== false && invoice.outstandingAmount > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #dc2626; font-weight: bold;"><span>Balance</span><span>${currencySymbol}${formatAmount(invoice.outstandingAmount)}</span></div>` : ''}
+
           </div>
         </div>
         <div style="padding: 0 5px; font-size: 11px; text-align: center;">--------------------------------</div>
@@ -4391,6 +4412,13 @@ const getInvoiceHTML = (invoice, store, template) => {
         <div style="margin-top: 20px;">
           <span style="font-size: 11px; font-weight: bold; color: #64748b; display: block; text-transform: uppercase;">Amount in Words</span>
           <span style="font-size: 13px; font-weight: 600; color: #1e293b;">${numberToWords(invoice.grandTotal)}</span>
+
+              ${store.printTotalQty !== false ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Total Qty</span><span>${totalQty}</span></div>` : ''}
+              ${store.printTaxDetails !== false && totalTaxAmt > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Tax Details</span><span>${currencySymbol}${formatAmount(totalTaxAmt)}</span></div>` : ''}
+              ${store.printYouSaved !== false && totalDisc > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #059669; font-weight: bold;"><span>You Saved</span><span>${currencySymbol}${formatAmount(totalDisc)}</span></div>` : ''}
+              ${store.printReceivedAmount !== false && invoice.amountPaid > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #6b7280;"><span>Received</span><span>${currencySymbol}${formatAmount(invoice.amountPaid)}</span></div>` : ''}
+              ${store.printBalanceAmount !== false && invoice.outstandingAmount > 0 ? `<div style="display: flex; justify-content: space-between; padding: 2px 0; font-size: 12px; color: #dc2626; font-weight: bold;"><span>Balance</span><span>${currencySymbol}${formatAmount(invoice.outstandingAmount)}</span></div>` : ''}
+
         </div>
 
         ${footerHTML}

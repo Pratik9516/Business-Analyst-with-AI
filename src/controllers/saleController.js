@@ -5,7 +5,7 @@ const Customer = require('../models/Customer');
 const Product = require('../models/Product');
 const CompanySettings = require('../models/CompanySettings');
 const gspService = require('../services/gspService');
-const emailService = require('../services/emailService');
+
 
 /**
  * Formats a sequence number into INV-YY-YY-XXXX format based on the financial year.
@@ -277,47 +277,6 @@ const createInvoice = async (req, res) => {
       console.error('Failed to update product stock:', stockErr.message);
     }
 
-    let emailDelivery = { status: 'NotSent', message: 'Email delivery not evaluated' };
-
-    // Auto-send Email Logic
-    try {
-      const settings = await CompanySettings.findOne({ userId: req.user._id });
-      if (settings && settings.autoSendEmail) {
-        const party = await Customer.findOne({ name: buyerName, userId: req.user._id });
-        if (party && party.email) {
-          try {
-            // Get token from auth header
-            const token = req.headers.authorization?.split(' ')[1];
-
-            const invoiceUrl = `${req.protocol}://${req.get('host')}/api/invoices/${invoice._id}/print${token ? `?token=${token}` : ''}`;
-
-            await emailService.sendInvoiceNotification(party.email, {
-              name: buyerName,
-              invoiceNumber: invoice.invoiceNumber,
-              grandTotal: invoice.grandTotal,
-              invoiceUrl,
-            });
-
-            invoice.emailSentStatus = 'Sent';
-            invoice.lastReminderSentAt = new Date();
-            await invoice.save();
-
-            emailDelivery = { status: 'Sent', message: 'Email notification sent successfully.' };
-          } catch (emailErr) {
-            invoice.emailSentStatus = 'Failed';
-            await invoice.save();
-            emailDelivery = { status: 'Failed', message: emailErr.message || 'Failed to send email notification.' };
-          }
-        } else {
-          emailDelivery = { status: 'Skipped', message: 'Customer email address not found in profile.' };
-        }
-      } else {
-        emailDelivery = { status: 'Skipped', message: 'Auto-send Email is disabled in settings.' };
-      }
-    } catch (err) {
-      console.error('Auto-Email delivery error:', err.message);
-      emailDelivery = { status: 'Failed', message: 'Internal error checking email settings.' };
-    }
 
     res.status(201).json({ success: true, invoice, emailDelivery });
   } catch (error) {
@@ -422,78 +381,6 @@ const getUpcomingInvoiceNumber = async (req, res) => {
   }
 };
 
-
-
-/**
- * @desc    Send invoice PDF link to a buyer via Email (Nodemailer)
- * @route   POST /api/invoices/:id/send-email
- * @access  Private
- */
-const sendInvoiceEmail = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { recipientEmail } = req.body;
-
-    const invoice = await Sale.findOne({ _id: id, userId: req.user._id });
-    if (!invoice) {
-      return res.status(404).json({ success: false, error: 'Invoice not found' });
-    }
-
-    let email = recipientEmail;
-
-    // Look up customer email in database by name if not supplied
-    if (!email) {
-      const party = await Customer.findOne({ name: invoice.buyerName, userId: req.user._id });
-      if (party) {
-        email = party.email;
-      }
-    }
-
-    if (!email) {
-      return res.status(400).json({
-        success: false,
-        error: 'Please provide a recipient email address or register a customer email first.',
-      });
-    }
-
-    // Validate email format
-    if (!emailService.isValidEmail(email)) {
-      return res.status(400).json({
-        success: false,
-        error: `Email address '${email}' is invalid.`,
-      });
-    }
-
-    const invoiceUrl = `https://business-analyst.ai/invoices/download/${invoice._id}`;
-
-    const response = await emailService.sendInvoiceNotification(email, {
-      name: invoice.buyerName,
-      invoiceNumber: invoice.invoiceNumber,
-      grandTotal: invoice.grandTotal,
-      invoiceUrl,
-    });
-
-    // Update status in database
-    invoice.emailSentStatus = 'Sent';
-    await invoice.save();
-
-    res.status(200).json({
-      success: true,
-      message: response.deliveredVia === 'PrimarySMTP'
-        ? `Invoice email notification successfully sent to ${invoice.buyerName} via Gmail.`
-        : `Invoice email generated in test preview mode. (Gmail SMTP rejected App Password; view test email at: ${response.previewUrl || 'Ethereal inbox'}).`,
-      deliveredVia: response.deliveredVia,
-      previewUrl: response.previewUrl,
-      messageId: response.messageId,
-      sentAt: response.timestamp,
-      invoice,
-    });
-  } catch (error) {
-    console.error('Send email invoice error:', error.message);
-    res.status(500).json({ success: false, error: error.message || 'Server error dispatching invoice email' });
-  }
-};
-
 /**
  * @desc    Get profit analytics summary over date ranges
  * @route   GET /api/invoices/analytics/profit
@@ -547,6 +434,5 @@ module.exports = {
   getInvoice,
   getInvoices,
   getUpcomingInvoiceNumber,
-  sendInvoiceEmail,
   getProfitAnalytics,
 };

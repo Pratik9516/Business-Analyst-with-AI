@@ -1,6 +1,6 @@
 // client/src/pages/Profile.jsx
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   User, Building2, Phone, Mail, Lock, Eye, EyeOff,
@@ -24,6 +24,14 @@ export default function Profile() {
   const [profileSaving, setProfileSaving] = useState(false);
   const [profileSuccess, setProfileSuccess] = useState('');
   const [profileError, setProfileError]   = useState('');
+
+  useEffect(() => {
+    if (user) {
+      setName(user.name || '');
+      setCompanyName(user.companyName || '');
+      setPhoneNumber(user.phoneNumber || '');
+    }
+  }, [user]);
 
   // ── Password form state ───────────────────────────────────────────────────
   const [currentPwd, setCurrentPwd]   = useState('');

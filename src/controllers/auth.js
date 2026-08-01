@@ -175,18 +175,10 @@ const googleLogin = async (req, res) => {
       });
 
       // Create default store settings
-      await StoreSettings.create({
+      await CompanySettings.create({
         userId: user._id,
         shopName: user.name + "'s Store",
         email: user.email,
-      });
-
-      // Create default firm
-      await Firm.create({
-        userId: user._id,
-        name: user.name + "'s Store",
-        email: user.email,
-        isDefault: true,
       });
     }
 
@@ -230,10 +222,22 @@ const updateProfile = async (req, res) => {
       return res.status(404).json({ success: false, error: 'User not found' });
     }
 
-    user.name = name.trim();
+    user.name = name ? name.trim() : user.name;
     user.companyName = (companyName || '').trim();
     user.phoneNumber = (phoneNumber || '').trim();
     await user.save();
+
+    // Sync to CompanySettings
+    const updateFields = {};
+    if (companyName !== undefined) updateFields.shopName = user.companyName || user.name + "'s Store";
+    if (phoneNumber !== undefined) updateFields.phoneNumber = user.phoneNumber;
+
+    if (Object.keys(updateFields).length > 0) {
+      await CompanySettings.updateOne(
+        { userId: user._id },
+        { $set: updateFields }
+      );
+    }
 
     res.status(200).json({ success: true, user });
   } catch (error) {

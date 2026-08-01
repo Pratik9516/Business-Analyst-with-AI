@@ -65,11 +65,5 @@ export const updateInvoiceStatus = async (id, status) => {
   return response.data;
 };
 
-/**
- * Send invoice PDF download URL via Email (Nodemailer)
- */
-export const sendInvoiceEmail = async (id, recipientEmail = '') => {
-  const response = await API.post(`/sales/${id}/send-email`, { recipientEmail });
-  return response.data;
-};
+
 

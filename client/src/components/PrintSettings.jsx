@@ -61,15 +61,15 @@ const DEFAULT_REGULAR = {
   showSerialNumber: false,
   showDescription: true,
   showItemImage: false,
-  totalItemQuantity: true,
+  printTotalQty: true,
   amountWithDecimal: true,
-  receivedAmount: true,
-  balanceAmount: true,
-  currentBalanceParty: false,
-  taxDetails: true,
-  youSaved: true,
+  printReceivedAmount: true,
+  printBalanceAmount: true,
+  printCurrentBalance: false,
+  printTaxDetails: true,
+  printYouSaved: true,
   printAmountWithGrouping: true,
-  amountInWords: 'Indian',
+  amountInWordsFormat: 'Indian',
   printDescription: true,
   printTermsAndConditions: true,
   printReceivedBy: true,
@@ -130,15 +130,15 @@ const DEFAULT_THERMAL = {
   showModelNo: true,
   showSerialNo: true,
   // Totals & Taxes
-  totalItemQuantity: true,
+  printTotalQty: true,
   amountWithDecimal: true,
-  receivedAmount: true,
-  balanceAmount: true,
-  currentBalanceParty: false,
-  taxDetails: true,
-  youSaved: true,
+  printReceivedAmount: true,
+  printBalanceAmount: true,
+  printCurrentBalance: false,
+  printTaxDetails: true,
+  printYouSaved: true,
   printAmountWithGrouping: true,
-  amountInWords: 'Indian',
+  amountInWordsFormat: 'Indian',
   // Footer
   printDescription: true,
   printTermsAndConditions: true,
@@ -859,25 +859,33 @@ function RegularPrinterPanel({ s, set }) {
 
           {/* ── Totals & Taxes ── */}
           <SettingsSection title="Totals &amp; Taxes">
-            <CBRow checked={s.totalItemQuantity} onChange={v => upd('totalItemQuantity', v)} label="Total Item Quantity" info="Show total qty in invoice footer" />
+            <CBRow checked={s.printTotalQty} onChange={v => upd('printTotalQty', v)} label="Total Item Quantity" info="Show total qty in invoice footer" />
             <CBRow checked={s.amountWithDecimal} onChange={v => upd('amountWithDecimal', v)}
               label={<>Amount with Decimal <span className="text-[12px] text-gray-400 ml-1">e.g. 0.00</span></>} info="Show amounts with decimal places" />
-            <CBRow checked={s.receivedAmount} onChange={v => upd('receivedAmount', v)} label="Received Amount" info="Show received amount on invoice" />
-            <CBRow checked={s.balanceAmount} onChange={v => upd('balanceAmount', v)} label="Balance Amount" info="Show outstanding balance" />
-            <CBRow checked={s.currentBalanceParty} onChange={v => upd('currentBalanceParty', v)} label="Current Balance of Party" info="Show party's current balance" />
-            <CBRow checked={s.taxDetails} onChange={v => upd('taxDetails', v)} label="Tax Details" info="Show tax breakdown" />
-            <CBRow checked={s.youSaved} onChange={v => upd('youSaved', v)} label="You Saved" info="Show discount savings" />
+            <CBRow checked={s.printReceivedAmount} onChange={v => upd('printReceivedAmount', v)} label="Received Amount" info="Show received amount on invoice" />
+            <CBRow checked={s.printBalanceAmount} onChange={v => upd('printBalanceAmount', v)} label="Balance Amount" info="Show outstanding balance" />
+            <CBRow checked={s.printCurrentBalance} onChange={v => upd('printCurrentBalance', v)} label="Current Balance of Party" info="Show party's current balance" />
+            <CBRow checked={s.printTaxDetails} onChange={v => upd('printTaxDetails', v)} label="Tax Details" info="Show tax breakdown" />
+            <CBRow checked={s.printYouSaved} onChange={v => upd('printYouSaved', v)} label="You Saved" info="Show discount savings" />
             <CBRow checked={s.printAmountWithGrouping} onChange={v => upd('printAmountWithGrouping', v)} label="Print Amount with Grouping" info="Use number grouping (1,00,000)" />
-            <DropdownSetting label="Amount in Words" value={s.amountInWords} onChange={v => upd('amountInWords', v)}
+            <DropdownSetting label="Amount in Words" value={s.amountInWordsFormat} onChange={v => upd('amountInWordsFormat', v)}
               options={['Indian', 'International']} info="Format for amount in words" />
           </SettingsSection>
 
           {/* ── Footer ── */}
           <SettingsSection title="Footer">
             <CBRow checked={s.printDescription} onChange={v => upd('printDescription', v)} label="Print Description" info="Print item descriptions" />
+            {s.printDescription && (
+              <div className="mt-1 ml-7">
+                <textarea className="w-full text-sm p-2 border border-slate-300 rounded-md focus:outline-none focus:border-blue-500" rows={2} placeholder="Enter custom description/declaration..." value={s.descriptionText || ''} onChange={(e) => upd('descriptionText', e.target.value)} />
+              </div>
+            )}
             <CBRow checked={s.printTermsAndConditions} onChange={v => upd('printTermsAndConditions', v)} label="Print Terms and Conditions" info="Show T&C on invoice" />
-            <CBRow checked={s.printReceivedBy} onChange={v => upd('printReceivedBy', v)} label="Print Received by details" info="Show receiver signature field" />
-            <CBRow checked={s.printDeliveredBy} onChange={v => upd('printDeliveredBy', v)} label="Print Delivered by details" info="Show delivery signature field" />
+            {s.printTermsAndConditions && (
+              <div className="mt-1 ml-7">
+                <textarea className="w-full text-sm p-2 border border-slate-300 rounded-md focus:outline-none focus:border-blue-500" rows={3} placeholder="Enter terms and conditions..." value={s.invoiceNotes || ''} onChange={(e) => upd('invoiceNotes', e.target.value)} />
+              </div>
+            )}
 
             {/* Signature */}
             <div className="flex items-center gap-3 py-2.5">
@@ -901,9 +909,6 @@ function RegularPrinterPanel({ s, set }) {
                 <button onClick={() => upd('signatureUrl', '')} className="text-[12px] text-red-500 hover:underline">Remove</button>
               </div>
             )}
-
-            <CBRow checked={s.paymentMode} onChange={v => upd('paymentMode', v)} label="Payment Mode" info="Show payment method on invoice" />
-            <CBRow checked={s.printAcknowledgement} onChange={v => upd('printAcknowledgement', v)} label="Print Acknowledgement" info="Add acknowledgement section" />
           </SettingsSection>
 
           <div className="pb-10" />
@@ -1109,24 +1114,32 @@ function RegularPrinterPanel({ s, set }) {
 
           {/* ── Totals & Taxes ── */}
           <SettingsSection title="Totals &amp; Taxes">
-            <CBRow checked={s.totalItemQuantity} onChange={v => upd('totalItemQuantity', v)} label="Total Item Quantity" info="Show total qty in invoice footer" />
+            <CBRow checked={s.printTotalQty} onChange={v => upd('printTotalQty', v)} label="Total Item Quantity" info="Show total qty in invoice footer" />
             <CBRow checked={s.amountWithDecimal} onChange={v => upd('amountWithDecimal', v)}
               label={<>Amount with Decimal <span className="text-[12px] text-gray-400 ml-1">e.g. 0.00</span></>} info="Show amounts with decimal places" />
-            <CBRow checked={s.receivedAmount} onChange={v => upd('receivedAmount', v)} label="Received Amount" info="Show received amount on invoice" />
-            <CBRow checked={s.balanceAmount} onChange={v => upd('balanceAmount', v)} label="Balance Amount" info="Show outstanding balance" />
-            <CBRow checked={s.currentBalanceParty} onChange={v => upd('currentBalanceParty', v)} label="Current Balance of Party" info="Show party's current balance" />
-            <CBRow checked={s.taxDetails} onChange={v => upd('taxDetails', v)} label="Tax Details" info="Show tax breakdown" />
-            <CBRow checked={s.youSaved} onChange={v => upd('youSaved', v)} label="You Saved" info="Show discount savings" />
+            <CBRow checked={s.printReceivedAmount} onChange={v => upd('printReceivedAmount', v)} label="Received Amount" info="Show received amount on invoice" />
+            <CBRow checked={s.printBalanceAmount} onChange={v => upd('printBalanceAmount', v)} label="Balance Amount" info="Show outstanding balance" />
+            <CBRow checked={s.printCurrentBalance} onChange={v => upd('printCurrentBalance', v)} label="Current Balance of Party" info="Show party's current balance" />
+            <CBRow checked={s.printTaxDetails} onChange={v => upd('printTaxDetails', v)} label="Tax Details" info="Show tax breakdown" />
+            <CBRow checked={s.printYouSaved} onChange={v => upd('printYouSaved', v)} label="You Saved" info="Show discount savings" />
             <CBRow checked={s.printAmountWithGrouping} onChange={v => upd('printAmountWithGrouping', v)} label="Print Amount with Grouping" info="Use number grouping (1,00,000)" />
-            <DropdownSetting label="Amount in Words" value={s.amountInWords} onChange={v => upd('amountInWords', v)} options={['Indian', 'International']} info="Format for amount in words" />
+            <DropdownSetting label="Amount in Words" value={s.amountInWordsFormat} onChange={v => upd('amountInWordsFormat', v)} options={['Indian', 'International']} info="Format for amount in words" />
           </SettingsSection>
 
           {/* ── Footer ── */}
           <SettingsSection title="Footer">
             <CBRow checked={s.printDescription} onChange={v => upd('printDescription', v)} label="Print Description" info="Print item descriptions" />
+            {s.printDescription && (
+              <div className="mt-1 ml-7">
+                <textarea className="w-full text-sm p-2 border border-slate-300 rounded-md focus:outline-none focus:border-blue-500" rows={2} placeholder="Enter custom description/declaration..." value={s.descriptionText || ''} onChange={(e) => upd('descriptionText', e.target.value)} />
+              </div>
+            )}
             <CBRow checked={s.printTermsAndConditions} onChange={v => upd('printTermsAndConditions', v)} label="Print Terms and Conditions" info="Show T&C on invoice" />
-            <CBRow checked={s.printReceivedBy} onChange={v => upd('printReceivedBy', v)} label="Print Received by details" info="Show receiver signature field" />
-            <CBRow checked={s.printDeliveredBy} onChange={v => upd('printDeliveredBy', v)} label="Print Delivered by details" info="Show delivery signature field" />
+            {s.printTermsAndConditions && (
+              <div className="mt-1 ml-7">
+                <textarea className="w-full text-sm p-2 border border-slate-300 rounded-md focus:outline-none focus:border-blue-500" rows={3} placeholder="Enter terms and conditions..." value={s.invoiceNotes || ''} onChange={(e) => upd('invoiceNotes', e.target.value)} />
+              </div>
+            )}
             <div className="flex items-center gap-3 py-2.5">
               <button type="button" onClick={() => upd('printSignature', !s.printSignature)}
                 className="w-[18px] h-[18px] rounded flex-shrink-0 border-2 flex items-center justify-center transition-colors"
@@ -1149,8 +1162,6 @@ function RegularPrinterPanel({ s, set }) {
                 <button onClick={() => upd('signatureUrl', '')} className="text-[12px] text-red-500 hover:underline">Remove</button>
               </div>
             )}
-            <CBRow checked={s.paymentMode} onChange={v => upd('paymentMode', v)} label="Payment Mode" info="Show payment method on invoice" />
-            <CBRow checked={s.printAcknowledgement} onChange={v => upd('printAcknowledgement', v)} label="Print Acknowledgement" info="Add acknowledgement section" />
           </SettingsSection>
 
 
@@ -1495,23 +1506,33 @@ function ThermalPrinterPanel({ s, set }) {
 
         {/* ── Totals & Taxes ── */}
         <SettingsSection title="Totals &amp; Taxes">
-          <CBRow checked={s.totalItemQuantity} onChange={v => upd('totalItemQuantity', v)} label="Total Item Quantity" info="Show total quantity" />
+          <CBRow checked={s.printTotalQty} onChange={v => upd('printTotalQty', v)} label="Total Item Quantity" info="Show total quantity" />
           <CBRow checked={s.amountWithDecimal} onChange={v => upd('amountWithDecimal', v)}
             label={<>Amount with Decimal <span className="text-[12px] text-gray-400 ml-1">e.g. 0.00</span></>} info="Show amounts with decimal" />
-          <CBRow checked={s.receivedAmount} onChange={v => upd('receivedAmount', v)} label="Received Amount" info="Show received amount" />
-          <CBRow checked={s.balanceAmount} onChange={v => upd('balanceAmount', v)} label="Balance Amount" info="Show balance amount" />
-          <CBRow checked={s.currentBalanceParty} onChange={v => upd('currentBalanceParty', v)} label="Current Balance of Party" info="Show party's running balance" />
-          <CBRow checked={s.taxDetails} onChange={v => upd('taxDetails', v)} label="Tax Details" info="Show tax breakdown" />
-          <CBRow checked={s.youSaved} onChange={v => upd('youSaved', v)} label="You Saved" info="Show discount savings" />
+          <CBRow checked={s.printReceivedAmount} onChange={v => upd('printReceivedAmount', v)} label="Received Amount" info="Show received amount" />
+          <CBRow checked={s.printBalanceAmount} onChange={v => upd('printBalanceAmount', v)} label="Balance Amount" info="Show balance amount" />
+          <CBRow checked={s.printCurrentBalance} onChange={v => upd('printCurrentBalance', v)} label="Current Balance of Party" info="Show party's running balance" />
+          <CBRow checked={s.printTaxDetails} onChange={v => upd('printTaxDetails', v)} label="Tax Details" info="Show tax breakdown" />
+          <CBRow checked={s.printYouSaved} onChange={v => upd('printYouSaved', v)} label="You Saved" info="Show discount savings" />
           <CBRow checked={s.printAmountWithGrouping} onChange={v => upd('printAmountWithGrouping', v)} label="Print Amount with Grouping" info="Use 1,00,000 grouping" />
-          <DropdownSetting label="Amount in Words" value={s.amountInWords} onChange={v => upd('amountInWords', v)}
+          <DropdownSetting label="Amount in Words" value={s.amountInWordsFormat} onChange={v => upd('amountInWordsFormat', v)}
             options={['Indian', 'International']} info="Format for amount in words" />
         </SettingsSection>
 
         {/* ── Footer ── */}
         <SettingsSection title="Footer">
           <CBRow checked={s.printDescription} onChange={v => upd('printDescription', v)} label="Print Description" info="Include description in footer" />
+          {s.printDescription && (
+            <div className="mt-1 ml-7">
+              <textarea className="w-full text-sm p-2 border border-slate-300 rounded-md focus:outline-none focus:border-blue-500" rows={2} placeholder="Enter custom description/declaration..." value={s.descriptionText || ''} onChange={(e) => upd('descriptionText', e.target.value)} />
+            </div>
+          )}
           <CBRow checked={s.printTermsAndConditions} onChange={v => upd('printTermsAndConditions', v)} label="Print Terms and Conditions" info="Include T&C in footer" />
+          {s.printTermsAndConditions && (
+            <div className="mt-1 ml-7">
+              <textarea className="w-full text-sm p-2 border border-slate-300 rounded-md focus:outline-none focus:border-blue-500" rows={3} placeholder="Enter terms and conditions..." value={s.invoiceNotes || ''} onChange={(e) => upd('invoiceNotes', e.target.value)} />
+            </div>
+          )}
         </SettingsSection>
 
         {/* ── Live Thermal Receipt Preview ── */}
@@ -1553,12 +1574,12 @@ function ThermalPrinterPanel({ s, set }) {
 
             {/* Totals */}
             <div className="px-2 py-1.5 border-b border-dashed border-gray-300">
-              {s.totalItemQuantity && (
+              {s.printTotalQty && (
                 <div className="flex justify-between text-[8px] text-gray-600">
                   <span>Total Qty</span><span>1</span>
                 </div>
               )}
-              {s.taxDetails && (
+              {s.printTaxDetails && (
                 <div className="flex justify-between text-[8px] text-gray-600">
                   <span>GST 18%</span><span>₹15.25</span>
                 </div>
@@ -1566,12 +1587,12 @@ function ThermalPrinterPanel({ s, set }) {
               <div className="flex justify-between text-[9px] font-bold text-gray-800 border-t border-gray-200 mt-0.5 pt-0.5">
                 <span>Total</span><span>₹100</span>
               </div>
-              {s.receivedAmount && (
+              {s.printReceivedAmount && (
                 <div className="flex justify-between text-[8px] text-gray-600">
                   <span>Received</span><span>₹100</span>
                 </div>
               )}
-              {s.balanceAmount && (
+              {s.printBalanceAmount && (
                 <div className="flex justify-between text-[8px] text-gray-600">
                   <span>Balance</span><span>₹0</span>
                 </div>
@@ -1657,7 +1678,7 @@ function ThermalReceiptPreview({ s }) {
     { name: 'Sample Item B', sno: 2, hsn: '5678', qty: 1, mrp: 150, rate: 130, amount: 130, disc: 10, tax: 23, batch: '', exp: '', mfg: '', size: '' },
   ];
   const subtotal = ITEMS.reduce((a, i) => a + i.amount, 0);
-  const tax = s.taxDetails ? Math.round(subtotal * 0.18 * 100) / 100 : 0;
+  const tax = s.printTaxDetails ? Math.round(subtotal * 0.18 * 100) / 100 : 0;
   const total = subtotal + tax;
 
   if (isTheme4) {
@@ -1713,7 +1734,7 @@ function ThermalReceiptPreview({ s }) {
           </div>
           <div className={`flex font-bold mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>
             <span className="flex-1">Discount(%)</span>
-            {s.taxDetails && <span className="flex-1 text-center">Tax(%)</span>}
+            {s.printTaxDetails && <span className="flex-1 text-center">Tax(%)</span>}
             <span className="flex-1 text-right">Final Amt</span>
           </div>
           <div className={`font-bold italic text-[7.5px] mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>Description</div>
@@ -1741,7 +1762,7 @@ function ThermalReceiptPreview({ s }) {
                 </div>
                 <div className={`flex mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>
                   <span className="flex-1">{item.disc > 0 ? `₹${item.disc}(10%)` : ''}</span>
-                  {s.taxDetails && <span className="flex-1 text-center">{item.tax > 0 ? `₹${item.tax}(18%)` : ''}</span>}
+                  {s.printTaxDetails && <span className="flex-1 text-center">{item.tax > 0 ? `₹${item.tax}(18%)` : ''}</span>}
                   <span className="flex-1 text-right">₹{item.amount + item.tax - item.disc}</span>
                 </div>
                 {s.showDescription && <div className={`italic text-[7.5px] mt-0.5 ${s.showSNo ? 'ml-4' : ''}`}>Quality product</div>}
@@ -1754,7 +1775,7 @@ function ThermalReceiptPreview({ s }) {
 
         <div className="px-2 py-1 text-[8px]">
           <div className="flex font-bold justify-between">
-            {s.totalItemQuantity ? <span>Qty: {totalQty}</span> : <span></span>}
+            {s.printTotalQty ? <span>Qty: {totalQty}</span> : <span></span>}
             <span>Items: {totalItems}</span>
             <span className="text-right">₹{subtotal}</span>
           </div>
@@ -1766,7 +1787,7 @@ function ThermalReceiptPreview({ s }) {
                   <span className="flex-1">Disc.</span><span className="px-1">:</span><span className="w-14 text-right">-₹{totalDisc}</span>
                 </div>
               )}
-              {s.taxDetails && (
+              {s.printTaxDetails && (
                 <div className="flex w-full">
                   <span className="flex-1">Tax</span><span className="px-1">:</span><span className="w-14 text-right">₹{totalTaxAmt}</span>
                 </div>
@@ -1779,12 +1800,12 @@ function ThermalReceiptPreview({ s }) {
               <div className="flex w-full font-bold mt-0.5">
                 <span className="flex-1">Total</span><span className="px-1">:</span><span className="w-14 text-right">₹{total}</span>
               </div>
-              {s.receivedAmount && (
+              {s.printReceivedAmount && (
                 <div className="flex w-full">
                   <span className="flex-1">Received</span><span className="px-1">:</span><span className="w-14 text-right">₹{total}</span>
                 </div>
               )}
-              {s.balanceAmount && (
+              {s.printBalanceAmount && (
                 <div className="flex w-full">
                   <span className="flex-1">Balance</span><span className="px-1">:</span><span className="w-14 text-right">₹0.00</span>
                 </div>
@@ -1902,7 +1923,7 @@ function ThermalReceiptPreview({ s }) {
 
         <div className="px-2 py-1 flex justify-between text-[8px]">
           <div className="font-bold">
-            {s.totalItemQuantity && `Qty: ${totalQty}`}
+            {s.printTotalQty && `Qty: ${totalQty}`}
           </div>
           <div className="w-full max-w-[150px] flex flex-col items-end">
             <div className="flex w-full font-bold mb-1">
@@ -1913,7 +1934,7 @@ function ThermalReceiptPreview({ s }) {
                 <span className="flex-1">Disc.</span><span className="px-1">:</span><span className="w-14 text-right">-₹{totalDisc}</span>
               </div>
             )}
-            {s.taxDetails && (
+            {s.printTaxDetails && (
               <div className="flex w-full">
                 <span className="flex-1">Tax</span><span className="px-1">:</span><span className="w-14 text-right">₹{totalTaxAmt}</span>
               </div>
@@ -1926,12 +1947,12 @@ function ThermalReceiptPreview({ s }) {
             <div className="flex w-full font-bold mt-0.5">
               <span className="flex-1">Total</span><span className="px-1">:</span><span className="w-14 text-right">₹{total}</span>
             </div>
-            {s.receivedAmount && (
+            {s.printReceivedAmount && (
               <div className="flex w-full">
                 <span className="flex-1">Received</span><span className="px-1">:</span><span className="w-14 text-right">₹{total}</span>
               </div>
             )}
-            {s.balanceAmount && (
+            {s.printBalanceAmount && (
               <div className="flex w-full">
                 <span className="flex-1">Balance</span><span className="px-1">:</span><span className="w-14 text-right">₹0.00</span>
               </div>
@@ -2015,12 +2036,12 @@ function ThermalReceiptPreview({ s }) {
 
         <div className="px-2 py-1 flex justify-end text-[8px]">
           <div className="w-2/3 max-w-[140px] text-right space-y-0.5">
-            {s.totalItemQuantity && <div className="flex justify-between"><span>Qty Total :</span><span>3</span></div>}
+            {s.printTotalQty && <div className="flex justify-between"><span>Qty Total :</span><span>3</span></div>}
             <div className="flex justify-between"><span>Discount :</span><span>₹10</span></div>
-            {s.taxDetails && <div className="flex justify-between"><span>Tax :</span><span>₹{tax}</span></div>}
+            {s.printTaxDetails && <div className="flex justify-between"><span>Tax :</span><span>₹{tax}</span></div>}
             <div className="flex justify-between font-bold text-[9px] mt-1 pt-0.5 border-t border-dashed border-gray-400"><span>Grand Total :</span><span>₹{total}</span></div>
-            {s.receivedAmount && <div className="flex justify-between"><span>Received :</span><span>₹{total}</span></div>}
-            {s.balanceAmount && <div className="flex justify-between"><span>Balance :</span><span>₹0.00</span></div>}
+            {s.printReceivedAmount && <div className="flex justify-between"><span>Received :</span><span>₹{total}</span></div>}
+            {s.printBalanceAmount && <div className="flex justify-between"><span>Balance :</span><span>₹0.00</span></div>}
           </div>
         </div>
 
@@ -2086,12 +2107,12 @@ function ThermalReceiptPreview({ s }) {
 
       {/* Totals */}
       <div className="px-2 py-1.5 border-b-2 border-dashed border-gray-400">
-        {s.totalItemQuantity && (
+        {s.printTotalQty && (
           <div className="flex justify-between text-[8px] text-gray-500">
             <span>Total Qty</span><span>3</span>
           </div>
         )}
-        {s.taxDetails && (
+        {s.printTaxDetails && (
           <>
             <div className="flex justify-between text-[8px] text-gray-500">
               <span>Subtotal</span><span>₹{subtotal}</span>
@@ -2104,12 +2125,12 @@ function ThermalReceiptPreview({ s }) {
         <div className="flex justify-between text-[10px] font-bold border-t border-gray-300 mt-0.5 pt-0.5">
           <span>TOTAL</span><span>₹{total}</span>
         </div>
-        {s.receivedAmount && (
+        {s.printReceivedAmount && (
           <div className="flex justify-between text-[8px] text-gray-500">
             <span>Paid</span><span>₹{total}</span>
           </div>
         )}
-        {s.balanceAmount && (
+        {s.printBalanceAmount && (
           <div className="flex justify-between text-[8px] text-gray-500">
             <span>Balance</span><span>₹0.00</span>
           </div>
@@ -2222,15 +2243,15 @@ export default function PrintSettings() {
             orientation: s.orientation || prev.orientation,
             companyNameTextSize: s.companyNameTextSize || prev.companyNameTextSize,
             invoiceTextSize: s.invoiceTextSize || prev.invoiceTextSize,
-            totalItemQuantity: s.printTotalQty ?? prev.totalItemQuantity,
+            printTotalQty: s.printTotalQty ?? prev.printTotalQty,
             amountWithDecimal: s.amountWithDecimal ?? prev.amountWithDecimal,
-            receivedAmount: s.printReceivedAmount ?? prev.receivedAmount,
-            balanceAmount: s.printBalanceAmount ?? prev.balanceAmount,
-            currentBalanceParty: s.printCurrentBalance ?? prev.currentBalanceParty,
-            taxDetails: s.printTaxDetails ?? prev.taxDetails,
-            youSaved: s.printYouSaved ?? prev.youSaved,
+            printReceivedAmount: s.printReceivedAmount ?? prev.printReceivedAmount,
+            printBalanceAmount: s.printBalanceAmount ?? prev.printBalanceAmount,
+            printCurrentBalance: s.printCurrentBalance ?? prev.printCurrentBalance,
+            printTaxDetails: s.printTaxDetails ?? prev.printTaxDetails,
+            printYouSaved: s.printYouSaved ?? prev.printYouSaved,
             printAmountWithGrouping: s.printAmountWithGrouping ?? prev.printAmountWithGrouping,
-            amountInWords: s.amountInWordsFormat || prev.amountInWords,
+            amountInWordsFormat: s.amountInWordsFormatFormat || prev.amountInWordsFormat,
             printDescription: s.printDescription ?? prev.printDescription,
             invoiceNotes: s.invoiceNotes || prev.invoiceNotes,
             printBankDetails: s.printBankDetails ?? prev.printBankDetails,
@@ -2307,15 +2328,15 @@ export default function PrintSettings() {
           orientation: regular.orientation,
           companyNameTextSize: regular.companyNameTextSize,
           invoiceTextSize: regular.invoiceTextSize,
-          printTotalQty: regular.totalItemQuantity,
+          printTotalQty: regular.printTotalQty,
           amountWithDecimal: regular.amountWithDecimal,
-          printReceivedAmount: regular.receivedAmount,
-          printBalanceAmount: regular.balanceAmount,
-          printCurrentBalance: regular.currentBalanceParty,
-          printTaxDetails: regular.taxDetails,
-          printYouSaved: regular.youSaved,
+          printReceivedAmount: regular.printReceivedAmount,
+          printBalanceAmount: regular.printBalanceAmount,
+          printCurrentBalance: regular.printCurrentBalance,
+          printTaxDetails: regular.printTaxDetails,
+          printYouSaved: regular.printYouSaved,
           printAmountWithGrouping: regular.printAmountWithGrouping,
-          amountInWordsFormat: regular.amountInWords,
+          amountInWordsFormat: regular.amountInWordsFormat,
           printDescription: regular.printDescription,
           invoiceNotes: regular.invoiceNotes,
           printBankDetails: regular.printBankDetails,
