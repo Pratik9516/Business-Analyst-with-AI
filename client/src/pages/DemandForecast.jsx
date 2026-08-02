@@ -291,25 +291,25 @@ export default function DemandForecast() {
                 )}
                 {/* KPI Cards */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                  <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
                     <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Total Demand</div>
-                    <div className="text-2xl font-extrabold text-slate-800 font-mono">{forecastData?.summary?.totalDemand || 'N/A'}</div>
+                    <div className="text-2xl font-extrabold text-slate-800 font-mono truncate" title={forecastData?.summary?.totalDemand}>{forecastData?.summary?.totalDemand != null ? Math.round(forecastData.summary.totalDemand) : 'N/A'}</div>
                     <div className="text-[10px] text-slate-400 mt-1">Over next {days} days</div>
                   </div>
-                  <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                  <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
                     <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Available Stock</div>
-                    <div className="text-2xl font-extrabold text-slate-800 font-mono">{forecastData?.inventory?.availableStock || 'N/A'}</div>
+                    <div className="text-2xl font-extrabold text-slate-800 font-mono truncate" title={forecastData?.inventory?.availableStock}>{forecastData?.inventory?.availableStock != null ? Math.round(forecastData.inventory.availableStock) : 'N/A'}</div>
                     <div className="text-[10px] text-emerald-600 mt-1 font-semibold flex items-center gap-1"><Package className="w-3 h-3"/> Current Inventory</div>
                   </div>
-                  <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                  <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
                     <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Safety Stock Limit</div>
-                    <div className="text-2xl font-extrabold text-slate-800 font-mono">{forecastData?.inventory?.safetyStock || 'N/A'}</div>
+                    <div className="text-2xl font-extrabold text-slate-800 font-mono truncate" title={forecastData?.inventory?.safetyStock}>{forecastData?.inventory?.safetyStock != null ? Math.round(forecastData.inventory.safetyStock) : 'N/A'}</div>
                     <div className="text-[10px] text-slate-400 mt-1">Buffer requirement</div>
                   </div>
-                  <div className={`p-4 rounded-xl border shadow-sm ${forecastData?.inventory?.status === 'Stockout Risk' ? 'bg-red-50 border-red-200' : forecastData?.inventory?.status === 'Overstock Risk' ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200'}`}>
+                  <div className={`p-4 rounded-xl border shadow-sm overflow-hidden ${forecastData?.inventory?.status === 'Stockout Risk' ? 'bg-red-50 border-red-200' : forecastData?.inventory?.status === 'Overstock Risk' ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200'}`}>
                     <div className={`text-[10px] font-bold uppercase tracking-wider mb-1 ${forecastData?.inventory?.status === 'Stockout Risk' ? 'text-red-600' : 'text-emerald-700'}`}>Recommended Action</div>
-                    <div className={`text-xl font-extrabold font-mono ${forecastData?.inventory?.status === 'Stockout Risk' ? 'text-red-700' : 'text-emerald-800'}`}>
-                      {forecastData?.inventory?.suggestedOrder > 0 ? `Order ${forecastData.inventory.suggestedOrder}` : 'Optimal'}
+                    <div className={`text-xl font-extrabold font-mono truncate ${forecastData?.inventory?.status === 'Stockout Risk' ? 'text-red-700' : 'text-emerald-800'}`} title={forecastData?.inventory?.suggestedOrder}>
+                      {forecastData?.inventory?.suggestedOrder > 0 ? `Order ${Math.round(forecastData.inventory.suggestedOrder)}` : 'Optimal'}
                     </div>
                     <div className={`text-[10px] mt-1 font-semibold truncate ${forecastData?.inventory?.status === 'Stockout Risk' ? 'text-red-500' : 'text-emerald-600'}`}>{forecastData?.inventory?.status || 'Unknown'}</div>
                   </div>

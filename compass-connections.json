@@ -1,0 +1,24 @@
+{
+  "type": "Compass Connections",
+  "version": {
+    "$numberInt": "1"
+  },
+  "connections": [
+    {
+      "id": "bdbb4ac4-37f6-4839-b1d0-8212bf1a9ad0",
+      "lastUsed": {
+        "$date": {
+          "$numberLong": "1784994804262"
+        }
+      },
+      "favorite": {
+        "name": "Vandan"
+      },
+      "savedConnectionType": "recent",
+      "connectionOptions": {
+        "connectionString": "mongodb://localhost:27017/",
+        "oidc": {}
+      }
+    }
+  ]
+}

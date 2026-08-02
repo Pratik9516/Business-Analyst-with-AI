@@ -47,12 +47,7 @@ function AppRoutes() {
           isAuthenticated ? (
             <Navigate to="/dashboard" replace />
           ) : (
-            <div className="min-h-screen relative flex items-center justify-center px-4 overflow-hidden bg-gradient-to-br from-slate-100 via-white to-indigo-50">
-              {/* Soft background orbs */}
-              <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-indigo-200/30 blur-3xl pointer-events-none"></div>
-              <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-slate-200/40 blur-3xl pointer-events-none"></div>
-              <Login onToggleMode={() => navigate('/register')} />
-            </div>
+            <Login onToggleMode={() => navigate('/register')} />
           )
         }
       />
@@ -63,12 +58,7 @@ function AppRoutes() {
           isAuthenticated ? (
             <Navigate to="/dashboard" replace />
           ) : (
-            <div className="min-h-screen relative flex items-center justify-center px-4 overflow-hidden bg-gradient-to-br from-slate-100 via-white to-indigo-50">
-              {/* Soft background orbs */}
-              <div className="absolute top-1/3 right-1/3 w-96 h-96 rounded-full bg-indigo-200/30 blur-3xl pointer-events-none"></div>
-              <div className="absolute bottom-1/3 left-1/4 w-96 h-96 rounded-full bg-slate-200/40 blur-3xl pointer-events-none"></div>
-              <Register onToggleMode={() => navigate('/login')} />
-            </div>
+            <Register onToggleMode={() => navigate('/login')} />
           )
         }
       />

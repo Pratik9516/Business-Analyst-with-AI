@@ -25,6 +25,7 @@ import {
   FileWarning,
   Eye,
   Sliders,
+  Search,
 } from 'lucide-react';
 
 export default function Dashboard() {
@@ -41,6 +42,8 @@ export default function Dashboard() {
   const [chartImage, setChartImage] = useState('');
   const [loadingChartImage, setLoadingChartImage] = useState(true);
   const [selectedGraphMetric, setSelectedGraphMetric] = useState('revenue_profit');
+  const [invoiceSearch, setInvoiceSearch] = useState('');
+  const [invoiceDateFilter, setInvoiceDateFilter] = useState('');
 
   const fetchInvoices = async () => {
     try {
@@ -157,6 +160,25 @@ export default function Dashboard() {
     logout();
     navigate('/login');
   };
+
+  const filteredInvoices = invoices.filter(inv => {
+    const search = invoiceSearch.toLowerCase();
+    const textMatch = inv.invoiceNumber?.toLowerCase().includes(search) ||
+      inv.buyerName?.toLowerCase().includes(search) ||
+      inv.status?.toLowerCase().includes(search);
+      
+    let dateMatch = true;
+    if (invoiceDateFilter) {
+      if (inv.invoiceDate) {
+        const invDateStr = new Date(inv.invoiceDate).toISOString().split('T')[0];
+        dateMatch = (invDateStr === invoiceDateFilter);
+      } else {
+        dateMatch = false;
+      }
+    }
+    
+    return textMatch && dateMatch;
+  });
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
@@ -381,6 +403,34 @@ export default function Dashboard() {
           
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl">
+              <Search className="h-3.5 w-3.5 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Filter invoices..."
+                value={invoiceSearch}
+                onChange={(e) => setInvoiceSearch(e.target.value)}
+                className="bg-transparent text-xs text-slate-700 font-medium border-none outline-none w-36 sm:w-48 placeholder-slate-400"
+              />
+            </div>
+            <div className="flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl">
+              <input
+                type="date"
+                value={invoiceDateFilter}
+                onChange={(e) => setInvoiceDateFilter(e.target.value)}
+                className="bg-transparent text-xs text-slate-700 font-medium border-none outline-none cursor-pointer"
+                title="Filter by invoice date"
+              />
+              {invoiceDateFilter && (
+                <button 
+                  onClick={() => setInvoiceDateFilter('')} 
+                  className="text-slate-400 hover:text-red-500 font-bold ml-1"
+                  title="Clear date filter"
+                >
+                  ×
+                </button>
+              )}
+            </div>
+            <div className="flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl hidden sm:flex">
               <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Next Auto Number:</span>
               <input
                 type="text"
@@ -422,7 +472,14 @@ export default function Dashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-600 font-medium">
-                {invoices.map((inv) => (
+                {filteredInvoices.length === 0 ? (
+                  <tr>
+                    <td colSpan="7" className="px-4 py-8 text-center text-slate-400 text-xs">
+                      No invoices match your search.
+                    </td>
+                  </tr>
+                ) : (
+                filteredInvoices.map((inv) => (
                   <tr key={inv._id} className="hover:bg-slate-50/40 transition-colors">
                     <td className="px-4 py-3.5 font-mono text-slate-700 font-semibold">{inv.invoiceNumber}</td>
                     <td className="px-4 py-3.5">
@@ -460,7 +517,7 @@ export default function Dashboard() {
                       </Link>
                     </td>
                   </tr>
-                ))}
+                )))}
               </tbody>
             </table>
           </div>

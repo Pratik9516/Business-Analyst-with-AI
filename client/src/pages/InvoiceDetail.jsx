@@ -340,11 +340,7 @@ export default function InvoiceDetail() {
             <div style={{ display: 'flex', gap: '10px' }}>
               <button
                 onClick={() => {
-                  const frame = document.getElementById('print-preview-iframe');
-                  if (frame && frame.contentWindow) {
-                    frame.contentWindow.focus();
-                    frame.contentWindow.print();
-                  }
+                  window.open(printSrc, '_blank');
                 }}
                 style={{
                   background: '#4f46e5', color: '#fff', border: 'none',

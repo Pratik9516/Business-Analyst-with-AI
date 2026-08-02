@@ -4494,7 +4494,13 @@ const printInvoice = async (req, res) => {
     const storeData = typeof store.toObject === 'function' ? store.toObject() : { ...store };
     // Ensure theme color falls back correctly
     storeData.invoiceThemeColor = storeData.regularThemeColor || storeData.invoiceThemeColor || '#2563eb';
-
+    
+    // Ensure logo falls back correctly and respects print setting
+    const shouldPrintLogo = storeData.printCompanyLogo !== false && storeData.printLogo !== false;
+    storeData.logoUrl = shouldPrintLogo ? (storeData.customLogoUrl || storeData.logoUrl) : null;
+    storeData.customLogoUrl = storeData.logoUrl;
+    storeData.printCompanyLogo = shouldPrintLogo;
+    storeData.printLogo = shouldPrintLogo;
     const htmlContent = getInvoiceHTML(invoice, storeData, selectedTemplate);
     res.setHeader('Content-Type', 'text/html');
     res.status(200).send(htmlContent);

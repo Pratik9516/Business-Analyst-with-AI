@@ -32,6 +32,7 @@ export default function InvoicePreview({
   if (!s) return null;
   const activeTheme = s.selectedLayout || s.regularLayoutTheme || 'GST Theme 1';
   s.selectedLayout = activeTheme;
+  s.primaryColor = s.primaryColor || s.regularThemeColor || s.invoiceThemeColor;
 
   // Mock IndianRupee since the original used lucide-react but we just use text or simple SVG for preview if needed
   const currencySymbol = s.businessCurrency || '₹';
