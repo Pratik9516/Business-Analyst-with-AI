@@ -40,17 +40,30 @@ export default function InvoicePreview({
   // Map incoming items to the shape expected by the preview templates
   // The templates expect properties like itemDescription, hsnCode, quantity, price, discount, cgst, sgst, totalAmount
   // Or they expect some specific keys depending on the theme. We map them appropriately.
-  const dItems = items && items.length > 0 ? items.map((item, idx) => ({
-    itemDescription: item.itemDescription || item.name || 'Product',
-    hsnCode: item.hsnCode || item.hsn || '1234',
-    quantity: item.quantity || item.qty || 1,
-    price: item.price || item.rate || item.salePrice || 0,
-    discount: item.discount || item.disc || 0,
-    cgst: item.cgst || (item.tax / 2) || 0,
-    sgst: item.sgst || (item.tax / 2) || 0,
-    totalAmount: item.totalAmount || item.amount || item.total || 0,
-    unit: item.unit || 'PCS'
-  })) : [
+  const dItems = items && items.length > 0 ? items.map((item, idx) => {
+    const qty = Math.max(1, parseFloat(item.quantity || item.qty) || 1);
+    const price = parseFloat(item.price || item.rate || item.salePrice) || 0;
+    const base = qty * price;
+    // Discount amount — prefer pre-computed discountAmt, else compute from percent
+    const discAmt = item.discountAmt != null
+      ? item.discountAmt
+      : (item.discount || (item.discountPercent ? base * parseFloat(item.discountPercent) / 100 : 0));
+    // Tax amount — prefer pre-computed taxAmt, else use cgst+sgst
+    const taxAmt = item.taxAmt != null
+      ? item.taxAmt
+      : ((item.cgst || 0) + (item.sgst || 0));
+    return {
+      itemDescription: item.itemDescription || item.name || 'Product',
+      hsnCode: item.hsnCode || item.hsn || '1234',
+      quantity: qty,
+      price: price,
+      discount: discAmt,
+      cgst: taxAmt / 2,
+      sgst: taxAmt / 2,
+      totalAmount: item.totalAmount || item.amount || item.total || (base - discAmt + taxAmt),
+      unit: item.unit || 'PCS'
+    };
+  }) : [
     { itemDescription: 'Sample Product A', hsnCode: '8471', quantity: 2, unit: 'PCS', price: 500, discount: 50, cgst: 9, sgst: 9, totalAmount: 950 },
     { itemDescription: 'Sample Product B', hsnCode: '8473', quantity: 1, unit: 'PCS', price: 1200, discount: 0, cgst: 6, sgst: 6, totalAmount: 1344 },
   ];

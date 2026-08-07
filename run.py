@@ -23,23 +23,24 @@ if __name__ == "__main__":
         
         # 3. Start Python ML Service (ml-service directory)
         # Check if a virtual environment exists in ml-service/.venv
-        ml_venv_python = os.path.join(".", "ml-service", ".venv", "Scripts", "python.exe")
-        
-        if os.path.exists(ml_venv_python):
-            ml_cmd = f'"{ml_venv_python}" -m uvicorn app.main:app --reload --port 8000'
+        if os.path.exists("ml-service/.venv"):
+            ml_cmd = ".venv\\Scripts\\python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
         else:
-            # Fallback to global python if no virtual environment is found
-            ml_cmd = "python -m uvicorn app.main:app --reload --port 8000"
+            ml_cmd = "uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
             
-        p3 = run_service("Python ML Service", ml_cmd, cwd="./ml-service")
+        p3 = run_service("ML Service", ml_cmd, cwd="./ml-service")
         processes.append(p3)
         
-        print("\n=======================================================")
-        print("✅ All services started successfully!")
-        print("Press Ctrl+C in this terminal to stop all services.")
-        print("=======================================================\n")
+        print("=======================================================")
+        print("All services started successfully!")
+        print("- Node.js Backend: http://localhost:5000")
+        print("- Frontend Client: http://localhost:5173")
+        print("- Python ML API:   http://localhost:8000")
+        print("=======================================================")
+        print("Press Ctrl+C to stop all services.")
+        print("=======================================================")
         
-        # Keep the script running to keep child processes alive
+        # Keep main process alive
         while True:
             time.sleep(1)
             

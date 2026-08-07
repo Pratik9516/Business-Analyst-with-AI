@@ -271,7 +271,7 @@ export default function AddSale() {
 
   // ── Calculations ────────────────────────────────────────────────
   const calcItem = (item) => {
-    let q = parseFloat(item.qty) || 0;
+    let q = Math.max(1, parseFloat(item.qty) || 1); // min qty = 1
     let p = parseFloat(item.price) || 0;
     let base = q * p;
     let dAmt = item.discountPercent ? base * (parseFloat(item.discountPercent) / 100) : 0;
@@ -281,7 +281,7 @@ export default function AddSale() {
       const match = item.tax.match(/@([\d.]+)%/);
       if (match) tAmt = base * (parseFloat(match[1]) / 100);
     }
-    return { ...item, total: base + tAmt };
+    return { ...item, discountAmt: dAmt, taxAmt: tAmt, total: base + tAmt };
   };
 
   const handleItemChange = (index, field, value) => {
@@ -311,8 +311,11 @@ export default function AddSale() {
     if (items.length > 1) setItems(items.filter((_, i) => i !== index));
   };
 
-  const subTotal    = items.reduce((sum, it) => sum + (parseFloat(it.total) || 0), 0);
-  const totalAmount = Math.round(subTotal);
+  const calcedItems  = items.map(calcItem);
+  const subTotal     = calcedItems.reduce((sum, it) => sum + (parseFloat(it.total) || 0), 0);
+  const totalDiscount = calcedItems.reduce((sum, it) => sum + (it.discountAmt || 0), 0);
+  const totalTax      = calcedItems.reduce((sum, it) => sum + (it.taxAmt || 0), 0);
+  const totalAmount  = Math.round(subTotal);
 
   const handleFullyReceived = (checked) => {
     setFullyReceived(checked);
@@ -522,8 +525,8 @@ export default function AddSale() {
                       {/* QTY */}
                       <td className="py-1 px-1 align-top w-[60px]">
                         <input
-                          type="number" value={it.qty}
-                          onChange={e => handleItemChange(idx, 'qty', e.target.value)}
+                          type="number" value={it.qty} min="1"
+                          onChange={e => handleItemChange(idx, 'qty', Math.max(1, parseFloat(e.target.value) || 1))}
                           className="w-full px-2 py-1.5 border border-gray-200 rounded-[4px] text-[12px] text-gray-800 focus:outline-none focus:border-blue-400"
                         />
                       </td>
@@ -651,10 +654,10 @@ export default function AddSale() {
               settings={storeProfile} 
               items={items} 
               totals={{
-                totalQuantity: items.reduce((acc, curr) => acc + (parseFloat(curr.qty) || 0), 0),
+                totalQuantity: calcedItems.reduce((acc, curr) => acc + (Math.max(1, parseFloat(curr.qty) || 1)), 0),
                 subTotal: subTotal,
-                totalTax: 0, // Simplified for preview since tax is included in item total
-                totalDiscount: 0, // Simplified for preview
+                totalTax: totalTax,
+                totalDiscount: totalDiscount,
                 grandTotal: totalAmount,
                 received: receivedAmt,
                 balance: balance

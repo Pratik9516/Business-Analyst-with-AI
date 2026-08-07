@@ -589,7 +589,9 @@ const connectDB = async () => {
   
   try {
     const conn = await mongoose.connect(process.env.MONGODB_URI, {
-      serverSelectionTimeoutMS: 2000
+      serverSelectionTimeoutMS: 10000,
+      family: 4,           // Force IPv4 — fixes SRV ECONNREFUSED on Windows
+      connectTimeoutMS: 10000,
     });
     console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
